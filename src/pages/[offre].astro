@@ -43,7 +43,7 @@ const jsonld = [
         <p class="chapo">{o.chapo}</p>
         <div class="haut-cta">
           <a class:list={['btn', surBleu ? 'btn--vert' : 'btn--encre']} href={BOOKING_URL}>Réserver un appel de 30 min →</a>
-          {o.tarifs && <a class="lien-tarifs" href="#tarifs">Voir les tarifs ↓</a>}
+          {(o.tarifs || o.formules) && <a class="lien-tarifs" href="#tarifs">Voir les tarifs ↓</a>}
         </div>
       </div>
     </div>
@@ -101,6 +101,24 @@ const jsonld = [
       <ul>{o.livrables.map((l) => <li>{l}</li>)}</ul>
     </div>
   </section>
+
+  {o.formules && (
+    <section class="wrap formules" id="tarifs" aria-labelledby="formules-t">
+      <h2 id="formules-t" class="disp">Les formules</h2>
+      <ul class="fo-liste">
+        {o.formules.map((f) => (
+          <li class:list={['fo', { reco: f.reco }]}>
+            {f.reco && <span class="fo-badge">Recommandé</span>}
+            <h3 class="disp">{f.nom}</h3>
+            <p class="fo-pour">{f.pour}</p>
+            <p class="fo-prix"><span>à partir de</span><strong class="disp">{f.prix}</strong><span>HT</span></p>
+            <ul>{f.inclus.map((x) => <li>{x}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+      <p class="fo-note">Photos, vidéo et drone en option, aux <a href="/photo-video-drone#tarifs">tarifs de la page photo</a>. Le prix exact est fixé sur devis après l'appel.</p>
+    </section>
+  )}
 
   {o.forfait && (
     <section class="wrap forfait" id="forfait" aria-labelledby="forfait-t">
@@ -243,6 +261,21 @@ const jsonld = [
   ol li, .duo ul li { padding: 16px 0; border-top: 2px solid var(--encre); font-weight: 600; font-size: 19px; display: flex; gap: 16px; }
   ol li::before { counter-increment: e; content: counter(e, decimal-leading-zero); color: var(--sig); font-family: var(--display); font-weight: 800; }
   .duo ul li::before { content: '✓'; color: var(--sig); }
+  .formules { padding-top: 72px; padding-bottom: 24px; }
+  .fo-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; align-items: stretch; }
+  .fo { position: relative; border: 3px solid var(--encre); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .fo.reco { background: var(--vert); box-shadow: 10px 10px 0 var(--encre); }
+  .fo-badge { position: absolute; top: -16px; left: 24px; background: var(--encre); color: var(--vert); font-weight: 700; font-size: 13px; border-radius: 999px; padding: 6px 12px; }
+  .fo h3 { margin: 0; font-size: 36px; }
+  .fo-pour { margin: 0; color: var(--encre-2); font-weight: 600; }
+  .fo-prix { margin: 8px 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; font-weight: 700; }
+  .fo-prix strong { font-size: clamp(48px, 4.6vw, 64px); line-height: .9; }
+  .fo ul { list-style: none; margin: 0; padding: 0; }
+  .fo ul li { padding: 10px 0 10px 28px; border-top: 2px solid var(--encre); position: relative; font-weight: 600; }
+  .fo ul li::before { content: '✓'; position: absolute; left: 0; color: var(--sig); font-weight: 800; }
+  .fo.reco ul li::before { color: var(--encre); }
+  .fo-note { margin: 28px 0 0; color: var(--encre-2); }
+  @media (max-width: 860px) { .fo.reco { box-shadow: 6px 6px 0 var(--encre); margin-right: 6px; } }
   .delai { margin: 20px 0 0; padding: 14px 18px; background: var(--vert); border-radius: 14px; font-weight: 600; }
   .forfait { padding-top: 72px; padding-bottom: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: center; }
   .forfait h2 { margin: 8px 0 20px; }
