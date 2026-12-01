@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProjetCarte from '../components/ProjetCarte.astro';
 import ServiceVisuel from '../components/ServiceVisuel.astro';
 import LogosReseaux from '../components/LogosReseaux.astro';
+import SitesDefile from '../components/SitesDefile.astro';
 import { avis as tousAvis, AVIS_URL } from '../data/avis';
 import { offres, type Offre } from '../data/offres';
 import { projets } from '../data/projets';
@@ -51,6 +52,7 @@ const jsonld = [
   </section>
 
   {o.logos && <LogosReseaux />}
+  {o.sitesDefile && <SitesDefile />}
 
   <section class="wrap pourqui" aria-labelledby="pourqui-t">
     <div>
@@ -197,7 +199,7 @@ const jsonld = [
     </section>
   )}
 
-  {exemples.length > 0 && (
+  {exemples.length > 0 && !o.sitesDefile && (
     <section class="wrap exemples" aria-labelledby="ex-t">
       <h2 id="ex-t" class="disp">Exemples</h2>
       <div class="grille">{exemples.map((p) => <ProjetCarte p={p} sizes="(max-width: 760px) 92vw, 33vw" />)}</div>

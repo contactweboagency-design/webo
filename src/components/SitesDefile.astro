@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { projets } from '../data/projets';
+
+// Projets qui ont un mockup ordinateur, plus l'app Outsider.
+const items = projets
+  .filter((p) => !p.sansPage && (p.mockup || p.slug === 'outsider'))
+  .map((p) => ({ slug: p.slug, titre: p.titre, presta: p.presta, img: p.mockup?.land ?? p.image, alt: p.mockup?.alt ?? p.titre }));
+---
+<section class="sites" aria-labelledby="sites-t">
+  <div class="wrap sites-tete">
+    <h2 id="sites-t" class="disp">Quelques sites réalisés</h2>
+    <a href="/projets">Tous les projets →</a>
+  </div>
+  <div class="fenetre">
+    <ul class="piste">
+      {[0, 1].map((copie) => items.map((it) => (
+        <li aria-hidden={copie === 1 ? 'true' : undefined}>
+          <a href={`/projets/${it.slug}`} tabindex={copie === 1 ? -1 : undefined}>
+            <Image src={it.img} alt={copie === 1 ? '' : it.alt} widths={[480, 800]} sizes="(max-width: 560px) 300px, 460px" />
+            <span class="nom disp">{it.titre}</span>
+            <span class="presta">{it.presta}</span>
+          </a>
+        </li>
+      )))}
+    </ul>
+  </div>
+</section>
+<style>
+  .sites { padding-top: 72px; display: flex; flex-direction: column; gap: 28px; }
+  .sites-tete { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+  .sites-tete h2 { margin: 0; font-size: clamp(40px, 5vw, 72px); }
+  .sites-tete a { font-weight: 700; }
+  .fenetre { overflow: hidden; padding: 8px 0 20px; }
+  .piste { list-style: none; margin: 0; padding: 0 0 0 24px; display: flex; gap: 24px; width: max-content; animation: defile 45s linear infinite; }
+  .fenetre:hover .piste, .fenetre:focus-within .piste { animation-play-state: paused; }
+  .piste li { width: 460px; flex: none; }
+  .piste a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+  .piste img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 3px solid var(--encre); border-radius: var(--radius); background: var(--blanc, #fff); transition: transform .3s; }
+  .piste a:hover img { transform: translateY(-4px); }
+  .nom { font-size: 26px; margin-top: 8px; }
+  .presta { color: var(--encre-2); font-weight: 600; }
+  @keyframes defile { to { transform: translateX(-50%); } }
+  @media (max-width: 560px) { .piste li { width: 300px; } .nom { font-size: 22px; } }
+  @media (prefers-reduced-motion: reduce) { .piste { animation-duration: 180s; } }
+</style>

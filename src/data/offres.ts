@@ -26,6 +26,8 @@ export interface Offre {
   logos?: boolean;
   /** Défilé des outils, avant les formules. */
   outils?: boolean;
+  /** Défilé des sites réalisés sous l'en-tête (remplace la section Exemples). */
+  sitesDefile?: boolean;
   /** Délai indicatif, affiché sous les étapes. */
   delai?: string;
   /** Formules à prix de départ (HT). */
@@ -77,6 +79,7 @@ export const offres: Offre[] = [
       { q: 'Et après la mise en ligne ?', r: 'Le forfait à 95 € HT par mois couvre l\'hébergement, le nom de domaine, les mises à jour et les petites modifications de textes ou d\'ergonomie. Les gros changements, comme une nouvelle page ou des contenus à retravailler, font l\'objet d\'un devis.' },
     ],
     outils: true,
+    sitesDefile: true,
     visuel: { type: 'site', fond: 'var(--encre)' },
     constats: [
       'Votre site date et vous n\'osez plus l\'envoyer à vos clients.',
