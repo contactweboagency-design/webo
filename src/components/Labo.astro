@@ -1,0 +1,31 @@
+---
+import { labo } from '../data/site';
+---
+<section id="labo" class="labo" aria-labelledby="labo-titre">
+  <div class="wrap interieur">
+    <div class="tete">
+      <h2 id="labo-titre" class="disp">Le <span>Labo</span></h2>
+      <p>Apps, identités et sites imaginés pour le plaisir de chercher. Des projets fictifs, clairement présentés comme tels.</p>
+    </div>
+    <div class="grille">
+      {labo.map((l) => (
+        <a class="carte" href="#labo" style={`background:${l.fond};color:${l.texte}`}>
+          <span class="eyebrow">{l.type} · fictif</span>
+          <span class="disp">{l.titre}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .labo { background: var(--bleu); color: var(--papier); }
+  .interieur { padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 40px; }
+  .tete { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: end; }
+  h2 { margin: 0; font-size: clamp(64px, 11vw, 168px); }
+  h2 span { color: var(--vert); }
+  .tete p { margin: 0; max-width: 420px; font-size: 18px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+  .carte { aspect-ratio: 3 / 4; border-radius: var(--radius); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .carte:hover { transform: translateY(-8px) rotate(-1deg); }
+  .carte .disp { font-size: 40px; }
+</style>

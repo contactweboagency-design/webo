@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import Monogramme from './Monogramme.astro';
+import { BOOKING_URL } from '../data/site';
+import velo from '../assets/projets/audinac-velo.jpg';
+import interview from '../assets/projets/cpts-interview-2.jpg';
+import fanion from '../assets/projets/rotary-fanion.jpg';
+---
+<section class="hero wrap" aria-labelledby="hero-titre">
+  <div class="texte">
+    <p class="eyebrow kicker"><span class="point" aria-hidden="true"></span>Luc Allain · freelance à Strasbourg</p>
+    <h1 id="hero-titre" class="disp titre">
+      Des sites et des images qui font <mark>venir du monde.</mark>
+    </h1>
+    <p class="chapo">
+      Site web, SEO, réseaux, photo, vidéo et drone. Un seul interlocuteur pour les TPE, les campings et les pros du bien-être, en Alsace et partout en France.
+    </p>
+    <div class="actions">
+      <a class="btn btn--sig" href={BOOKING_URL}>Réserver un appel de 30 min <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#projets">Voir les projets</a>
+    </div>
+    <ul class="preuves" aria-label="En bref">
+      <li><strong class="disp">20+</strong> projets livrés</li>
+      <li><strong class="disp">4</strong> métiers, 1 interlocuteur</li>
+      <li><strong class="disp">30 min</strong> d'appel offert</li>
+    </ul>
+  </div>
+
+  <div class="collage" aria-label="Aperçu de projets réalisés">
+    <Monogramme height="100%" class="filigrane" />
+    <figure class="carte c1">
+      <Image src={velo} alt="Vélos de randonneurs chargés devant une tente, sur un emplacement ombragé du camping d'Audinac" widths={[480, 800, 1100]} sizes="(max-width: 900px) 70vw, 34vw" loading="eager" fetchpriority="high" />
+      <figcaption><span>Photo · drone</span>Camping d'Audinac</figcaption>
+    </figure>
+    <figure class="carte c2">
+      <Image src={interview} alt="Médecin interviewé à son bureau pour la vidéo de la CPTS Erstein" widths={[360, 600]} sizes="(max-width: 900px) 45vw, 20vw" loading="eager" />
+      <figcaption><span>Vidéo</span>CPTS Erstein</figcaption>
+    </figure>
+    <figure class="carte c3">
+      <Image src={fanion} alt="Fanion du Rotary Club Strasbourg Kléber sur une table de gala" widths={[300, 500]} sizes="(max-width: 900px) 38vw, 15vw" loading="eager" />
+      <figcaption><span>Photo</span>Rotary Kléber</figcaption>
+    </figure>
+    <div class="badge disp" aria-hidden="true"><span>Dispo<br />2027</span></div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 48px; align-items: center; padding-top: clamp(24px, 4vw, 56px); padding-bottom: 96px;
+  }
+  .kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 24px; }
+  .point { width: 10px; height: 10px; border-radius: 50%; background: #2FBF5B; box-shadow: 0 0 0 4px rgba(47,191,91,.18); }
+  .titre { margin: 0; font-size: clamp(56px, 7.6vw, 132px); line-height: 0.96; }
+  mark {
+    background: linear-gradient(transparent 0.26em, var(--vert) 0.26em, var(--vert) 0.98em, transparent 0.98em); color: var(--encre); padding: 0 0.1em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .chapo { margin: 28px 0 0; max-width: 560px; font-size: clamp(18px, 1.5vw, 21px); color: var(--encre-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .preuves { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 12px 36px; font-size: 15px; color: var(--encre-2); }
+  .preuves li { display: flex; align-items: baseline; gap: 8px; }
+  .preuves strong { font-size: 34px; color: var(--encre); }
+
+  .collage { position: relative; aspect-ratio: 1 / 1.02; min-width: 0; }
+  .collage :global(.filigrane) { position: absolute; left: 0; top: 0; height: 64%; }
+  .carte {
+    position: absolute; margin: 0; background: #fff; padding: 10px 10px 0; border-radius: 22px;
+    border: 2px solid var(--encre); box-shadow: 8px 8px 0 var(--encre);
+    transition: transform .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .carte img { width: 100%; aspect-ratio: var(--ar); object-fit: cover; border-radius: 14px; }
+  .carte figcaption { display: flex; justify-content: space-between; gap: 8px; padding: 10px 4px 12px; font-size: 13px; font-weight: 600; }
+  .carte figcaption span { color: var(--encre-2); font-weight: 500; }
+  .c1 figcaption { justify-content: flex-end; }
+  .c1 figcaption span { display: none; }
+  .c1 { --ar: 4 / 3; width: 64%; right: 0; top: 2%; transform: rotate(3deg); z-index: 2; }
+  .c2 { --ar: 4 / 5; width: 36%; left: 2%; bottom: 0; transform: rotate(-5deg); z-index: 3; }
+  .c3 { --ar: 3 / 4; width: 31%; right: 6%; bottom: 0; transform: rotate(6deg); z-index: 1; }
+  .collage:hover .c1 { transform: rotate(1deg) translateY(-6px); }
+  .collage:hover .c2 { transform: rotate(-7deg) translate(-6px, -4px); }
+  .collage:hover .c3 { transform: rotate(9deg) translate(6px, 0); }
+  .badge {
+    position: absolute; right: -2%; top: -5%; z-index: 4; width: 118px; height: 118px; border-radius: 50%;
+    background: var(--bleu); color: var(--vert); display: grid; place-items: center; text-align: center;
+    font-size: 24px; line-height: 0.95; animation: tourne 14s linear infinite;
+  }
+  @keyframes tourne { from { transform: rotate(-12deg); } to { transform: rotate(348deg); } }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-bottom: 72px; }
+    .collage { width: min(100%, 560px); margin: 0 auto; }
+    .badge { width: 84px; height: 84px; font-size: 17px; }
+    .carte { padding: 6px 6px 0; border-radius: 16px; box-shadow: 5px 5px 0 var(--encre); }
+    .carte img { border-radius: 11px; }
+    .carte figcaption { font-size: 11px; padding: 7px 2px 8px; }
+    .carte figcaption span { display: none; }
+    .c1 { width: 70%; }
+    .c2 { width: 42%; }
+    .c3 { width: 36%; right: 2%; }
+  }
+</style>

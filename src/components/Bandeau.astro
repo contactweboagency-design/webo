@@ -1,0 +1,17 @@
+---
+const items = ['Sites web', 'SEO', 'Réseaux sociaux', 'Mailing', 'Photo', 'Vidéo', 'Drone'];
+---
+<section class="bandeau" aria-label="Prestations">
+  <p class="sr-only">{items.join(', ')}</p>
+  <div class="piste disp" aria-hidden="true">
+    {[0, 1].map(() => items.map((t) => (<><span>{t}</span><span class="etoile">✶</span></>)))}
+  </div>
+</section>
+<style>
+  .bandeau {
+    background: var(--bleu); color: var(--vert); border-block: 3px solid var(--encre);
+    transform: rotate(-2deg); width: 110%; margin-left: -5%; overflow: hidden; padding: 22px 0;
+  }
+  .piste { display: flex; width: max-content; gap: 48px; padding-right: 48px; font-size: clamp(32px, 4.5vw, 64px); animation: defile 28s linear infinite; }
+  @keyframes defile { to { transform: translateX(-50%); } }
+</style>

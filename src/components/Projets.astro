@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import { projetsALaUne } from '../data/projets';
+const tailles = [7, 5, 5, 7];
+const decalages = ['0', '120px', '0', '80px'];
+const ratios = ['16 / 11', '4 / 5', '4 / 5', '16 / 11'];
+---
+<section id="projets" class="wrap projets" aria-labelledby="projets-titre">
+  <div class="tete">
+    <h2 id="projets-titre" class="disp">Projets<sup>(20+)</sup></h2>
+    <p>Des campings, des thérapeutes, des associations, des festivals. Des vrais clients, des vrais résultats.</p>
+  </div>
+  <div class="grille">
+    {projetsALaUne.map((p, i) => (
+      <a class="carte" href={p.lien ?? '#'} style={`--span:${tailles[i]};--mt:${decalages[i]};--ar:${ratios[i]};--teinte:${p.teinte}`} target={p.lien ? '_blank' : undefined} rel={p.lien ? 'noopener' : undefined}>
+        <div class="visuel">
+          {p.image
+            ? <Image src={p.image} alt={p.alt ?? ''} widths={[600, 900, 1300]} sizes="(max-width: 760px) 92vw, 50vw" />
+            : <div class="vide"><span class="disp">{p.titre}</span><span class="eyebrow">Capture du site à venir</span></div>}
+          <span class="plus">Voir le projet →</span>
+        </div>
+        <div class="meta"><span>{p.numero} · {p.presta} · {p.lieu}</span><span>{p.annee}</span></div>
+        <h3 class="disp">{p.titre}</h3>
+      </a>
+    ))}
+  </div>
+  <a class="btn btn--ghost tous" href="#projets">Tous les projets</a>
+</section>
+<style>
+  .projets { padding-top: 128px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 48px; }
+  .tete { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: end; }
+  h2 { margin: 0; font-size: clamp(56px, 9vw, 140px); }
+  sup { font-size: 0.3em; color: var(--sig); vertical-align: top; }
+  .tete p { margin: 0; max-width: 380px; color: var(--encre-2); }
+  .grille { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .carte { grid-column: span var(--span); margin-top: var(--mt); min-width: 0; text-decoration: none; display: flex; flex-direction: column; gap: 14px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .carte:hover { transform: translateY(-8px) rotate(-1deg); }
+  .visuel { position: relative; aspect-ratio: var(--ar); border-radius: 28px; overflow: hidden; border: 3px solid var(--encre); background: var(--teinte); }
+  .visuel img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .carte:hover .visuel img { transform: scale(1.04); }
+  .vide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; }
+  .vide .disp { font-size: clamp(40px, 5vw, 72px); }
+  .plus { position: absolute; right: 18px; bottom: 18px; background: var(--encre); color: var(--papier); font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 999px; opacity: 0; transition: opacity .25s; }
+  .carte:hover .plus, .carte:focus-visible .plus { opacity: 1; }
+  .meta { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; }
+  h3 { margin: 0; font-size: clamp(30px, 3.6vw, 48px); }
+  .tous { align-self: center; }
+  @media (max-width: 760px) {
+    .carte { grid-column: span 12; margin-top: 0; }
+    .projets { padding-top: 96px; }
+  }
+</style>

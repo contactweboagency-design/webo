@@ -1,0 +1,16 @@
+---
+interface Props { width?: string; w?: string; ebo?: string; label?: string; }
+const { width = '92px', w = 'var(--grad)', ebo = 'var(--encre)', label } = Astro.props;
+---
+<span class="logo" style={`--lw:${width};--a:${w};--b:${ebo}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <i></i><b></b>
+</span>
+<style>
+  .logo { position: relative; display: inline-block; width: var(--lw); aspect-ratio: 684 / 506; flex: none; }
+  .logo > i, .logo > b {
+    position: absolute; inset: 0; background: var(--a);
+    -webkit-mask: url(/logo/logo-w.png) center / contain no-repeat;
+    mask: url(/logo/logo-w.png) center / contain no-repeat;
+  }
+  .logo > b { background: var(--b); -webkit-mask-image: url(/logo/logo-ebo.png); mask-image: url(/logo/logo-ebo.png); }
+</style>

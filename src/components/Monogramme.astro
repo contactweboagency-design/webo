@@ -1,0 +1,12 @@
+---
+interface Props { height?: string; fill?: string; class?: string; }
+const { height = '1em', fill = 'var(--grad)', class: cls } = Astro.props;
+---
+<span class:list={['mono', cls]} style={`--mh:${height};--a:${fill}`} aria-hidden="true"></span>
+<style>
+  .mono {
+    display: inline-block; height: var(--mh); aspect-ratio: 432 / 502; background: var(--a);
+    -webkit-mask: url(/logo/logo-wmono.png) center / contain no-repeat;
+    mask: url(/logo/logo-wmono.png) center / contain no-repeat;
+  }
+</style>

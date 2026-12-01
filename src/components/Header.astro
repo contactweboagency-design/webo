@@ -1,0 +1,31 @@
+---
+import Logo from './Logo.astro';
+import { BOOKING_URL } from '../data/site';
+---
+<header class="wrap header">
+  <a href="/" class="brand" aria-label="Webo, par Luc Allain, accueil">
+    <Logo width="88px" />
+    <span class="par">par Luc Allain</span>
+  </a>
+  <nav aria-label="Navigation principale">
+    <a href="#projets">Projets</a>
+    <a href="#offres">Offres</a>
+    <a href="#labo">Labo</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn--encre cta" href={BOOKING_URL}>Réserver un appel</a>
+</header>
+<style>
+  .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 20px; padding-bottom: 20px; }
+  .brand { display: flex; align-items: flex-end; gap: 10px; text-decoration: none; }
+  .par { font-family: var(--display); font-weight: 600; font-stretch: 75%; font-size: 17px; line-height: 1; padding-bottom: 3px; }
+  nav { display: flex; gap: 28px; font-weight: 500; font-size: 15px; }
+  nav a { text-decoration: none; background: linear-gradient(var(--sig), var(--sig)) 0 100% / 0 2px no-repeat; transition: background-size .25s; padding-bottom: 2px; }
+  nav a:hover { background-size: 100% 2px; }
+  .cta { padding: 14px 22px; font-size: 15px; }
+  @media (max-width: 760px) {
+    nav { order: 3; width: 100%; justify-content: space-between; gap: 12px; }
+    .cta { padding: 12px 16px; font-size: 14px; }
+    .par { display: none; }
+  }
+</style>

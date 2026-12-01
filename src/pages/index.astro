@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Bandeau from '../components/Bandeau.astro';
+import Projets from '../components/Projets.astro';
+import Offres from '../components/Offres.astro';
+import Labo from '../components/Labo.astro';
+import Contact from '../components/Contact.astro';
+---
+<Base
+  title="Webo, par Luc Allain · Sites web, SEO, photo et vidéo à Strasbourg"
+  description="Luc Allain, freelance à Strasbourg : sites web, SEO, réseaux, photo, vidéo et drone pour les TPE, campings et pros du bien-être, partout en France."
+>
+  <Header />
+  <main id="contenu">
+    <Hero />
+    <Bandeau />
+    <Projets />
+    <Offres />
+    <Labo />
+  </main>
+  <Contact />
+</Base>

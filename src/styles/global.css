@@ -1,0 +1,65 @@
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/500.css';
+@import '@fontsource/instrument-sans/600.css';
+
+:root {
+  --papier: #F4EFE6;
+  --papier-2: #EAE3D6;
+  --encre: #141210;
+  --encre-2: #3A3633;
+  --sig: #FF4B23;
+  --eclat: #FFB03A;
+  --bleu: #2B2BD9;
+  --vert: #C8F04B;
+  --grad: linear-gradient(35deg, var(--eclat) 8%, var(--sig) 72%);
+  --display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --texte: 'Instrument Sans', system-ui, sans-serif;
+  --max: 1360px;
+  --gutter: clamp(16px, 3vw, 40px);
+  --radius: 24px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+main, footer { overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.disp {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  border-radius: 999px; font-weight: 600; font-size: 17px; line-height: 1;
+  padding: 18px 28px; text-decoration: none; border: 2px solid transparent;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s, color .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--sig { background: var(--sig); color: var(--encre); }
+.btn--encre { background: var(--encre); color: var(--papier); }
+.btn--ghost { border-color: var(--encre); color: var(--encre); }
+.btn--ghost:hover { background: var(--encre); color: var(--papier); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
