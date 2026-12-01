@@ -49,18 +49,18 @@ const jsonld = [
       <ul class="tags">{p.categories.map((c) => <li>{categories[c]}</li>)}</ul>
     </header>
 
+    {p.youtube && (
+      <div class="wrap video" id="video">
+        <div class="cadre">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${p.youtube}`} title={`Vidéo : ${p.titre}`} allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    )}
+
     {p.image && (
       <figure class="wrap couverture">
         <Image src={p.image} alt={p.alt ?? ''} widths={[800, 1300, 1900]} sizes="(max-width: 1360px) 100vw, 1360px" loading="eager" fetchpriority="high" />
       </figure>
-    )}
-
-    {p.youtube && (
-      <div class="wrap video">
-        <div class="cadre">
-          <iframe src={`https://www.youtube-nocookie.com/embed/${p.youtube}`} title={`Vidéo : ${p.titre}`} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      </div>
     )}
 
     {p.site && (
@@ -134,7 +134,7 @@ const jsonld = [
   .posts a { font-weight: 600; text-underline-offset: 4px; }
   .couverture { margin: 0 auto; }
   .couverture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px; border: 3px solid var(--encre); }
-  .video { margin-top: 40px; }
+  .video { margin-bottom: 40px; }
   .cadre { aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; border: 3px solid var(--encre); background: var(--encre); }
   .cadre iframe { width: 100%; height: 100%; border: 0; display: block; }
   .site { margin-top: 56px; display: flex; flex-direction: column; gap: 16px; }

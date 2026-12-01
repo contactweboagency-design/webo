@@ -98,6 +98,7 @@ export const projets: Projet[] = [
     lieu: 'Ariège',
     annee: '2024 → 2026',
     teinte: '#E6F5C2',
+    youtube: '_eoFKhpcFds',
     image: audinacTerrasse,
     alt: 'Vacanciers à table sous la terrasse couverte du camping, en plein été',
     lien: 'https://camping-audinaclesbains.com',

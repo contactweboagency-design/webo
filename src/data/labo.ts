@@ -28,6 +28,8 @@ export interface Experience {
   description: string;
   recit: { titre: string; texte: string }[];
   galerie?: { src: ImageMetadata; alt: string }[];
+  /** Identifiant YouTube d'une vidéo du projet. */
+  youtube?: string;
 }
 
 export const labo: Experience[] = [
@@ -110,14 +112,15 @@ export const labo: Experience[] = [
   {
     slug: 'air-france-ysl',
     titre: 'Air France × YSL',
-    type: 'Moodboard, logo, affiches, site',
+    type: 'Moodboard, logo, affiches, site, pub vidéo',
     cadre: 'Projet ISCOM',
     annee: '',
     fond: 'var(--bleu)',
     texte: 'var(--papier)',
     image: airfrance,
+    youtube: '5djcrfLKfKc',
     alt: "Page d'accueil du site Air France × Yves Saint Laurent, une malle de voyage en clair-obscur",
-    description: "Air France × Yves Saint Laurent, collaboration imaginée à l'ISCOM : moodboard, logo, affiches et site de l'exposition.",
+    description: "Air France × Yves Saint Laurent, collaboration imaginée à l'ISCOM : moodboard, logo, affiches, site de l'exposition et pub vidéo.",
     recit: [
       { titre: 'Le brief', texte: "Imaginer une collaboration entre deux icônes françaises autour d'une exposition : l'élégance française prend son envol." },
       { titre: 'Le résultat', texte: 'Moodboard, logo commun, affiches et page d’accueil du site, dans un clair-obscur feutré.' },

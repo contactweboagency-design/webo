@@ -19,6 +19,7 @@ const Tag = href ? 'a' : 'div';
       ? <div class="ecran"><span class="barre" aria-hidden="true"><i></i><i></i><i></i></span><Image src={p.site.src} alt={p.site.alt} widths={[400, 800]} sizes={sizes} /></div>
       : <div class="vide"><span class="disp">{p.titre}</span><span class="eyebrow">{p.statut ?? 'Capture du site à venir'}</span></div>}
     {p.statut && p.image && <span class="statut">{p.statut}</span>}
+    {p.youtube && !p.statut && <span class="statut video">▶ Vidéo</span>}
     {href && <span class="plus">Voir le projet →</span>}
   </div>
   <div class="meta"><span>{p.numero} · {p.presta} · {p.lieu}</span><span>{p.annee}</span></div>
