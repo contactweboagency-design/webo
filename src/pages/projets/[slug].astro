@@ -66,7 +66,11 @@ const jsonld = [
     {p.site && (
       <section class:list={['wrap', 'site', { premier: !p.image }]} aria-label="Le site en ligne">
         {p.image && <p class="eyebrow">Le site en ligne</p>}
-        <a href={p.lien} target="_blank" rel="noopener" class="lien-site"><SiteCapture src={p.site.src} alt={p.site.alt} url={p.site.url} eager={!p.image} /></a>
+        <a href={p.lien} target="_blank" rel="noopener" class="lien-site">
+          {p.mockup
+            ? <Image class="mockup" src={p.mockup.land} alt={p.mockup.alt} widths={[800, 1200, 1600, 2400, 3200]} sizes="(max-width: 1200px) 94vw, 1200px" loading={p.image ? 'lazy' : 'eager'} />
+            : <SiteCapture src={p.site.src} alt={p.site.alt} url={p.site.url} eager={!p.image} />}
+        </a>
       </section>
     )}
 
@@ -127,7 +131,8 @@ const jsonld = [
   .cadre iframe { width: 100%; height: 100%; border: 0; display: block; }
   .site { margin-top: 56px; display: flex; flex-direction: column; gap: 16px; }
   .site.premier { margin-top: 0; }
-  .site .lien-site { display: block; max-width: 1100px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .site .mockup { display: block; width: 100%; height: auto; border-radius: 28px; border: 3px solid var(--encre); }
+  .site .lien-site { display: block; max-width: 1200px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
   .site .lien-site:hover { transform: translateY(-4px) rotate(-.4deg); }
   .corps { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; padding-top: 72px; padding-bottom: 72px; }
   .cote { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; position: sticky; top: 24px; align-self: start; }

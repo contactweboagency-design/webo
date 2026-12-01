@@ -25,6 +25,12 @@ import outsiderApp from '../assets/projets/outsider-app.jpg';
 import siteAudinac from '../assets/sites/camping-audinac.png';
 import siteChemins from '../assets/sites/chemins-equilibre.png';
 import siteAero from '../assets/sites/aero-osteo.png';
+import mkAudinacLand from '../assets/mockups/audinac-land.jpg';
+import mkAudinacPort from '../assets/mockups/audinac-port.jpg';
+import mkCheminsLand from '../assets/mockups/chemins-land.jpg';
+import mkCheminsPort from '../assets/mockups/chemins-port.jpg';
+import mkAeroLand from '../assets/mockups/aero-land.jpg';
+import mkAeroPort from '../assets/mockups/aero-port.jpg';
 
 export type Categorie = 'web' | 'photo-video' | 'reseaux' | 'seo';
 export const categories: Record<Categorie, string> = {
@@ -53,6 +59,8 @@ export interface Projet {
   youtube?: string;
   /** Capture de la page d'accueil du site livré. */
   site?: { src: ImageMetadata; alt: string; url: string };
+  /** Mockup HD (ordinateur + téléphone) du site en ligne. */
+  mockup?: { land: ImageMetadata; port: ImageMetadata; alt: string };
   statut?: string;
   /** Pas encore d'étude de cas publiée : la carte ne mène nulle part. */
   sansPage?: boolean;
@@ -81,6 +89,7 @@ export const projets: Projet[] = [
     alt: 'Vacanciers à table sous la terrasse couverte du camping, en plein été',
     lien: 'https://camping-audinaclesbains.com',
     site: { src: siteAudinac, alt: "Page d'accueil du site du camping : « Camping Ariège, Parc d'Audinac les Bains », note 4,6/5", url: 'camping-audinaclesbains.com' },
+    mockup: { land: mkAudinacLand, port: mkAudinacPort, alt: "Le site du camping d'Audinac sur ordinateur et sur téléphone" },
     lienLabel: 'Voir le site du camping',
     seoTitle: "Création de site internet pour camping : Camping Parc d'Audinac les Bains",
     description:
@@ -128,6 +137,7 @@ export const projets: Projet[] = [
     teinte: '#FFD9C2',
     lien: 'https://www.les-chemins-de-lequilibre.fr',
     site: { src: siteChemins, alt: "Page d'accueil des Chemins de l'Équilibre : « Photothérapie et soins transgénérationnels à Strasbourg »", url: 'les-chemins-de-lequilibre.fr' },
+    mockup: { land: mkCheminsLand, port: mkCheminsPort, alt: "Le site des Chemins de l'Équilibre sur ordinateur et sur téléphone" },
     lienLabel: 'Voir le site',
     description:
       "Site WordPress et photos pour Les Chemins de l'Équilibre, cabinet de thérapie à Strasbourg : un site qui rassure, présente les accompagnements et pousse à la prise de rendez-vous.",
@@ -319,6 +329,7 @@ export const projets: Projet[] = [
     teinte: '#D4ECFF',
     lien: 'https://aero-osteo.com',
     site: { src: siteAero, alt: "Page d'accueil du site d'AERO Ostéo : « Association de formation ostéopathique certifiée »", url: 'aero-osteo.com' },
+    mockup: { land: mkAeroLand, port: mkAeroPort, alt: "Le site d'AERO Ostéo sur ordinateur et sur téléphone" },
     lienLabel: 'Voir le site',
     seoTitle: 'Création du site internet WordPress : AERO Ostéo',
     description:
