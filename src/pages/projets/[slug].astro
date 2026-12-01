@@ -49,6 +49,17 @@ const jsonld = [
       <ul class="tags">{p.categories.map((c) => <li>{categories[c]}</li>)}</ul>
     </header>
 
+    {p.reels && (
+      <section class="wrap reels" aria-label="Les vidéos">
+        {p.reels.map((r) => (
+          <figure>
+            <div class="reel"><iframe src={`https://www.instagram.com/p/${r.id}/embed/`} title={`Vidéo Instagram : ${r.label}`} loading="lazy" allowfullscreen></iframe></div>
+            <figcaption><a href={`https://www.instagram.com/p/${r.id}/`} target="_blank" rel="noopener">{r.label} ↗</a></figcaption>
+          </figure>
+        ))}
+      </section>
+    )}
+
     {p.youtube && (
       <div class="wrap video" id="video">
         <div class="cadre">
@@ -135,6 +146,11 @@ const jsonld = [
   .couverture { margin: 0 auto; }
   .couverture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px; border: 3px solid var(--encre); }
   .video { margin-bottom: 40px; }
+  .reels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 420px)); justify-content: center; gap: 32px; margin-bottom: 56px; }
+  .reels figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .reel { aspect-ratio: 9 / 17.5; border-radius: 28px; overflow: hidden; border: 3px solid var(--encre); background: #fff; }
+  .reel iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .reels figcaption a { font-weight: 600; text-underline-offset: 4px; }
   .cadre { aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; border: 3px solid var(--encre); background: var(--encre); }
   .cadre iframe { width: 100%; height: 100%; border: 0; display: block; }
   .site { margin-top: 56px; display: flex; flex-direction: column; gap: 16px; }

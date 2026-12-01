@@ -32,7 +32,7 @@ import iscom24hEcran from '../assets/projets/iscom-24h-ecran.jpg';
 import iscom24hCartes from '../assets/projets/iscom-24h-cartes.jpg';
 import iscom24hEquipe from '../assets/projets/iscom-24h-equipe.jpg';
 import iscom24hAtelier from '../assets/projets/iscom-24h-atelier.jpg';
-import iscom24hRires from '../assets/projets/iscom-24h-rires.jpg';
+import iscom24hPresentation from '../assets/projets/iscom-24h-presentation.jpg';
 import siteAudinac from '../assets/sites/camping-audinac.png';
 import siteChemins from '../assets/sites/chemins-equilibre.png';
 import siteAero from '../assets/sites/aero-osteo.png';
@@ -85,6 +85,8 @@ export interface Projet {
   galerie?: Visuel[];
   /** Publications Instagram liées au projet. */
   posts?: { label: string; url: string }[];
+  /** Réels Instagram intégrés en haut de la page (identifiant du post). */
+  reels?: { label: string; id: string }[];
 }
 
 export const projets: Projet[] = [
@@ -268,12 +270,14 @@ export const projets: Projet[] = [
       { src: iscom24hCartes, alt: 'Cartes du jeu imaginé par une équipe pendant les 24h Créa' },
       { src: iscom24hEquipe, alt: 'Une équipe concentrée sur ses ordinateurs pendant les 24h Créa' },
       { src: iscom24hAtelier, alt: "Une intervenante échange avec une étudiante pendant les 24h Créa" },
-      { src: iscom24hRires, alt: 'Deux étudiantes éclatent de rire pendant les 24h Créa' },
+      { src: iscom24hPresentation, alt: 'Une intervenante échange avec les étudiants pendant les 24h Créa' },
       { src: iscomClasseEir, alt: "Photo de classe en plongée d'une promotion de l'ISCOM, serrée dans un escalier" },
     ],
+    reels: [
+      { label: 'Les 24h Créa', id: 'Df9-NYin-eT' },
+      { label: 'Le gala 2025', id: 'DS2DAbPDQ-v' },
+    ],
     posts: [
-      { label: 'Le réel des 24h Créa', url: 'https://www.instagram.com/p/Df9-NYin-eT/' },
-      { label: 'Le réel du gala 2025', url: 'https://www.instagram.com/p/DS2DAbPDQ-v/' },
       { label: 'Les photos du gala 2025', url: 'https://www.instagram.com/p/DSkt46LDYsd/' },
       { label: 'La vidéo du projet Munstercard', url: 'https://www.instagram.com/p/DXwm79YIZHs/' },
     ],
