@@ -94,12 +94,29 @@ const jsonld = [
     <div>
       <h2 class="disp">Les étapes</h2>
       <ol>{o.etapes.map((e) => <li>{e}</li>)}</ol>
+      {o.delai && <p class="delai"><strong>Délai :</strong> {o.delai}</p>}
     </div>
     <div>
       <h2 class="disp">Ce que vous recevez</h2>
       <ul>{o.livrables.map((l) => <li>{l}</li>)}</ul>
     </div>
   </section>
+
+  {o.forfait && (
+    <section class="wrap forfait" id="forfait" aria-labelledby="forfait-t">
+      <div class="f-txt">
+        <p class="eyebrow">Après la mise en ligne</p>
+        <h2 id="forfait-t" class="disp">{o.forfait.titre}</h2>
+        <p>{o.forfait.intro}</p>
+        <p class="f-hors">{o.forfait.horsForfait}</p>
+      </div>
+      <div class="f-carte">
+        <p class="f-prix"><strong class="disp">{o.forfait.prix}</strong><span>{o.forfait.periode}</span></p>
+        <ul>{o.forfait.inclus.map((x) => <li>{x}</li>)}</ul>
+        <p class="f-prop">Le site reste votre propriété. Si vous changez de prestataire, je vous le remets clés en main (frais de transfert).</p>
+      </div>
+    </section>
+  )}
 
   {o.tarifs && (
     <section class="wrap tarifs" id="tarifs" aria-labelledby="tarifs-t">
@@ -226,6 +243,20 @@ const jsonld = [
   ol li, .duo ul li { padding: 16px 0; border-top: 2px solid var(--encre); font-weight: 600; font-size: 19px; display: flex; gap: 16px; }
   ol li::before { counter-increment: e; content: counter(e, decimal-leading-zero); color: var(--sig); font-family: var(--display); font-weight: 800; }
   .duo ul li::before { content: '✓'; color: var(--sig); }
+  .delai { margin: 20px 0 0; padding: 14px 18px; background: var(--vert); border-radius: 14px; font-weight: 600; }
+  .forfait { padding-top: 72px; padding-bottom: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: center; }
+  .forfait h2 { margin: 8px 0 20px; }
+  .f-txt p { margin: 0; max-width: 46ch; font-size: 19px; }
+  .f-txt .f-hors { margin-top: 16px; color: var(--encre-2); font-size: 16px; }
+  .f-carte { background: var(--eclat); border: 3px solid var(--encre); border-radius: var(--radius); padding: 32px; box-shadow: 10px 10px 0 var(--encre); display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .f-prix { margin: 0; display: flex; align-items: baseline; gap: 12px; }
+  .f-prix strong { font-size: clamp(64px, 7vw, 104px); line-height: .9; }
+  .f-prix span { font-weight: 700; font-size: 20px; }
+  .f-carte ul { list-style: none; margin: 0; padding: 0; }
+  .f-carte li { padding: 12px 0 12px 30px; border-top: 2px solid var(--encre); font-weight: 600; position: relative; }
+  .f-carte li::before { content: '✓'; position: absolute; left: 0; font-weight: 800; }
+  .f-prop { margin: 0; font-size: 15px; }
+  @media (max-width: 860px) { .forfait { grid-template-columns: minmax(0, 1fr); } .f-carte { box-shadow: 6px 6px 0 var(--encre); margin-right: 6px; padding: 24px; } }
   .tarifs { padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
   .tarifs h2 { margin: 0; }
   .t-intro { margin: -8px 0 0; max-width: 62ch; font-size: 19px; color: var(--encre-2); }

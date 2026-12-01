@@ -21,6 +21,10 @@ export interface Offre {
   preuve?: { titre: string; texte: string; chiffres: { valeur: string; label: string }[]; source: string; lien: string };
   /** Extrait mot pour mot d'un avis Google (auteur = champ `auteur` de data/avis.ts). */
   avis?: { auteur: string; extrait: string };
+  /** Forfait mensuel après la mise en ligne. */
+  /** Délai indicatif, affiché sous les étapes. */
+  delai?: string;
+  forfait?: { titre: string; prix: string; periode: string; intro: string; inclus: string[]; horsForfait: string };
   tarifs?: {
     intro: string;
     grilles: { titre: string; sousTitre: string; lignes: { duree: string; detail?: string; prix: string; reco?: boolean }[]; inclus: string }[];
@@ -54,11 +58,12 @@ export const offres: Offre[] = [
       { q: 'Je pourrai le modifier seul ?', r: 'Oui. Le back-office est pensé pour une équipe non technique, et je vous forme à la livraison, sur WordPress ou sur l\'outil choisi, avec un tutoriel à garder sous la main.' },
       { q: 'À qui appartient le site ?', r: 'À vous. Je le crée et je le gère, mais il reste votre propriété : vous avez la main dessus et vous pouvez le modifier quand vous voulez.' },
       { q: 'Et si je veux changer de prestataire ?', r: 'Aucun problème. Je vous remets le site clés en main et je fais le nécessaire pour que vous le récupériez, ou pour qu\'une autre agence le reprenne. Pas de site supprimé ni de chantage : seuls des frais de transfert s\'appliquent.' },
-      { q: 'Qui s\'occupe de l\'hébergement et du nom de domaine ?', r: 'Moi. Je gère l\'hébergement et je renouvelle chaque année votre nom de domaine, pour que vous n\'ayez pas à y penser.' },
+      { q: 'Qui s\'occupe de l\'hébergement et du nom de domaine ?', r: 'Moi. L\'hébergement, le nom de domaine et la maintenance sont compris dans un forfait de 95 € par mois. Je renouvelle votre nom de domaine chaque année, vous n\'avez pas à y penser.' },
       { q: 'Vous faites aussi les photos ?', r: 'Oui, c’est même ce qui fait la différence. Photo, vidéo et drone sont faits par moi, pour le site.' },
       { q: 'Combien coûte un site ?', r: 'Ça dépend du nombre de pages, des fonctions (réservation, prise de rendez-vous, blog) et des contenus à produire. Après l\'appel de 30 min, vous recevez un devis détaillé, sans surprise.' },
       { q: 'J\'ai déjà un site : on repart de zéro ?', r: 'Pas forcément. Je regarde d\'abord ce qui fonctionne, surtout les pages qui ramènent du trafic Google, pour ne rien perdre pendant la refonte.' },
-      { q: 'Et après la mise en ligne ?', r: 'Je reste joignable pour les questions et les évolutions. Si vous le souhaitez, je m\'occupe aussi des mises à jour, du référencement et des contenus.' },
+      { q: 'Combien de temps pour créer un site ?', r: 'Deux semaines en moyenne, et c\'est plutôt une fourchette haute. Le délai dépend surtout de la validation des pages et des textes : plus on avance vite ensemble, plus le site est en ligne tôt.' },
+      { q: 'Et après la mise en ligne ?', r: 'Le forfait à 95 € par mois couvre l\'hébergement, le nom de domaine, les mises à jour et les petites modifications de textes ou d\'ergonomie. Les gros changements, comme une nouvelle page ou des contenus à retravailler, font l\'objet d\'un devis.' },
     ],
     visuel: { type: 'site', fond: 'var(--encre)' },
     constats: [
@@ -79,6 +84,20 @@ export const offres: Offre[] = [
       lien: '/projets/camping-audinac',
     },
     avis: { auteur: "Camping Parc d'Audinac les Bains", extrait: 'Il a parfaitement compris nos besoins et a su les traduire en un site moderne, fluide et adapté à nos clients.' },
+    delai: 'Deux semaines en moyenne, selon la rapidité de validation des pages et des textes.',
+    forfait: {
+      titre: 'Hébergement et maintenance',
+      prix: '95 €',
+      periode: 'par mois',
+      intro: 'Une fois le site en ligne, un seul forfait couvre tout ce qui le fait tourner. Vous ne gérez ni serveur, ni renouvellement, ni mises à jour.',
+      inclus: [
+        'Hébergement du site',
+        'Nom de domaine, renouvelé chaque année',
+        'Mises à jour du site et des extensions',
+        'Petites modifications de textes ou d’ergonomie',
+      ],
+      horsForfait: 'Les plus gros changements, comme l’ajout d’une page ou des contenus à retravailler, font l’objet d’un devis à part.',
+    },
     fond: 'var(--sig)',
   },
   {
@@ -216,7 +235,7 @@ export const offres: Offre[] = [
     projets: ['camping-audinac', 'odonata', 'cpts-erstein', 'rotary-strasbourg-kleber', 'iscom-strasbourg'],
     faq: [
       { q: 'Le drone, c’est autorisé partout ?', r: 'Non, certaines zones sont réglementées. Je vérifie avant chaque vol et fais les démarches si besoin.' },
-      { q: 'Vous vous déplacez ?', r: 'Oui, en Alsace et partout en France. Le camping d’Audinac est en Ariège. Au-delà de 30 km de Benfeld, le déplacement est facturé 0,50 €/km.' },
+      { q: 'Vous vous déplacez ?', r: 'Oui, en Alsace et partout en France. Le camping d’Audinac est en Ariège. Au-delà de 30 km de Strasbourg, le déplacement est facturé 0,50 €/km.' },
       { q: 'En combien de temps je reçois les fichiers ?', r: 'Sous 5 jours ouvrables. En urgence, moins de 48 h, avec un supplément de 30 %.' },
       { q: 'Je peux utiliser les images partout ?', r: 'Oui : réseaux, site, impression. Les droits d\'usage pour vos supports sont compris.' },
     ],
@@ -263,7 +282,7 @@ export const offres: Offre[] = [
       options: [
         { titre: 'Drone', detail: 'Photos et images aériennes', prix: '100 – 150 €' },
         { titre: 'Urgence moins de 48 h', detail: 'Livraison accélérée', prix: '+30 %' },
-        { titre: 'Déplacement', detail: 'Au-delà de 30 km de Benfeld', prix: '0,50 €/km' },
+        { titre: 'Déplacement', detail: 'Au-delà de 30 km de Strasbourg', prix: '0,50 €/km' },
       ],
       note: 'Tarifs HT. Photos et vidéos utilisables sur tous vos supports : réseaux, site, impression. Besoin d’images tous les mois ? L’abonnement (une session par mois) est dégressif, sur devis.',
     },
