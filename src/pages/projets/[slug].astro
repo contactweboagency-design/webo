@@ -64,7 +64,15 @@ const jsonld = [
       <section class="wrap reels" aria-label="Les vidéos">
         {p.reels.map((r) => (
           <figure>
-            <div class="reel"><iframe src={`https://www.instagram.com/p/${r.id}/embed/`} title={`Vidéo Instagram : ${r.label}`} loading="lazy" allowfullscreen></iframe></div>
+            {r.integrable === false ? (
+              <a class="reel reel-lien" href={`https://www.instagram.com/reel/${r.id}/`} target="_blank" rel="noopener" aria-label={`Voir la vidéo « ${r.label} » sur Instagram`}>
+                {r.poster && <Image src={r.poster} alt="" widths={[400, 720]} sizes="360px" />}
+                <span class="reel-play" aria-hidden="true">▶</span>
+                <span class="reel-titre">{r.label}<small>Voir la vidéo sur Instagram ↗</small></span>
+              </a>
+            ) : (
+              <div class="reel"><iframe src={`https://www.instagram.com/p/${r.id}/embed/`} title={`Vidéo Instagram : ${r.label}`} loading="lazy" allowfullscreen></iframe></div>
+            )}
             <figcaption><a href={`https://www.instagram.com/p/${r.id}/`} target="_blank" rel="noopener">{r.label} ↗</a></figcaption>
           </figure>
         ))}
@@ -216,6 +224,12 @@ const jsonld = [
   .reels figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
   .reel { aspect-ratio: 9 / 17.5; border-radius: 28px; overflow: hidden; border: 3px solid var(--encre); background: #fff; }
   .reel iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .reel-lien { position: relative; display: flex; flex-direction: column; justify-content: flex-end; background: var(--encre); color: var(--papier); text-decoration: none; }
+  .reel-lien img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: opacity .3s, transform .5s; }
+  .reel-lien:hover img { opacity: .7; transform: scale(1.03); }
+  .reel-play { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 84px; height: 84px; border-radius: 50%; background: var(--grad, var(--vermillon)); color: var(--encre); display: grid; place-items: center; font-size: 30px; padding-left: 6px; }
+  .reel-titre { position: relative; padding: 28px 24px; font-family: var(--display, inherit); font-size: 26px; line-height: 1.05; font-weight: 700; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(transparent, rgba(20,18,16,.85)); }
+  .reel-titre small { font-family: var(--texte, inherit); font-size: 15px; font-weight: 600; color: var(--eclat, #FFB03A); }
   .reels figcaption a { font-weight: 600; text-underline-offset: 4px; }
   .cadre { aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; border: 3px solid var(--encre); background: var(--encre); }
   .cadre iframe { width: 100%; height: 100%; border: 0; display: block; }

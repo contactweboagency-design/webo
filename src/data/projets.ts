@@ -102,7 +102,7 @@ export interface Projet {
   /** Publications Instagram liées au projet. */
   posts?: { label: string; url: string }[];
   /** Réels Instagram intégrés en haut de la page (identifiant du post). */
-  reels?: { label: string; id: string }[];
+  reels?: { label: string; id: string; integrable?: false; poster?: ImageMetadata }[];
   /** Résultats chiffrés, avec leur source. */
   resultats?: { titre: string; intro: string; chiffres: { valeur: string; label: string }[]; source: string };
   /** Contenus créés pour Instagram : réels intégrés et visuels (posts, stories). */
@@ -213,9 +213,9 @@ export const projets: Projet[] = [
     site: { src: siteChemins, alt: "Page d'accueil des Chemins de l'Équilibre : « Photothérapie et soins transgénérationnels à Strasbourg »", url: 'les-chemins-de-lequilibre.fr' },
     mockup: { land: mkCheminsLand, port: mkCheminsPort, alt: "Le site des Chemins de l'Équilibre sur ordinateur et sur téléphone" },
     reels: [
-      { label: 'Le Shiatsu, une heure pour soi', id: 'Dfojlo2upHi' },
-      { label: 'La méditation des 7 générations', id: 'DcvGfzKO0sH' },
-      { label: 'Extrait de conférence : le prénom', id: 'DbA-f2ctBOr' },
+      { label: 'Le Shiatsu, une heure pour soi', id: 'Dfojlo2upHi', integrable: false },
+      { label: 'La méditation des 7 générations', id: 'DcvGfzKO0sH', integrable: false, poster: katiaCarte },
+      { label: 'Extrait de conférence : le prénom', id: 'DbA-f2ctBOr', integrable: false, poster: katiaConference },
     ],
     lienLabel: 'Voir le site',
     description:
