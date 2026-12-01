@@ -1,0 +1,11 @@
+# Anciennes URLs du site Webflow vers les nouvelles pages (301).
+# Dans public/ pour marcher aussi avec Netlify Drop.
+/work/creation-site-internet-camping-audinac-les-bains  /projets/camping-audinac  301
+/work/creation-site-wordpress-aero-osteo  /projets/aero-osteo  301
+/work/direction-artistique-evenementiel-strasbourg  /labo/l-escale  301
+/work/trailer-odonata  /projets/odonata  301
+/work/wheresmyhiphop  /projets/wheres-my-hip-hop  301
+/work/*  /projets  301
+/realisations  /projets  301
+/blog-categories/*  /blog  301
+/agence-de-communication-strasbourg-sites-web-seo-reseaux-sociaux  /  301
