@@ -204,7 +204,7 @@ export const projets: Projet[] = [
     numero: '02',
     titre: "Les Chemins de l'Équilibre",
     client: 'Katia Muller, thérapeute',
-    presta: 'Site, photo',
+    presta: 'Site, photo, vidéo',
     categories: ['web', 'photo-video'],
     lieu: 'Strasbourg',
     annee: '2026',
@@ -212,6 +212,11 @@ export const projets: Projet[] = [
     lien: 'https://www.les-chemins-de-lequilibre.fr',
     site: { src: siteChemins, alt: "Page d'accueil des Chemins de l'Équilibre : « Photothérapie et soins transgénérationnels à Strasbourg »", url: 'les-chemins-de-lequilibre.fr' },
     mockup: { land: mkCheminsLand, port: mkCheminsPort, alt: "Le site des Chemins de l'Équilibre sur ordinateur et sur téléphone" },
+    reels: [
+      { label: 'Le Shiatsu, une heure pour soi', id: 'Dfojlo2upHi' },
+      { label: 'La méditation des 7 générations', id: 'DcvGfzKO0sH' },
+      { label: 'Extrait de conférence : le prénom', id: 'DbA-f2ctBOr' },
+    ],
     lienLabel: 'Voir le site',
     description:
       "Site WordPress et photos pour Les Chemins de l'Équilibre, cabinet de thérapie à Strasbourg : un site qui rassure, présente les accompagnements et pousse à la prise de rendez-vous.",
@@ -222,6 +227,7 @@ export const projets: Projet[] = [
       'Conception et intégration du site WordPress',
       'Mise en avant des avis Google et des offres saisonnières',
       'Reportage photo de sa conférence de mars 2026',
+      'Réalisation et montage de vidéos pour Instagram : offres, ateliers et extraits de conférence',
     ],
     approche: [
       "Dans le bien-être, la confiance passe avant tout. Le site met en avant la personne, sa méthode et les retours de ses patients, avec un ton doux et des appels à l'action simples.",
