@@ -14,6 +14,16 @@ import odonataDrone from '../assets/projets/odonata-drone.jpg';
 import odonataTournage from '../assets/projets/odonata-tournage.jpg';
 import hiphopGraff from '../assets/projets/hiphop-graff.jpg';
 import hiphopDanse from '../assets/projets/hiphop-danse.jpg';
+import hh2Battle from '../assets/projets/hh2-battle.jpg';
+import hh2Mc from '../assets/projets/hh2-mc.jpg';
+import hh2Public from '../assets/projets/hh2-public.jpg';
+import hh2Danseur from '../assets/projets/hh2-danseur.jpg';
+import hh2Applaudit from '../assets/projets/hh2-applaudit.jpg';
+import hh2Freeze from '../assets/projets/hh2-freeze.jpg';
+import hh2Platine from '../assets/projets/hh2-platine.jpg';
+import hh2Break from '../assets/projets/hh2-break.jpg';
+import hh2Cagoule from '../assets/projets/hh2-cagoule.jpg';
+import hh2Portrait from '../assets/projets/hh2-portrait.jpg';
 import outsiderMockup from '../assets/projets/outsider-mockup.jpg';
 import outsiderApp from '../assets/projets/outsider-app.jpg';
 import iscomClasseCmd from '../assets/projets/iscom-classe-cmd.jpg';
@@ -409,23 +419,38 @@ export const projets: Projet[] = [
     numero: '08',
     titre: "Where's My Hip Hop",
     client: 'Soundworkerz',
-    presta: 'Reportage photo événementiel',
+    presta: 'Photo et vidéo événementielles',
     categories: ['photo-video'],
-    lieu: '1re édition',
-    annee: '2024',
+    lieu: 'Toulouse, 2 éditions',
+    annee: '2024 → 2025',
     teinte: '#FFD0C4',
-    image: hiphopGraff,
-    alt: 'Graffeuse en train de peindre une fresque bleue et orange',
+    image: hh2Battle,
+    alt: 'Battle de breakdance sur le damier, le public assis tout autour',
     lien: 'https://whereismyhiphop.fr',
     lienLabel: 'Voir le site de l’événement',
-    seoTitle: "Where's My Hip Hop : reportage photo événementiel",
-    description: "Reportage photo de la première édition de Where's My Hip Hop : scène, backstage, graff et public.",
+    reels: [{ label: "L'aftermovie de la 2e édition", id: 'DKFUGOUJ50H' }],
+    posts: [{ label: 'Le carrousel photo de la 2e édition', url: 'https://www.instagram.com/p/DJ61cdcIcNT/' }],
+    seoTitle: "Where's My Hip Hop : photo et vidéo d'un festival hip-hop à Toulouse",
+    description: "Reportage photo et aftermovie de Where's My Hip Hop, festival hip-hop de Soundworkerz à Toulouse : battles, open mic, DJ, graff et conférences.",
     contexte: [
-      "Where's My Hip Hop est un événement dédié à la culture hip-hop. Pour sa première édition, l'organisation voulait un reportage photo du deuxième jour : l'ambiance, les artistes et le public.",
+      "Where's My Hip Hop est un événement dédié à la culture hip-hop, organisé à Toulouse par l'association Soundworkerz. Pour la première édition, en 2024, l'organisation voulait un reportage photo du deuxième jour : l'ambiance, les artistes et le public.",
+      "Pour la deuxième édition, en mai 2025 sur le campus Ynov Toulouse, j'ai couvert les deux jours en photo et en vidéo : ateliers, battles de danse, open mic, DJ, graff et conférences. L'organisation a publié l'aftermovie et un carrousel de photos, et a mis toute la galerie à disposition des participants. Webo faisait aussi partie des partenaires de l'événement.",
     ],
-    prestations: ['Reportage en conditions live : scène, backstage, public', 'Sélection et retouche', 'Galerie prête pour les réseaux et la communication'],
-    objectifs: ["Garder l'énergie de la première édition", 'Fournir des visuels pour les réseaux', 'Constituer une banque d’images pour les éditions suivantes'],
-    galerie: [{ src: hiphopDanse, alt: 'Danseur en sweat clair au milieu du cercle' }],
+    prestations: ['Reportage photo sur deux jours : scène, battles, ateliers, public', 'Tournage et montage de l’aftermovie', 'Sélection et retouche de plus de 900 photos', 'Visuels prêts pour les réseaux et la communication'],
+    objectifs: ["Garder l'énergie de l'événement d'une édition à l'autre", 'Fournir des visuels et une vidéo pour les réseaux', 'Permettre à chaque participant de retrouver son passage'],
+    galerie: [
+      { src: hh2Mc, alt: 'MC en chemise violette et casquette, micro en main, devant le public' },
+      { src: hh2Break, alt: 'Deux danseurs en plein mouvement au sol pendant un atelier breakdance' },
+      { src: hh2Cagoule, alt: 'Rappeur cagoulé au micro pendant l’open mic' },
+      { src: hh2Platine, alt: 'Mains sur une platine vinyle pendant l’atelier DJ' },
+      { src: hh2Public, alt: 'Le public assis autour du cercle de danse' },
+      { src: hh2Danseur, alt: 'Danseur en veste noire qui harangue le public' },
+      { src: hh2Applaudit, alt: 'Une spectatrice applaudit, de profil' },
+      { src: hh2Freeze, alt: 'Danseur en freeze, le jury debout derrière lui' },
+      { src: hh2Portrait, alt: 'Portrait peint exposé sur un chevalet pendant le festival' },
+      { src: hiphopGraff, alt: 'Graffeuse en train de peindre une fresque bleue et orange, 1re édition' },
+      { src: hiphopDanse, alt: 'Danseur en sweat clair au milieu du cercle, 1re édition' },
+    ],
   },
   {
     slug: 'outsider',
