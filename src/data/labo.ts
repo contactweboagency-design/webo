@@ -1,11 +1,13 @@
 import type { ImageMetadata } from 'astro';
 import dehorsLogo from '../assets/labo/dehors-logo.png';
+import dehorsCover from '../assets/labo/dehors-cover.jpg';
 import dehorsOnboarding from '../assets/labo/dehors-onboarding.png';
 import dehorsPasseport from '../assets/labo/dehors-passeport.png';
 import dehorsSwipe from '../assets/labo/dehors-swipe.png';
 import dehorsPost from '../assets/labo/dehors-post.png';
 import escaleSite from '../assets/labo/escale-site.jpg';
 import volte from '../assets/labo/volte.jpg';
+import volteCover from '../assets/labo/volte-cover.jpg';
 import munster from '../assets/labo/munster.jpg';
 import airfrance from '../assets/labo/airfrance-ysl.jpg';
 import confo from '../assets/labo/confo.jpg';
@@ -39,11 +41,10 @@ export const labo: Experience[] = [
     type: 'App mobile, charte, réseaux',
     cadre: 'Challenge ISCOM, 5e année',
     annee: '2026',
-    fond: 'var(--papier)',
+    fond: '#6499EF',
     texte: 'var(--encre)',
-    image: dehorsLogo,
-    contain: true,
-    alt: 'Logo DEHORS en lettres rouges, avec un personnage qui marche',
+    image: dehorsCover,
+    alt: "Trois écrans de l'app DEHORS (onboarding, sortie du soir, passeport) sur fond bleu, avec le logo",
     description: "DEHORS, concept d'app qui donne envie de sortir : charte graphique, logo, écrans d'app et campagne Instagram pour un jeu concours.",
     recit: [
       { titre: 'Le brief', texte: "Challenge de 5e année à l'ISCOM : imaginer une marque qui pousse les gens à sortir de chez eux et à découvrir ce qui se passe près d'eux." },
@@ -52,6 +53,7 @@ export const labo: Experience[] = [
       { titre: 'Les réseaux', texte: 'Posts et stories Instagram pour lancer un jeu concours : « Gagne ta place derrière la porte ».' },
     ],
     galerie: [
+      { src: dehorsLogo, alt: 'Logo DEHORS en lettres rouges, avec un personnage qui marche' },
       { src: dehorsOnboarding, alt: "Écran d'onboarding de l'app DEHORS : choix d'un avatar et des centres d'intérêt" },
       { src: dehorsSwipe, alt: "Écran de swipe d'une sortie : courses de Noël" },
       { src: dehorsPasseport, alt: 'Écran du passeport DEHORS avec les sorties tamponnées' },
@@ -83,10 +85,11 @@ export const labo: Experience[] = [
     type: 'App, design system',
     cadre: 'Projet personnel',
     annee: '',
-    fond: 'var(--papier-2)',
-    texte: 'var(--encre)',
-    image: volte,
-    alt: "Planche d'écrans sombres de l'app Volte, avec carte et fiches de véhicules",
+    fond: '#0E0D0C',
+    texte: 'var(--papier)',
+    image: volteCover,
+    alt: "Trois écrans de l'app Volte (carte, accueil, messages) sur fond noir et lueur orange",
+    galerie: [{ src: volte, alt: "Planche complète des écrans de l'app Volte" }],
     description: "Volte, concept d'app autour de la voiture : moodboard, arborescence, logo, design system et maquette.",
     recit: [
       { titre: 'Le process', texte: 'Moodboard, arborescence, logo, design system, puis maquette complète. Un exercice pour poser une méthode de bout en bout.' },
