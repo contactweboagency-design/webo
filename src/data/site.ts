@@ -18,6 +18,7 @@ export const NAV = [
   { label: 'Labo', href: '/labo' },
   { label: 'Journal', href: '/blog' },
   { label: 'À propos', href: '/a-propos' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const services = [
