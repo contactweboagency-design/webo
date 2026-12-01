@@ -95,6 +95,13 @@ const jsonld = [
     </section>
   )}
 
+  {o.engagements && (
+    <section class="wrap engagements" aria-labelledby="eng-t">
+      <h2 id="eng-t" class="disp">Mes engagements</h2>
+      <ul>{o.engagements.map((e) => <li><strong class="disp">{e.titre}</strong><span>{e.texte}</span></li>)}</ul>
+    </section>
+  )}
+
   <section class="wrap duo">
     <div>
       <h2 class="disp">Les étapes</h2>
@@ -107,7 +114,7 @@ const jsonld = [
     </div>
   </section>
 
-  {o.outils && <LogosReseaux liste="outils" />}
+  {o.outils && <LogosReseaux liste={o.outils === 'seo' ? 'seo' : 'outils'} />}
 
   {o.formules && (
     <section class="wrap formules" id="tarifs" aria-labelledby="formules-t">
@@ -295,6 +302,11 @@ const jsonld = [
   .fo-lien { font-weight: 700; color: var(--encre); white-space: nowrap; }
   .fo-note { margin: 28px 0 0; color: var(--encre-2); }
   @media (max-width: 860px) { .fo.reco { box-shadow: 6px 6px 0 var(--encre); margin-right: 6px; } }
+  .engagements { padding-top: 72px; padding-bottom: 24px; }
+  .engagements ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+  .engagements li { background: var(--vert); border: 3px solid var(--encre); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .engagements li strong { font-size: 26px; line-height: 1.05; }
+  .engagements li strong::before { content: '✓ '; }
   .delai { margin: 20px 0 0; padding: 14px 18px; background: var(--vert); border-radius: 14px; font-weight: 600; }
   .forfait { padding-top: 72px; padding-bottom: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: center; }
   .forfait h2 { margin: 8px 0 20px; }

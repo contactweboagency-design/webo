@@ -25,7 +25,9 @@ export interface Offre {
   /** Défilé des logos des réseaux sous l'en-tête. */
   logos?: boolean;
   /** Défilé des outils, avant les formules. */
-  outils?: boolean;
+  outils?: boolean | 'seo';
+  /** Engagements affichés en pastilles. */
+  engagements?: { titre: string; texte: string }[];
   /** Défilé des sites réalisés sous l'en-tête (remplace la section Exemples). */
   sitesDefile?: boolean;
   /** Délai indicatif, affiché sous les étapes. */
@@ -139,11 +141,25 @@ export const offres: Offre[] = [
     livrables: ['Rapport d’audit', 'Plan d’action priorisé', 'Liste des mots-clés à viser', 'Échange de restitution'],
     projets: ['camping-audinac'],
     faq: [
+      { q: 'Combien coûte un audit ?', r: '290 € HT pour un audit express (les 10 priorités), 590 € HT pour un audit complet avec rapport et plan d\'action. Le suivi mensuel commence à 290 € HT par mois.' },
       { q: 'Combien de temps pour un audit ?', r: 'Comptez une à deux semaines selon la taille du site.' },
       { q: 'Vous corrigez aussi ?', r: 'Oui si vous le souhaitez : je peux appliquer les corrections ou accompagner la personne qui gère votre site.' },
       { q: 'Il faut me donner des accès ?', r: 'Idéalement un accès en lecture à Google Search Console et à vos statistiques. Sans eux, l\'audit reste possible, mais moins précis.' },
       { q: 'Mon site est sur Wix, Shopify ou WordPress, ça change quelque chose ?', r: 'L\'audit fonctionne sur tous les outils. Les recommandations sont adaptées à ce que votre outil permet de modifier.' },
       { q: 'Au bout de combien de temps on voit des résultats ?', r: 'Les corrections techniques peuvent jouer en quelques semaines. Pour les contenus et la popularité, comptez plutôt plusieurs mois : le SEO se construit dans la durée.' },
+    ],
+    outils: 'seo',
+    formules: [
+      { nom: 'Audit express', prix: '290 €', fixe: true, pour: 'Savoir vite par où commencer.', inclus: ['Les 10 priorités de votre site', 'Échange de 30 min pour les expliquer', 'Actions simples à appliquer'] },
+      { nom: 'Audit complet', prix: '590 €', fixe: true, pour: 'Le diagnostic détaillé avant d’agir.', inclus: ['Technique, contenu et popularité', 'Rapport complet', 'Plan d’action priorisé', 'Mots-clés à viser', 'Échange de restitution'], reco: true },
+      { nom: 'Suivi mensuel', prix: '290 €', periode: 'HT / mois', pour: 'Corriger, publier et mesurer, chaque mois.', inclus: ['Corrections sur le site', 'Contenus optimisés', 'Bilan mensuel chiffré'] },
+    ],
+    formulesNote: 'Tous les tarifs sont HT. Le suivi mensuel est ajusté selon la taille du site et le volume de contenus.',
+    engagements: [
+      { titre: 'Pas de promesse de 1re place', texte: 'Personne ne peut la garantir. Je m’engage sur la méthode et je vous montre les chiffres.' },
+      { titre: 'Pas de techniques risquées', texte: 'Ni liens achetés, ni contenus copiés : rien qui puisse vous valoir une pénalité de Google.' },
+      { titre: 'Un rapport clair', texte: 'En français, sans jargon, avec des actions concrètes et classées par priorité.' },
+      { titre: 'Vos accès restent à vous', texte: 'Search Console, Analytics, fiche Google : tout reste à votre nom.' },
     ],
     visuel: { type: 'seo', fond: 'var(--papier)' },
     constats: [
