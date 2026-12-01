@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import mkAudinac from '../assets/mockups/audinac-land.jpg';
+import post1 from '../assets/instagram/audinac-post-concerts.jpg';
+import post2 from '../assets/instagram/audinac-post-chalet-premium.jpg';
+import story from '../assets/instagram/audinac-story-piscine.jpg';
+import drone from '../assets/projets/audinac-drone.jpg';
+import mc from '../assets/projets/hh2-mc.jpg';
+
+interface Props { type: 'site' | 'seo' | 'reseaux' | 'emailing' | 'images'; eager?: boolean; sizes?: string; fond?: string }
+const { type, eager = false, sizes = '(max-width: 860px) 92vw, 46vw', fond } = Astro.props;
+const style = fond ? `--sv-fond:${fond}` : undefined;
+const loading = eager ? 'eager' : 'lazy';
+---
+{type === 'site' && (
+  <div class="sv v-site" style={style}>
+    <Image src={mkAudinac} alt="Le site du camping d'Audinac sur ordinateur et téléphone" widths={[500, 900, 1300]} sizes={sizes} loading={loading} />
+  </div>
+)}
+{type === 'seo' && (
+  <div class="sv v-seo" style={style} aria-hidden="true">
+    <div class="serp">
+      <span class="barre">votre métier + votre ville</span>
+      <span class="res"><i>1</i> Votre site</span>
+      <span class="res pale"><i>2</i></span>
+      <span class="res pale"><i>3</i></span>
+    </div>
+    <svg viewBox="0 0 320 140" class="courbe" preserveAspectRatio="none">
+      <path d="M0 132 C 60 128, 90 118, 130 104 S 200 70, 240 46 S 300 10, 320 6 L320 140 L0 140 Z" class="aire" />
+      <path d="M0 132 C 60 128, 90 118, 130 104 S 200 70, 240 46 S 300 10, 320 6" class="ligne" />
+    </svg>
+    <div class="stat"><strong class="disp">× 2,5</strong><span>trafic Google estimé du camping d'Audinac en 14 mois</span></div>
+  </div>
+)}
+{type === 'reseaux' && (
+  <div class="sv v-reseaux" style={style}>
+    <Image class="p p1" src={post1} alt="" widths={[300, 500]} sizes="220px" loading={loading} />
+    <Image class="p p2" src={story} alt="Une story Instagram du camping d'Audinac" widths={[300, 500]} sizes="220px" loading={loading} />
+    <Image class="p p3" src={post2} alt="" widths={[300, 500]} sizes="220px" loading={loading} />
+  </div>
+)}
+{type === 'emailing' && (
+  <div class="sv v-mail" style={style} aria-hidden="true">
+    <div class="boite">
+      <span class="ligne-mail lu"><b>Camping d'Audinac</b><em>Les concerts de l'été sont en ligne</em></span>
+      <span class="ligne-mail"><b>Camping d'Audinac</b><em>Votre emplacement vous attend</em></span>
+      <span class="ligne-mail"><b>Camping d'Audinac</b><em>Merci pour votre séjour, un petit avis ?</em></span>
+    </div>
+    <div class="mail">
+      <span class="obj">Objet : on vous garde une place ?</span>
+      <span class="l"></span><span class="l c"></span><span class="l"></span>
+      <span class="btn-mail">Réserver mon séjour</span>
+    </div>
+  </div>
+)}
+{type === 'images' && (
+  <div class="sv v-images" style={style}>
+    <Image class="grand" src={drone} alt="Vue aérienne au drone du camping d'Audinac" widths={[500, 900, 1300]} sizes={sizes} loading={loading} />
+    <Image class="petit" src={mc} alt="MC au micro, reportage à Where's My Hip Hop" widths={[300, 500]} sizes="200px" loading={loading} />
+  </div>
+)}
+<style>
+  .sv { position: relative; width: 100%; height: 100%; overflow: hidden; }
+  .v-site { background: var(--sv-fond, var(--bleu)); display: grid; place-items: center; }
+  .v-site img { width: 92%; height: auto; transition: transform .5s; }
+  .sv:hover img { transform: scale(1.03); }
+
+  .v-seo { background: var(--sv-fond, var(--vert)); display: flex; flex-direction: column; justify-content: space-between; padding: 20px; }
+  .serp { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; width: min(78%, 340px); background: var(--papier); border: 2px solid var(--encre); border-radius: 14px; padding: 12px; font-size: 13px; font-weight: 600; }
+  .barre { border: 2px solid var(--encre); border-radius: 999px; padding: 4px 10px; font-weight: 500; }
+  .res { display: flex; align-items: center; gap: 8px; min-height: 18px; }
+  .res i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; background: var(--encre); color: var(--vert); display: grid; place-items: center; font-size: 11px; flex: none; }
+  .res.pale { opacity: .35; }
+  .res.pale::after { content: ''; height: 8px; flex: 1; background: var(--encre); border-radius: 4px; opacity: .5; }
+  .courbe { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 55%; }
+  .aire { fill: var(--encre); opacity: .1; }
+  .ligne { fill: none; stroke: var(--encre); stroke-width: 4; vector-effect: non-scaling-stroke; }
+  .stat { position: relative; z-index: 1; align-self: flex-end; text-align: right; display: flex; flex-direction: column; max-width: 60%; }
+  .stat strong { font-size: clamp(48px, 6vw, 84px); line-height: .9; }
+  .stat span { font-weight: 600; font-size: 14px; }
+
+  .v-reseaux { background: var(--sv-fond, var(--grad)); }
+  .v-reseaux .p { position: absolute; width: 30%; height: auto; border-radius: 14px; border: 3px solid var(--encre); top: 50%; left: 50%; box-shadow: 0 12px 30px rgba(20,18,16,.25); transition: transform .4s; }
+  .p1 { transform: translate(-145%, -46%) rotate(-8deg); }
+  .p2 { width: 27% !important; transform: translate(-50%, -50%); z-index: 2; }
+  .p3 { transform: translate(45%, -44%) rotate(7deg); }
+  .sv:hover .p1 { transform: translate(-155%, -48%) rotate(-11deg); }
+  .sv:hover .p3 { transform: translate(55%, -46%) rotate(10deg); }
+
+  .v-images { background: var(--sv-fond, var(--encre)); }
+  .v-images .grand { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .v-images:hover .grand { transform: scale(1.04); }
+  .v-images .petit { position: absolute; right: 18px; bottom: 18px; width: 26%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 3px solid var(--papier); transform: rotate(4deg); }
+
+
+  .v-mail { background: var(--sv-fond, var(--eclat)); display: grid; place-items: center; padding: 6%; }
+  .boite { position: absolute; left: 6%; top: 10%; width: 62%; background: var(--papier); border: 2px solid var(--encre); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; font-size: 13px; }
+  .ligne-mail { display: flex; flex-direction: column; padding: 10px 12px; border-top: 1px solid rgba(20,18,16,.2); }
+  .ligne-mail:first-child { border-top: 0; }
+  .ligne-mail b { font-weight: 700; }
+  .ligne-mail em { font-style: normal; color: var(--encre-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ligne-mail.lu { background: var(--vert); }
+  .mail { position: absolute; right: 6%; bottom: 8%; width: 50%; background: #fff; border: 3px solid var(--encre); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 14px 30px rgba(20,18,16,.22); transform: rotate(3deg); }
+  .obj { font-weight: 700; font-size: 13px; }
+  .l { height: 8px; border-radius: 4px; background: var(--encre); opacity: .18; }
+  .l.c { width: 70%; }
+  .btn-mail { align-self: flex-start; margin-top: 6px; background: var(--encre); color: var(--papier); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; }
+  @media (max-width: 560px) { .serp { width: 88%; } .stat { max-width: 80%; } .boite { width: 78%; } .mail { width: 62%; } }
+</style>

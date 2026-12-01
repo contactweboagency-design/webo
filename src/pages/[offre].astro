@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjetCarte from '../components/ProjetCarte.astro';
+import ServiceVisuel from '../components/ServiceVisuel.astro';
+import { avis as tousAvis, AVIS_URL } from '../data/avis';
 import { offres, type Offre } from '../data/offres';
 import { projets } from '../data/projets';
 import { BOOKING_URL, SITE_URL } from '../data/site';
@@ -11,6 +13,7 @@ export function getStaticPaths() {
 const { o } = Astro.props as { o: Offre };
 const surBleu = o.fond === 'var(--bleu)';
 const exemples = o.projets.map((s) => projets.find((p) => p.slug === s)!).filter((p) => p && !p.sansPage);
+const avisClient = o.avis && tousAvis.find((a) => a.auteur === o.avis!.auteur);
 const autres = offres.filter((x) => x.slug !== o.slug);
 const jsonld = [
   {
@@ -32,17 +35,29 @@ const jsonld = [
 ---
 <Base title={o.seoTitle} description={o.description} jsonld={jsonld}>
   <section class="haut" style={`--fond:${o.fond};--texte:${surBleu ? 'var(--papier)' : 'var(--encre)'}`}>
-    <div class="wrap page-tete">
+    <div class="wrap haut-grille">
       <nav class="fil" aria-label="Fil d'Ariane"><a href="/#offres">Offres</a><span aria-hidden="true">/</span><span>{o.pole}</span></nav>
       <h1 class="disp">{o.titre}</h1>
-      <p class="chapo">{o.chapo}</p>
-      <div><a class="btn btn--encre" href={BOOKING_URL}>Réserver un appel de 30 min →</a></div>
+      <div class="haut-visuel"><ServiceVisuel type={o.visuel.type} fond={o.visuel.fond} eager sizes="(max-width: 900px) 92vw, 46vw" /></div>
+      <div class="haut-txt">
+        <p class="chapo">{o.chapo}</p>
+        <div class="haut-cta">
+          <a class:list={['btn', surBleu ? 'btn--vert' : 'btn--encre']} href={BOOKING_URL}>Réserver un appel de 30 min →</a>
+          {o.tarifs && <a class="lien-tarifs" href="#tarifs">Voir les tarifs ↓</a>}
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="wrap pourqui">
-    <p class="eyebrow">Pour qui</p>
-    <p class="gros">{o.pourQui}</p>
+  <section class="wrap pourqui" aria-labelledby="pourqui-t">
+    <div>
+      <p class="eyebrow" id="pourqui-t">Pour qui</p>
+      <p class="gros">{o.pourQui}</p>
+    </div>
+    <div class="constats">
+      <p class="constats-t disp">Vous vous reconnaissez ?</p>
+      <ul>{o.constats.map((c) => <li>{c}</li>)}</ul>
+    </div>
   </section>
 
   <section class="wrap piliers" aria-labelledby="piliers-t">
@@ -57,6 +72,23 @@ const jsonld = [
       ))}
     </div>
   </section>
+
+  {o.preuve && (
+    <section class="preuve" aria-labelledby="preuve-t">
+      <div class="wrap preuve-in">
+        <div class="preuve-tete">
+          <p class="eyebrow">Un cas réel</p>
+          <h2 id="preuve-t" class="disp">{o.preuve.titre}</h2>
+          <p>{o.preuve.texte}</p>
+          <a class="preuve-lien" href={o.preuve.lien}>Voir le projet en détail →</a>
+        </div>
+        <ul class="preuve-chiffres">
+          {o.preuve.chiffres.map((c) => <li><strong class="disp">{c.valeur}</strong><span>{c.label}</span></li>)}
+        </ul>
+        <p class="preuve-source">{o.preuve.source}</p>
+      </div>
+    </section>
+  )}
 
   <section class="wrap duo">
     <div>
@@ -106,6 +138,17 @@ const jsonld = [
     </section>
   )}
 
+  {o.avis && avisClient && (
+    <section class="wrap avis" aria-label="Avis client">
+      <figure>
+        <span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span>
+        <blockquote class="disp">« {o.avis.extrait} »</blockquote>
+        <figcaption><strong>{avisClient.auteur}</strong><span>{avisClient.contexte} · avis Google, {avisClient.date.toLowerCase()}</span></figcaption>
+      </figure>
+      <a class="avis-lien" href={AVIS_URL} target="_blank" rel="noopener">Tous les avis sur Google ↗</a>
+    </section>
+  )}
+
   {exemples.length > 0 && (
     <section class="wrap exemples" aria-labelledby="ex-t">
       <h2 id="ex-t" class="disp">Exemples</h2>
@@ -130,12 +173,47 @@ const jsonld = [
 </Base>
 <style>
   .haut { background: var(--fond); color: var(--texte); }
-  .haut .page-tete { padding-top: 88px; padding-bottom: 88px; }
-  .haut h1 { font-size: clamp(52px, 8.5vw, 136px); max-width: 13ch; }
-  .haut .chapo { color: inherit; }
-  .pourqui { padding-top: 96px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 12px; }
+  .haut-grille { padding-top: 64px; padding-bottom: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: 'fil visuel' 'titre visuel' 'txt visuel'; column-gap: 56px; row-gap: 24px; align-items: start; }
+  .fil { grid-area: fil; }
+  .haut h1 { grid-area: titre; margin: 0; font-size: clamp(48px, 6.4vw, 104px); line-height: .95; }
+  .haut-txt { grid-area: txt; display: flex; flex-direction: column; gap: 28px; }
+  .haut .chapo { color: inherit; margin: 0; max-width: 46ch; font-size: clamp(18px, 1.6vw, 21px); }
+  .haut-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .lien-tarifs { font-weight: 700; color: inherit; text-underline-offset: 4px; }
+  .haut-visuel { grid-area: visuel; align-self: center; aspect-ratio: 5 / 4; border: 3px solid var(--encre); border-radius: var(--radius); overflow: hidden; box-shadow: 10px 10px 0 var(--encre); }
+  @media (max-width: 900px) {
+    .haut-grille { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'fil' 'titre' 'visuel' 'txt'; padding-top: 40px; padding-bottom: 56px; }
+    .haut-visuel { box-shadow: 6px 6px 0 var(--encre); margin-right: 6px; }
+  }
+  @media (max-width: 560px) { .haut-visuel { aspect-ratio: 4 / 3.4; } }
+  .pourqui { padding-top: 96px; padding-bottom: 48px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 64px; align-items: start; }
   .pourqui p { margin: 0; }
-  .gros { font-family: var(--display); font-weight: 600; font-stretch: 85%; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.1; max-width: 26ch; }
+  .pourqui .eyebrow { margin-bottom: 12px; }
+  .gros { font-family: var(--display); font-weight: 600; font-stretch: 85%; font-size: clamp(28px, 3.2vw, 46px); line-height: 1.1; }
+  .constats { border: 3px solid var(--encre); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .constats-t { font-size: 28px; font-weight: 700; }
+  .constats ul { list-style: none; margin: 0; padding: 0; }
+  .constats li { padding: 12px 0 12px 32px; border-top: 2px solid var(--encre); position: relative; font-weight: 600; }
+  .constats li::before { content: '→'; position: absolute; left: 0; color: var(--sig); font-weight: 800; }
+  @media (max-width: 860px) { .pourqui { grid-template-columns: minmax(0, 1fr); padding-top: 64px; } }
+  .preuve { background: var(--encre); color: var(--papier); margin-top: 24px; }
+  .preuve-in { padding-top: 80px; padding-bottom: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px 64px; align-items: start; }
+  .preuve h2 { margin: 8px 0 16px; color: var(--papier); }
+  .preuve-tete p { margin: 0; max-width: 44ch; color: rgba(244,239,230,.8); }
+  .preuve-lien { display: inline-block; margin-top: 24px; color: var(--vert); font-weight: 700; }
+  .preuve-chiffres { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .preuve-chiffres li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); align-items: baseline; gap: 8px 24px; padding: 20px 0; border-top: 2px solid rgba(244,239,230,.25); }
+  .preuve-chiffres strong { font-size: clamp(48px, 5.4vw, 80px); line-height: .9; color: var(--vert); }
+  .preuve-chiffres span { font-weight: 600; font-size: 18px; }
+  .preuve-source { grid-column: 1 / -1; margin: 0; font-size: 14px; color: rgba(244,239,230,.65); }
+  @media (max-width: 860px) { .preuve-in { grid-template-columns: minmax(0, 1fr); padding-top: 56px; } .preuve-chiffres li { grid-template-columns: minmax(0, 1fr); } }
+  .avis { padding-top: 72px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+  .avis figure { margin: 0; display: flex; flex-direction: column; gap: 16px; }
+  .avis .etoiles { color: var(--sig); letter-spacing: 3px; font-size: 22px; }
+  .avis blockquote { margin: 0; font-weight: 600; font-stretch: 85%; line-height: 1.08; font-size: clamp(30px, 3.8vw, 56px); max-width: 32ch; }
+  .avis figcaption { display: flex; flex-direction: column; gap: 2px; }
+  .avis figcaption span { color: var(--encre-2); font-size: 15px; }
+  .avis-lien { font-weight: 700; }
   h2 { margin: 0 0 32px; font-size: clamp(40px, 5vw, 72px); }
   .piliers { padding-top: 72px; padding-bottom: 72px; }
   .trois { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; }

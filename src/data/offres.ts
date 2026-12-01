@@ -13,6 +13,14 @@ export interface Offre {
   projets: string[];
   faq: { q: string; r: string }[];
   fond: string;
+  /** Visuel d'en-tête (composant ServiceVisuel) et son fond, choisi pour contraster avec `fond`. */
+  visuel: { type: 'site' | 'seo' | 'reseaux' | 'emailing' | 'images'; fond: string };
+  /** Situations dans lesquelles le visiteur se reconnaît. */
+  constats: string[];
+  /** Résultats réels d'un client, avec leur source. */
+  preuve?: { titre: string; texte: string; chiffres: { valeur: string; label: string }[]; source: string; lien: string };
+  /** Extrait mot pour mot d'un avis Google (auteur = champ `auteur` de data/avis.ts). */
+  avis?: { auteur: string; extrait: string };
   tarifs?: {
     intro: string;
     grilles: { titre: string; sousTitre: string; lignes: { duree: string; detail?: string; prix: string; reco?: boolean }[]; inclus: string }[];
@@ -42,10 +50,32 @@ export const offres: Offre[] = [
     livrables: ['Maquette Figma', 'Site responsive (WordPress ou sur mesure)', 'SEO technique de base', 'Formation à la mise à jour'],
     projets: ['camping-audinac', 'les-chemins-de-l-equilibre', 'aero-osteo'],
     faq: [
-      { q: 'WordPress ou sur mesure ?', r: "WordPress quand vous voulez tout modifier vous-même. Un site sur mesure quand la vitesse et le design priment. On en parle à l'appel, selon votre usage." },
+      { q: 'WordPress ou sur mesure ?', r: 'WordPress quand vous voulez tout modifier vous-même. Un site sur mesure quand la vitesse et le design priment. On en parle à l\'appel, selon votre usage.' },
       { q: 'Je pourrai le modifier seul ?', r: 'Oui. Le back-office est pensé pour une équipe non technique, et je vous montre comment faire à la livraison.' },
       { q: 'Vous faites aussi les photos ?', r: 'Oui, c’est même ce qui fait la différence. Photo, vidéo et drone sont faits par moi, pour le site.' },
+      { q: 'Combien coûte un site ?', r: 'Ça dépend du nombre de pages, des fonctions (réservation, prise de rendez-vous, blog) et des contenus à produire. Après l\'appel de 30 min, vous recevez un devis détaillé, sans surprise.' },
+      { q: 'J\'ai déjà un site : on repart de zéro ?', r: 'Pas forcément. Je regarde d\'abord ce qui fonctionne, surtout les pages qui ramènent du trafic Google, pour ne rien perdre pendant la refonte.' },
+      { q: 'Et après la mise en ligne ?', r: 'Je reste joignable pour les questions et les évolutions. Si vous le souhaitez, je m\'occupe aussi des mises à jour, du référencement et des contenus.' },
     ],
+    visuel: { type: 'site', fond: 'var(--encre)' },
+    constats: [
+      'Votre site date et vous n\'osez plus l\'envoyer à vos clients.',
+      'Les visiteurs ne trouvent pas vos tarifs, vos horaires ou le bouton pour réserver.',
+      'Il est lent ou mal affiché sur téléphone.',
+      'Vous dépendez de quelqu\'un pour changer une simple phrase.',
+    ],
+    preuve: {
+      titre: "Le camping d'Audinac, après la refonte",
+      texte: "Nouveau site en ligne depuis septembre 2025, pensé pour la réservation et pour Google dès la conception.",
+      chiffres: [
+        { valeur: '18 400', label: 'clics depuis Google de janvier à septembre 2026' },
+        { valeur: '+58 %', label: "de clics sur l'été 2026 par rapport à l'été 2025" },
+        { valeur: '9,7', label: 'de position moyenne sur Google, contre 16 en 2025' },
+      ],
+      source: 'Source : Google Search Console, janvier à septembre 2026.',
+      lien: '/projets/camping-audinac',
+    },
+    avis: { auteur: "Camping Parc d'Audinac les Bains", extrait: 'Il a parfaitement compris nos besoins et a su les traduire en un site moderne, fluide et adapté à nos clients.' },
     fond: 'var(--sig)',
   },
   {
@@ -69,7 +99,29 @@ export const offres: Offre[] = [
     faq: [
       { q: 'Combien de temps pour un audit ?', r: 'Comptez une à deux semaines selon la taille du site.' },
       { q: 'Vous corrigez aussi ?', r: 'Oui si vous le souhaitez : je peux appliquer les corrections ou accompagner la personne qui gère votre site.' },
+      { q: 'Il faut me donner des accès ?', r: 'Idéalement un accès en lecture à Google Search Console et à vos statistiques. Sans eux, l\'audit reste possible, mais moins précis.' },
+      { q: 'Mon site est sur Wix, Shopify ou WordPress, ça change quelque chose ?', r: 'L\'audit fonctionne sur tous les outils. Les recommandations sont adaptées à ce que votre outil permet de modifier.' },
+      { q: 'Au bout de combien de temps on voit des résultats ?', r: 'Les corrections techniques peuvent jouer en quelques semaines. Pour les contenus et la popularité, comptez plutôt plusieurs mois : le SEO se construit dans la durée.' },
     ],
+    visuel: { type: 'seo', fond: 'var(--papier)' },
+    constats: [
+      'Vos concurrents sortent avant vous sur Google, même sur votre ville.',
+      'Votre trafic a baissé sans que vous sachiez pourquoi.',
+      'Vous préparez une refonte et vous avez peur de perdre vos positions.',
+      'On vous a déjà vendu « du SEO » sans résultat visible.',
+    ],
+    preuve: {
+      titre: "Le camping d'Audinac sur Google",
+      texte: 'SEO pensé dès la refonte du site, puis suivi et articles de blog sur les recherches des campeurs.',
+      chiffres: [
+        { valeur: '× 2,5', label: 'de trafic SEO estimé entre septembre 2025 et novembre 2026' },
+        { valeur: '204', label: 'mots-clés dans le top 10 de Google' },
+        { valeur: '522 000', label: 'apparitions dans les résultats Google de janvier à septembre 2026' },
+      ],
+      source: 'Sources : Ranxplorer (novembre 2026) et Google Search Console (janv.–sept. 2026).',
+      lien: '/projets/camping-audinac',
+    },
+    avis: { auteur: "Camping Parc d'Audinac les Bains", extrait: 'Sa réactivité et son souci du détail ont été très appréciables tout au long du projet.' },
     fond: 'var(--vert)',
   },
   {
@@ -93,7 +145,17 @@ export const offres: Offre[] = [
     faq: [
       { q: 'Quels réseaux ?', r: 'Instagram, Facebook et LinkedIn le plus souvent. TikTok si votre public y est.' },
       { q: 'Je dois fournir les photos ?', r: 'Non, je viens les faire. C’est l’avantage d’avoir le photographe et le community manager dans la même personne.' },
+      { q: 'Je valide avant publication ?', r: 'Oui. Vous recevez le calendrier et les contenus à l\'avance, et rien ne part sans votre accord.' },
+      { q: 'Vous répondez aux commentaires et aux messages ?', r: 'On le définit ensemble. Souvent, je m\'occupe de la modération et je vous transmets les demandes de clients pour que vous gardiez le lien direct.' },
     ],
+    visuel: { type: 'reseaux', fond: 'var(--vert)' },
+    constats: [
+      'Vous postez par à-coups, quand vous avez un moment.',
+      'Vos photos ne rendent pas justice à votre lieu ou à votre travail.',
+      'Vous ne savez pas quoi dire ni sur quel réseau.',
+      'Vous avez des abonnés, mais peu de messages ou de demandes.',
+    ],
+    avis: { auteur: 'Esteban Brunet', extrait: 'Luc est très organisé, disponible et est un véritable expert dans son domaine.' },
     fond: 'var(--bleu)',
   },
   {
@@ -117,7 +179,18 @@ export const offres: Offre[] = [
     faq: [
       { q: 'Quel outil ?', r: 'Celui que vous avez déjà si possible (Brevo, Mailchimp…). Sinon je vous conseille le plus simple pour vous.' },
       { q: 'Et le RGPD ?', r: 'On n’écrit qu’aux contacts qui l’ont accepté, avec un lien de désinscription dans chaque email.' },
+      { q: 'À quelle fréquence envoyer ?', r: 'Mieux vaut un email utile par mois qu\'un email vide par semaine. On cale le rythme sur votre actualité : saisons, nouveautés, événements.' },
+      { q: 'Je n\'ai presque pas de contacts, ça vaut le coup ?', r: 'On peut commencer par construire la liste : formulaire sur votre site, inscription en boutique ou après une réservation. Les premiers envois suivent.' },
+      { q: 'Vous pouvez automatiser des emails ?', r: 'Oui : bienvenue après une inscription, rappel avant un séjour, demande d\'avis après une prestation. Une fois en place, ils partent tout seuls.' },
     ],
+    visuel: { type: 'emailing', fond: 'var(--encre)' },
+    constats: [
+      'Vous avez des centaines de contacts clients qui dorment dans un fichier.',
+      'Votre newsletter part une fois par an, quand elle part.',
+      'Vos emails finissent en spam ou ne sont pas ouverts.',
+      'Vous aimeriez relancer vos anciens clients sans passer pour un vendeur.',
+    ],
+    avis: { auteur: 'Esteban Brunet', extrait: "Je recommande à 100% l'agence Webo pour vos projets de communication !" },
     fond: 'var(--eclat)',
   },
   {
@@ -140,8 +213,18 @@ export const offres: Offre[] = [
     projets: ['camping-audinac', 'odonata', 'cpts-erstein', 'rotary-strasbourg-kleber', 'iscom-strasbourg'],
     faq: [
       { q: 'Le drone, c’est autorisé partout ?', r: 'Non, certaines zones sont réglementées. Je vérifie avant chaque vol et fais les démarches si besoin.' },
-      { q: 'Vous vous déplacez ?', r: 'Oui, en Alsace et partout en France. Le camping d’Audinac est en Ariège.' },
+      { q: 'Vous vous déplacez ?', r: 'Oui, en Alsace et partout en France. Le camping d’Audinac est en Ariège. Au-delà de 30 km de Benfeld, le déplacement est facturé 0,50 €/km.' },
+      { q: 'En combien de temps je reçois les fichiers ?', r: 'Sous 5 jours ouvrables. En urgence, moins de 48 h, avec un supplément de 30 %.' },
+      { q: 'Je peux utiliser les images partout ?', r: 'Oui : réseaux, site, impression. Les droits d\'usage pour vos supports sont compris.' },
     ],
+    visuel: { type: 'images', fond: 'var(--encre)' },
+    constats: [
+      'Votre site et vos réseaux tournent avec des photos de banque d\'images.',
+      'Vos photos datent, ou ont été faites au téléphone.',
+      'Vous voulez montrer votre lieu vu du ciel.',
+      'Il vous faut des vidéos courtes pour Instagram, sans savoir par où commencer.',
+    ],
+    avis: { auteur: 'Lucas Perrin', extrait: 'Grâce à lui, j’ai pu augmenter les rendements de mes activités. Cela passe par de la captation vidéo fixe et drone, de la photographie et du montage.' },
     fond: 'var(--vert)',
     tarifs: {
       intro: 'Des fourchettes claires pour vous situer. Le prix exact dépend du lieu, du nombre de personnes et des usages prévus : on le fixe ensemble avant la séance.',

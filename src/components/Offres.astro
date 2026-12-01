@@ -1,12 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import { services } from '../data/site';
-import mkAudinac from '../assets/mockups/audinac-land.jpg';
-import post1 from '../assets/instagram/audinac-post-concerts.jpg';
-import post2 from '../assets/instagram/audinac-post-chalet-premium.jpg';
-import story from '../assets/instagram/audinac-story-piscine.jpg';
-import drone from '../assets/projets/audinac-drone.jpg';
-import platine from '../assets/projets/hh2-mc.jpg';
+import ServiceVisuel from './ServiceVisuel.astro';
 
 const [site, seo, reseaux, images] = services;
 ---
@@ -18,9 +12,7 @@ const [site, seo, reseaux, images] = services;
 
   <div class="grille">
     <a class="carte" href={site.href}>
-      <div class="visuel v-site">
-        <Image src={mkAudinac} alt="Le site du camping d'Audinac sur ordinateur et téléphone" widths={[500, 900, 1300]} sizes="(max-width: 860px) 92vw, 46vw" />
-      </div>
+      <div class="visuel"><ServiceVisuel type="site" /></div>
       <div class="txt">
         <span class="num">01</span>
         <h3 class="disp">{site.titre}</h3>
@@ -30,19 +22,7 @@ const [site, seo, reseaux, images] = services;
     </a>
 
     <a class="carte" href={seo.href}>
-      <div class="visuel v-seo" aria-hidden="true">
-        <div class="serp">
-          <span class="barre">votre métier + votre ville</span>
-          <span class="res"><i>1</i> Votre site</span>
-          <span class="res pale"><i>2</i></span>
-          <span class="res pale"><i>3</i></span>
-        </div>
-        <svg viewBox="0 0 320 140" class="courbe" preserveAspectRatio="none">
-          <path d="M0 132 C 60 128, 90 118, 130 104 S 200 70, 240 46 S 300 10, 320 6 L320 140 L0 140 Z" class="aire" />
-          <path d="M0 132 C 60 128, 90 118, 130 104 S 200 70, 240 46 S 300 10, 320 6" class="ligne" />
-        </svg>
-        <div class="stat"><strong class="disp">× 2,5</strong><span>trafic Google estimé du camping d'Audinac en 14 mois</span></div>
-      </div>
+      <div class="visuel"><ServiceVisuel type="seo" /></div>
       <div class="txt">
         <span class="num">02</span>
         <h3 class="disp">{seo.titre}</h3>
@@ -52,11 +32,7 @@ const [site, seo, reseaux, images] = services;
     </a>
 
     <a class="carte" href={reseaux.href}>
-      <div class="visuel v-reseaux">
-        <Image class="p p1" src={post1} alt="" widths={[300, 500]} sizes="200px" />
-        <Image class="p p2" src={story} alt="Une story Instagram du camping d'Audinac" widths={[300, 500]} sizes="200px" />
-        <Image class="p p3" src={post2} alt="" widths={[300, 500]} sizes="200px" />
-      </div>
+      <div class="visuel"><ServiceVisuel type="reseaux" /></div>
       <div class="txt">
         <span class="num">03</span>
         <h3 class="disp">{reseaux.titre}</h3>
@@ -66,10 +42,7 @@ const [site, seo, reseaux, images] = services;
     </a>
 
     <a class="carte" href={images.href}>
-      <div class="visuel v-images">
-        <Image class="grand" src={drone} alt="Vue aérienne au drone du camping d'Audinac" widths={[500, 900, 1300]} sizes="(max-width: 860px) 92vw, 46vw" />
-        <Image class="petit" src={platine} alt="MC au micro, reportage à Where's My Hip Hop" widths={[300, 500]} sizes="180px" />
-      </div>
+      <div class="visuel"><ServiceVisuel type="images" /></div>
       <div class="txt">
         <span class="num">04</span>
         <h3 class="disp">{images.titre}</h3>
@@ -96,37 +69,6 @@ const [site, seo, reseaux, images] = services;
   .txt p { color: var(--encre-2); font-size: 17px; }
   .go { font-weight: 700; margin-top: 8px; transition: color .2s; }
 
-  .v-site { background: var(--bleu); display: grid; place-items: center; }
-  .v-site img { width: 92%; height: auto; transition: transform .5s; }
-  .carte:hover .v-site img { transform: scale(1.03); }
-
-  .v-seo { background: var(--vert); display: flex; flex-direction: column; justify-content: space-between; padding: 20px; }
-  .serp { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; width: min(78%, 340px); background: var(--papier); border: 2px solid var(--encre); border-radius: 14px; padding: 12px; font-size: 13px; font-weight: 600; }
-  .barre { border: 2px solid var(--encre); border-radius: 999px; padding: 4px 10px; font-weight: 500; }
-  .res { display: flex; align-items: center; gap: 8px; min-height: 18px; }
-  .res i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; background: var(--encre); color: var(--vert); display: grid; place-items: center; font-size: 11px; flex: none; }
-  .res.pale { opacity: .35; }
-  .res.pale::after { content: ''; height: 8px; flex: 1; background: var(--encre); border-radius: 4px; opacity: .5; }
-  .courbe { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 55%; }
-  .aire { fill: var(--encre); opacity: .1; }
-  .ligne { fill: none; stroke: var(--encre); stroke-width: 4; vector-effect: non-scaling-stroke; }
-  .stat { position: relative; z-index: 1; align-self: flex-end; text-align: right; display: flex; flex-direction: column; max-width: 60%; }
-  .stat strong { font-size: clamp(48px, 6vw, 84px); line-height: .9; }
-  .stat span { font-weight: 600; font-size: 14px; }
-
-  .v-reseaux { background: var(--grad); }
-  .v-reseaux .p { position: absolute; width: 30%; height: auto; border-radius: 14px; border: 3px solid var(--encre); top: 50%; left: 50%; box-shadow: 0 12px 30px rgba(20,18,16,.25); transition: transform .4s; }
-  .p1 { transform: translate(-145%, -46%) rotate(-8deg); }
-  .p2 { width: 27% !important; transform: translate(-50%, -50%); z-index: 2; }
-  .p3 { transform: translate(45%, -44%) rotate(7deg); }
-  .carte:hover .p1 { transform: translate(-155%, -48%) rotate(-11deg); }
-  .carte:hover .p3 { transform: translate(55%, -46%) rotate(10deg); }
-
-  .v-images { background: var(--encre); }
-  .v-images .grand { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-  .carte:hover .v-images .grand { transform: scale(1.04); }
-  .v-images .petit { position: absolute; right: 18px; bottom: 18px; width: 26%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 3px solid var(--papier); transform: rotate(4deg); }
-
   @media (max-width: 860px) { .grille { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .txt { padding: 20px; } .serp { width: 88%; } .stat { max-width: 80%; } .v-seo { aspect-ratio: 4 / 3.4; } }
+  @media (max-width: 560px) { .txt { padding: 20px; } .visuel { aspect-ratio: 4 / 3.4; } }
 </style>
