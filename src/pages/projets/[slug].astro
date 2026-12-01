@@ -11,7 +11,7 @@ export function getStaticPaths() {
   return projets.filter((p) => !p.sansPage).map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as { p: Projet };
-const autres = projets.filter((x) => x.slug !== p.slug && !x.sansPage && x.image).slice(0, 2);
+const autres = projets.filter((x) => x.slug !== p.slug && !x.sansPage && (x.image || x.mockup)).slice(0, 2);
 const offresLiees = offres.filter((o) => o.projets.includes(p.slug));
 const jsonld = [
   {
@@ -49,6 +49,17 @@ const jsonld = [
       <ul class="tags">{p.categories.map((c) => <li>{categories[c]}</li>)}</ul>
     </header>
 
+    {p.site && !p.image && (
+      <section class:list={['wrap', 'site', { premier: !p.image }]} aria-label="Le site en ligne">
+        {p.image && <p class="eyebrow">Le site en ligne</p>}
+        <a href={p.lien} target="_blank" rel="noopener" class="lien-site">
+          {p.mockup
+            ? <Image class="mockup" src={p.mockup.land} alt={p.mockup.alt} widths={[800, 1200, 1600, 2400, 3200]} sizes="(max-width: 1200px) 94vw, 1200px" loading={p.image ? 'lazy' : 'eager'} />
+            : <SiteCapture src={p.site.src} alt={p.site.alt} url={p.site.url} eager={!p.image} />}
+        </a>
+      </section>
+    )}
+
     {p.reels && (
       <section class="wrap reels" aria-label="Les vidéos">
         {p.reels.map((r) => (
@@ -74,7 +85,7 @@ const jsonld = [
       </figure>
     )}
 
-    {p.site && (
+    {p.site && p.image && (
       <section class:list={['wrap', 'site', { premier: !p.image }]} aria-label="Le site en ligne">
         {p.image && <p class="eyebrow">Le site en ligne</p>}
         <a href={p.lien} target="_blank" rel="noopener" class="lien-site">
@@ -84,6 +95,7 @@ const jsonld = [
         </a>
       </section>
     )}
+
 
     <div class="wrap corps">
       <aside class="cote">
@@ -108,6 +120,30 @@ const jsonld = [
         {p.approche && (<><h2>Mon approche</h2>{p.approche.map((t) => <p>{t}</p>)}</>)}
       </div>
     </div>
+
+    {p.instagram && (
+      <section class="wrap insta" aria-labelledby="titre-insta">
+        <div class="insta-tete">
+          <p class="eyebrow">Créé pour Instagram</p>
+          <h2 class="disp" id="titre-insta">Réels, posts et stories</h2>
+          <a href={`https://www.instagram.com/${p.instagram.compte}/`} target="_blank" rel="noopener">@{p.instagram.compte} ↗</a>
+        </div>
+        <div class="reels">
+          {p.instagram.reels.map((r) => (
+            <figure>
+              <div class="reel"><iframe src={`https://www.instagram.com/p/${r.id}/embed/`} title={`Réel Instagram : ${r.label}`} loading="lazy" allowfullscreen></iframe></div>
+              <figcaption><a href={`https://www.instagram.com/reel/${r.id}/`} target="_blank" rel="noopener">{r.label} ↗</a></figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="visuels posts">
+          {p.instagram.visuels.filter((v) => v.src.height < v.src.width * 1.5).map((v) => <Image src={v.src} alt={v.alt} widths={[300, 540, 800]} sizes="(max-width: 760px) 46vw, 20vw" />)}
+        </div>
+        <div class="visuels stories">
+          {p.instagram.visuels.filter((v) => v.src.height >= v.src.width * 1.5).map((v) => <Image src={v.src} alt={v.alt} widths={[300, 540]} sizes="(max-width: 760px) 30vw, 16vw" />)}
+        </div>
+      </section>
+    )}
 
     {p.galerie && p.galerie.length > 0 && (
       <section class="wrap galerie" aria-label="Galerie">
@@ -146,6 +182,16 @@ const jsonld = [
   .couverture { margin: 0 auto; }
   .couverture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px; border: 3px solid var(--encre); }
   .video { margin-bottom: 40px; }
+  .site.premier { margin-bottom: 40px; }
+  .insta { margin-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
+  .insta-tete { display: flex; flex-direction: column; gap: 8px; }
+  .insta-tete h2 { margin: 0; font-size: clamp(40px, 5vw, 72px); }
+  .insta-tete a { font-weight: 600; text-underline-offset: 4px; }
+  .insta .reels { margin-bottom: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .visuels { display: grid; gap: 16px; }
+  .visuels.posts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .visuels.stories { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .visuels img { width: 100%; height: auto; display: block; border-radius: 18px; border: 3px solid var(--encre); }
   .reels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 420px)); justify-content: center; gap: 32px; margin-bottom: 56px; }
   .reels figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
   .reel { aspect-ratio: 9 / 17.5; border-radius: 28px; overflow: hidden; border: 3px solid var(--encre); background: #fff; }

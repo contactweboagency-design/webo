@@ -1,10 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import audinacTerrasse from '../assets/projets/audinac-terrasse.jpg';
-import audinacAccueil from '../assets/projets/audinac-accueil.jpg';
-import audinacChalet from '../assets/projets/audinac-chalet.jpg';
-import audinacDrone from '../assets/projets/audinac-drone.jpg';
-import audinacEmplacement from '../assets/projets/audinac-emplacement.jpg';
-import audinacVelo from '../assets/projets/audinac-velo.jpg';
 import katiaConference from '../assets/projets/katia-conference.jpg';
 import katiaCarte from '../assets/projets/katia-carte.jpg';
 import cptsInterview from '../assets/projets/cpts-interview.jpg';
@@ -33,6 +27,28 @@ import iscom24hCartes from '../assets/projets/iscom-24h-cartes.jpg';
 import iscom24hEquipe from '../assets/projets/iscom-24h-equipe.jpg';
 import iscom24hAtelier from '../assets/projets/iscom-24h-atelier.jpg';
 import iscom24hPresentation from '../assets/projets/iscom-24h-presentation.jpg';
+import a26PiscineVuePyrenees from '../assets/projets/a26-piscine-vue-pyrenees.jpg';
+import a26PiscineAmbiance from '../assets/projets/a26-piscine-ambiance.jpg';
+import a26BaladeCheval from '../assets/projets/a26-balade-cheval.jpg';
+import a26ChaletTerrasse from '../assets/projets/a26-chalet-terrasse.jpg';
+import a26EmplacementTente from '../assets/projets/a26-emplacement-tente.jpg';
+import a26BarLaMarmotte from '../assets/projets/a26-bar-la-marmotte.jpg';
+import a26EtangPeche from '../assets/projets/a26-etang-peche.jpg';
+import a26NatureVelo from '../assets/projets/a26-nature-velo.jpg';
+import a26ThermesColonnade from '../assets/projets/a26-thermes-colonnade.jpg';
+import a26PetitDejeuner from '../assets/projets/a26-petit-dejeuner.jpg';
+import a26Ludotheque from '../assets/projets/a26-ludotheque.jpg';
+import igPostChaletPremium from '../assets/instagram/audinac-post-chalet-premium.jpg';
+import igPostMobilHomePremium from '../assets/instagram/audinac-post-mobil-home-premium.jpg';
+import igPostTroisChambres from '../assets/instagram/audinac-post-3-chambres.jpg';
+import igPostBulle from '../assets/instagram/audinac-post-bulle.jpg';
+import igPostConcerts from '../assets/instagram/audinac-post-concerts.jpg';
+import igStoryPiscine from '../assets/instagram/audinac-story-piscine.jpg';
+import igStoryChevaux from '../assets/instagram/audinac-story-chevaux.jpg';
+import igStoryVelo from '../assets/instagram/audinac-story-velo.jpg';
+import igStoryProduitsLocaux from '../assets/instagram/audinac-story-produits-locaux.jpg';
+import igStoryPeche from '../assets/instagram/audinac-story-peche.jpg';
+import igStoryConcert from '../assets/instagram/audinac-story-concert.jpg';
 import siteAudinac from '../assets/sites/camping-audinac.png';
 import siteChemins from '../assets/sites/chemins-equilibre.png';
 import siteAero from '../assets/sites/aero-osteo.png';
@@ -87,6 +103,8 @@ export interface Projet {
   posts?: { label: string; url: string }[];
   /** Réels Instagram intégrés en haut de la page (identifiant du post). */
   reels?: { label: string; id: string }[];
+  /** Contenus créés pour Instagram : réels intégrés et visuels (posts, stories). */
+  instagram?: { compte: string; reels: { label: string; id: string }[]; visuels: Visuel[] };
 }
 
 export const projets: Projet[] = [
@@ -101,8 +119,6 @@ export const projets: Projet[] = [
     annee: '2024 → 2026',
     teinte: '#E6F5C2',
     youtube: '_eoFKhpcFds',
-    image: audinacTerrasse,
-    alt: 'Vacanciers à table sous la terrasse couverte du camping, en plein été',
     lien: 'https://camping-audinaclesbains.com',
     site: { src: siteAudinac, alt: "Page d'accueil du site du camping : « Camping Ariège, Parc d'Audinac les Bains », note 4,6/5", url: 'camping-audinaclesbains.com' },
     mockup: { land: mkAudinacLand, port: mkAudinacPort, alt: "Le site du camping d'Audinac sur ordinateur et sur téléphone" },
@@ -119,7 +135,7 @@ export const projets: Projet[] = [
       'Refonte complète du site, responsive, avec réservation en ligne intégrée',
       'Campagnes photo des hébergements, des emplacements, de la piscine et des paysages',
       'Prises de vue drone et vidéos pour le site et les réseaux',
-      'Gestion des comptes Instagram et Facebook',
+      'Gestion des comptes Instagram et Facebook : réels, posts et stories',
       'Newsletters pour fidéliser les clients et pousser les offres de saison',
       "SEO et articles de blog pour remonter sur les recherches des campeurs",
     ],
@@ -133,12 +149,39 @@ export const projets: Projet[] = [
       "Tout a commencé en 2024 par les photos : des séances à différents moments de la journée pour avoir la meilleure lumière, avec de vrais campeurs et l'équipe. Ces images ont ensuite nourri tous les supports.",
       "En 2025, j'ai refait le site de A à Z après une analyse des besoins et de la clientèle. Navigation simple, réservation accessible depuis chaque page, SEO pensé dès la conception.",
     ],
+    instagram: {
+      compte: 'campingaudinac',
+      reels: [
+        { label: 'Le meilleur emplacement en Ariège', id: 'Da8Hd6yB0ke' },
+        { label: 'Piscine, sauna, pêche, montagne', id: 'DbbDPs3uCTh' },
+        { label: 'Une piscine avec cette vue', id: 'DgIj4QEjEnn' },
+      ],
+      visuels: [
+        { src: igPostChaletPremium, alt: 'Post Instagram : « Le chalet qui change tout pour vos vacances »' },
+        { src: igPostMobilHomePremium, alt: 'Post Instagram : Mobil-Home Premium, 40 m² de pur confort' },
+        { src: igPostTroisChambres, alt: 'Post Instagram : Mobil-Home 3 chambres climatisé' },
+        { src: igPostBulle, alt: 'Post Instagram : la Bulle Géopod, dormir sous les étoiles' },
+        { src: igPostConcerts, alt: 'Post Instagram : planning des concerts de l’été 2026' },
+        { src: igStoryPiscine, alt: 'Story : la piscine chauffée, ouverte de 10 h à 20 h' },
+        { src: igStoryChevaux, alt: 'Story : balades avec les chevaux' },
+        { src: igStoryVelo, alt: 'Story : le camping labellisé Accueil Vélo' },
+        { src: igStoryProduitsLocaux, alt: 'Story : les producteurs locaux au camping' },
+        { src: igStoryPeche, alt: 'Story : animation pêche pour les enfants' },
+        { src: igStoryConcert, alt: 'Story : soirée concert au camping' },
+      ],
+    },
     galerie: [
-      { src: audinacDrone, alt: 'Vue aérienne du camping et des montagnes ariégeoises au printemps' },
-      { src: audinacAccueil, alt: "L'accueil du camping, ses parasols et ses jardinières fleuries" },
-      { src: audinacChalet, alt: 'Chalet en bois entouré de pelouse, avec un chemin de dalles' },
-      { src: audinacEmplacement, alt: 'Emplacement de camping avec une tente et une voiture, à l’ombre des arbres' },
-      { src: audinacVelo, alt: 'Vélos de randonneurs chargés de sacoches devant une tente' },
+      { src: a26PiscineVuePyrenees, alt: 'La piscine du camping avec vue sur les montagnes des Pyrénées' },
+      { src: a26PiscineAmbiance, alt: 'Familles dans la piscine du camping en plein été' },
+      { src: a26BaladeCheval, alt: 'Balade à cheval dans une allée ombragée du camping' },
+      { src: a26ChaletTerrasse, alt: 'Chalet en bois avec sa terrasse couverte, sous les arbres' },
+      { src: a26EmplacementTente, alt: 'Grande tente sur un emplacement ombragé' },
+      { src: a26BarLaMarmotte, alt: 'Service en terrasse au bar La Marmotte' },
+      { src: a26EtangPeche, alt: "Pêcheurs installés au bord de l'étang du camping" },
+      { src: a26NatureVelo, alt: 'Enfants à vélo sur les chemins du camping' },
+      { src: a26ThermesColonnade, alt: "Campeurs devant la colonnade de l'ancienne station thermale" },
+      { src: a26PetitDejeuner, alt: 'Petit-déjeuner servi en terrasse : jus d’orange et viennoiseries' },
+      { src: a26Ludotheque, alt: 'Une enfant joue aux Lego dans la ludothèque du camping' },
     ],
   },
   {
