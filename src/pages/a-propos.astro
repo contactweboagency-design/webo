@@ -4,6 +4,27 @@ import Base from '../layouts/Base.astro';
 import { BOOKING_URL, SITE_URL, RESEAUX } from '../data/site';
 import coulisses from '../assets/projets/coulisses-luc.jpg';
 import drone from '../assets/projets/audinac-drone.jpg';
+import tournage from '../assets/projets/odonata-tournage.jpg';
+import conference from '../assets/projets/iscom-conference.jpg';
+import interview from '../assets/projets/cpts-interview.jpg';
+import battle from '../assets/projets/hh2-battle.jpg';
+import { projets } from '../data/projets';
+import { avis, note, AVIS_URL } from '../data/avis';
+
+const nbProjets = projets.filter((p) => !p.sansPage).length;
+const reperes = [
+  { valeur: String(nbProjets), label: 'projets clients à voir sur le site' },
+  { valeur: note.valeur, label: `sur Google, ${note.total} avis sur ${note.total} à 5 étoiles` },
+  { valeur: '4', label: 'métiers réunis : site, SEO, réseaux, images' },
+  { valeur: '0', label: 'intermédiaire entre vous et moi' },
+];
+const coulissesPhotos = [
+  { src: tournage, alt: 'Tournage pour Odonata', legende: 'En tournage pour Odonata.' },
+  { src: interview, alt: 'Interview filmée pour la CPTS d’Erstein', legende: 'Interview pour la CPTS d’Erstein.' },
+  { src: conference, alt: 'Conférence au Grand Forum de l’ISCOM Strasbourg', legende: 'Conférence au Grand Forum de l’ISCOM, 2025.' },
+  { src: battle, alt: 'Battle de breakdance à Where’s My Hip Hop', legende: 'Deux jours de reportage à Where’s My Hip Hop, Toulouse.' },
+];
+const citations = [avis[1], avis[2]];
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -49,6 +70,56 @@ const jsonld = {
     </div>
   </section>
 
+
+  <section class="wrap reperes" aria-label="Quelques repères">
+    <ul>{reperes.map((r) => <li><strong class="disp">{r.valeur}</strong><span>{r.label}</span></li>)}</ul>
+  </section>
+
+  <section class="wrap coulisses" aria-labelledby="c-t">
+    <h2 id="c-t" class="disp">Sur le terrain</h2>
+    <p class="intro">Je ne délègue pas les prises de vue. Les photos, les vidéos et les vols de drone de mes projets, c'est moi derrière l'appareil.</p>
+    <div class="bande">
+      {coulissesPhotos.map((c) => (
+        <figure>
+          <Image src={c.src} alt={c.alt} widths={[400, 700]} sizes="(max-width: 560px) 92vw, (max-width: 980px) 46vw, 25vw" />
+          <figcaption>{c.legende}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap trio">
+    <div class="case">
+      <h2 class="disp">Mon matériel</h2>
+      <ul>
+        <li>Hybride Sony A7 III pour la photo et la vidéo</li>
+        <li>Drone pour les vues aériennes, vols vérifiés zone par zone</li>
+        <li>Montage en interne, formats verticaux et horizontaux</li>
+      </ul>
+    </div>
+    <div class="case">
+      <h2 class="disp">J'aime transmettre</h2>
+      <p>Ambassadeur de l'ISCOM Strasbourg, j'ai animé une conférence au Grand Forum 2025 et je couvre en photo les temps forts de l'école, comme les 24h Créa ou le salon étudiant. J'écris aussi dans le <a href="/blog">journal</a> sur le SEO local et les réseaux.</p>
+    </div>
+    <div class="case">
+      <h2 class="disp">Où je travaille</h2>
+      <p>Basé en Alsace, près de Strasbourg. Je me déplace partout en France pour les prises de vue, et tout le reste se fait très bien en visio.</p>
+    </div>
+  </section>
+
+  <section class="wrap paroles" aria-labelledby="p-t">
+    <h2 id="p-t" class="disp">Ce qu'ils en disent</h2>
+    <div class="deux">
+      {citations.map((a) => (
+        <blockquote>
+          <p>« {a.texte.join(' ')} »</p>
+          <footer><strong>{a.auteur}</strong> · {a.contexte}</footer>
+        </blockquote>
+      ))}
+    </div>
+    <a class="lien" href={AVIS_URL} target="_blank" rel="noopener">Tous les avis sur Google ↗</a>
+  </section>
+
   <section class="metiers" aria-labelledby="m-t">
     <div class="wrap interieur">
       <h2 id="m-t" class="disp">4 métiers, 1 interlocuteur</h2>
@@ -88,5 +159,33 @@ const jsonld = {
   .large { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 28px; }
   .appel { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
   .appel .disp { margin: 0 24px 0 0; font-size: clamp(48px, 7vw, 104px); }
+  .reperes { padding-bottom: 96px; }
+  .reperes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .reperes li { background: var(--vert); border: 3px solid var(--encre); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .reperes li:nth-child(2) { background: var(--grad); }
+  .reperes strong { font-size: clamp(48px, 5vw, 76px); line-height: .95; }
+  .reperes span { font-weight: 600; }
+  .coulisses { padding-bottom: 96px; }
+  .coulisses h2, .trio h2, .paroles h2 { margin: 0 0 16px; font-size: clamp(40px, 5vw, 72px); }
+  .intro { margin: 0 0 32px; max-width: 60ch; font-size: 19px; color: var(--encre-2); }
+  .bande { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .bande figure { margin: 0; min-width: 0; }
+  .bande figure:nth-child(even) { margin-top: 40px; }
+  .bande img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; }
+  .bande figcaption { font-size: 14px; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-bottom: 96px; }
+  .case { border-top: 3px solid var(--encre); padding-top: 24px; min-width: 0; }
+  .trio h2 { font-size: clamp(32px, 3vw, 44px); }
+  .case p { margin: 0; color: var(--encre-2); }
+  .case ul { margin: 0; padding-left: 18px; color: var(--encre-2); display: flex; flex-direction: column; gap: 8px; }
+  .paroles { padding-bottom: 112px; display: flex; flex-direction: column; gap: 24px; }
+  .paroles h2 { margin: 0; }
+  .paroles .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .paroles blockquote { margin: 0; border: 3px solid var(--encre); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .paroles blockquote p { margin: 0; font-size: 18px; }
+  .paroles footer { font-size: 14px; color: var(--encre-2); }
+  .paroles .lien { font-weight: 600; align-self: flex-start; }
+  @media (max-width: 980px) { .reperes ul, .bande { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trio { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .reperes ul, .bande, .paroles .deux { grid-template-columns: 1fr; } .bande figure:nth-child(even) { margin-top: 0; } }
   @media (max-width: 860px) { .duo { grid-template-columns: 1fr; } .photo { position: static; } .large { aspect-ratio: 4 / 3; } }
 </style>

@@ -1,6 +1,9 @@
 export const BOOKING_URL =
   'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0DFPblfshh7gqHAaPERGXO981hTFxVVsGeQDRC4nIWQqC0IOnffJogmxuChNGDYugbjt6ot3g0';
 
+export const TELEPHONE = { affiche: '06 81 25 77 00', lien: 'tel:+33681257700' };
+export const EMAIL = 'contact.weboagency@gmail.com';
+
 export const SITE_URL = 'https://www.weboagency.fr';
 
 export const RESEAUX = [
