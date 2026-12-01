@@ -19,7 +19,7 @@ export const projetsALaUne: Projet[] = [
   {
     numero: '01',
     titre: "Camping Parc d'Audinac les Bains",
-    presta: 'Site, photo, drone',
+    presta: 'Toute la com : site, photo, vidéo, drone, réseaux, mailing',
     lieu: 'Ariège',
     annee: '2025',
     image: audinac,
