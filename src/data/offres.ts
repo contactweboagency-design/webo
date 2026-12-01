@@ -22,6 +22,8 @@ export interface Offre {
   /** Extrait mot pour mot d'un avis Google (auteur = champ `auteur` de data/avis.ts). */
   avis?: { auteur: string; extrait: string };
   /** Forfait mensuel après la mise en ligne. */
+  /** Défilé des logos des réseaux sous l'en-tête. */
+  logos?: boolean;
   /** Délai indicatif, affiché sous les étapes. */
   delai?: string;
   /** Formules à prix de départ (HT). */
@@ -166,17 +168,24 @@ export const offres: Offre[] = [
     piliers: [
       { titre: 'Stratégie', texte: 'Objectifs, cibles, réseaux qui comptent vraiment pour vous, ton et rubriques récurrentes.' },
       { titre: 'Contenus', texte: 'Photos, vidéos courtes, carrousels, textes et accroches, faits par moi et dans votre identité.' },
-      { titre: 'Publication et suivi', texte: 'Calendrier mensuel, programmation, puis lecture des chiffres pour ajuster.' },
+      { titre: 'Validation et suivi', texte: 'Un tableau Airtable partagé : vous y validez chaque post, demandez des modifications et suivez la programmation. Puis lecture des chiffres pour ajuster.' },
     ],
-    etapes: ['Audit de vos comptes', 'Ligne éditoriale et calendrier', 'Production des contenus', 'Publication et bilan mensuel'],
-    livrables: ['Ligne éditoriale', 'Calendrier mensuel', 'Contenus prêts à publier', 'Bilan chiffré'],
+    etapes: [
+      'Échange sur vos objectifs, vos besoins et le fonctionnement de votre entreprise',
+      'Mise en place de la stratégie',
+      'Présentation de la stratégie de contenu',
+      'Validation des posts et des modifications sur un tableau Airtable partagé',
+      'Programmation, suivi de l’avancement et bilan',
+    ],
+    livrables: ['Stratégie et ligne éditoriale', 'Présentation de la stratégie de contenu', 'Tableau Airtable pour valider et suivre vos posts', 'Contenus prêts à publier', 'Bilan chiffré'],
     projets: ['camping-audinac', 'rotary-strasbourg-kleber', 'iscom-strasbourg'],
     faq: [
       { q: 'Quels réseaux ?', r: 'Instagram, Facebook et LinkedIn le plus souvent. TikTok si votre public y est.' },
       { q: 'Je dois fournir les photos ?', r: 'Non, je viens les faire. C’est l’avantage d’avoir le photographe et le community manager dans la même personne.' },
-      { q: 'Je valide avant publication ?', r: 'Oui. Vous recevez le calendrier et les contenus à l\'avance, et rien ne part sans votre accord.' },
+      { q: 'Je valide avant publication ?', r: 'Oui. Tous les posts arrivent dans un tableau Airtable partagé : vous les validez, demandez une modification si besoin, et vous voyez ce qui est programmé et quand. Rien ne part sans votre accord.' },
       { q: 'Vous répondez aux commentaires et aux messages ?', r: 'On le définit ensemble. Souvent, je m\'occupe de la modération et je vous transmets les demandes de clients pour que vous gardiez le lien direct.' },
     ],
+    logos: true,
     visuel: { type: 'reseaux', fond: 'var(--vert)' },
     constats: [
       'Vous postez par à-coups, quand vous avez un moment.',

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ProjetCarte from '../components/ProjetCarte.astro';
 import ServiceVisuel from '../components/ServiceVisuel.astro';
+import LogosReseaux from '../components/LogosReseaux.astro';
 import { avis as tousAvis, AVIS_URL } from '../data/avis';
 import { offres, type Offre } from '../data/offres';
 import { projets } from '../data/projets';
@@ -48,6 +49,8 @@ const jsonld = [
       </div>
     </div>
   </section>
+
+  {o.logos && <LogosReseaux />}
 
   <section class="wrap pourqui" aria-labelledby="pourqui-t">
     <div>
