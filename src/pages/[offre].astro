@@ -69,6 +69,43 @@ const jsonld = [
     </div>
   </section>
 
+  {o.tarifs && (
+    <section class="wrap tarifs" id="tarifs" aria-labelledby="tarifs-t">
+      <h2 id="tarifs-t" class="disp">Les tarifs</h2>
+      <p class="t-intro">{o.tarifs.intro}</p>
+      <div class="t-grilles">
+        {o.tarifs.grilles.map((g) => (
+          <div class="t-grille">
+            <h3 class="disp">{g.titre}</h3>
+            <p class="t-sous">{g.sousTitre}</p>
+            <ul>
+              {g.lignes.map((l) => (
+                <li class:list={[{ reco: l.reco }]}>
+                  <span class="t-duree disp">{l.duree}</span>
+                  <span class="t-detail">{l.detail}{l.reco && <em>Recommandé</em>}</span>
+                  <strong class="t-prix disp">{l.prix}</strong>
+                </li>
+              ))}
+            </ul>
+            <p class="t-inclus">{g.inclus}</p>
+          </div>
+        ))}
+      </div>
+      {o.tarifs.montage && (
+        <div class="t-bloc">
+          <h3 class="disp">Montage vidéo en option</h3>
+          <ul class="t-cartes quatre">{o.tarifs.montage.map((m) => <li><span>{m.titre}</span><strong class="disp">{m.prix}</strong></li>)}</ul>
+        </div>
+      )}
+      <div class="t-bloc">
+        <h3 class="disp">Options</h3>
+        <ul class="t-cartes">{o.tarifs.options.map((m) => <li><span class="t-nom">{m.titre}</span><span>{m.detail}</span><strong class="disp">{m.prix}</strong></li>)}</ul>
+      </div>
+      <p class="t-note">{o.tarifs.note}</p>
+      <div><a class="btn btn--encre" href={BOOKING_URL}>Parlons de votre projet →</a></div>
+    </section>
+  )}
+
   {exemples.length > 0 && (
     <section class="wrap exemples" aria-labelledby="ex-t">
       <h2 id="ex-t" class="disp">Exemples</h2>
@@ -111,6 +148,31 @@ const jsonld = [
   ol li, .duo ul li { padding: 16px 0; border-top: 2px solid var(--encre); font-weight: 600; font-size: 19px; display: flex; gap: 16px; }
   ol li::before { counter-increment: e; content: counter(e, decimal-leading-zero); color: var(--sig); font-family: var(--display); font-weight: 800; }
   .duo ul li::before { content: '✓'; color: var(--sig); }
+  .tarifs { padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
+  .tarifs h2 { margin: 0; }
+  .t-intro { margin: -8px 0 0; max-width: 62ch; font-size: 19px; color: var(--encre-2); }
+  .t-grilles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+  .t-grille { border: 3px solid var(--encre); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .tarifs h3 { margin: 0; font-size: 40px; }
+  .t-sous { margin: 0 0 8px; color: var(--encre-2); font-weight: 600; }
+  .t-grille ul { list-style: none; margin: 0; padding: 0; }
+  .t-grille li { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 12px; border-top: 2px solid var(--encre); }
+  .t-grille li.reco { background: var(--vert); border-radius: 14px; border-top-color: transparent; }
+  .t-grille li.reco + li { border-top-color: transparent; }
+  .t-duree { font-size: 30px; line-height: 1; white-space: nowrap; }
+  .t-detail { font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .t-detail em { font-style: normal; font-size: 13px; font-weight: 700; background: var(--encre); color: var(--vert); border-radius: 999px; padding: 4px 10px; }
+  .t-prix { font-size: 26px; white-space: nowrap; }
+  .t-inclus { margin: 12px 0 0; color: var(--encre-2); font-size: 15px; }
+  .t-bloc { display: flex; flex-direction: column; gap: 16px; }
+  .tarifs h3 + .t-cartes { margin: 0; }
+  .t-cartes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+  .t-cartes li { border: 2px solid var(--encre); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+  .t-cartes li span { color: var(--encre-2); }
+  .t-cartes .t-nom { color: var(--encre); font-weight: 700; font-size: 19px; }
+  .t-cartes strong { font-size: 28px; }
+  .t-note { margin: 0; max-width: 72ch; font-weight: 600; }
+  @media (max-width: 560px) { .t-grille { padding: 20px 16px; } .t-grille li { grid-template-columns: 3.4em minmax(0, 1fr); } .t-prix { grid-column: 2; } .t-duree { font-size: 24px; } }
   .exemples { padding-top: 72px; padding-bottom: 72px; }
   .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
   .faq { padding-top: 72px; padding-bottom: 72px; max-width: 960px; margin-left: auto; margin-right: auto; }

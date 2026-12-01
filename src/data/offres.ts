@@ -13,6 +13,13 @@ export interface Offre {
   projets: string[];
   faq: { q: string; r: string }[];
   fond: string;
+  tarifs?: {
+    intro: string;
+    grilles: { titre: string; sousTitre: string; lignes: { duree: string; detail?: string; prix: string; reco?: boolean }[]; inclus: string }[];
+    montage?: { titre: string; prix: string }[];
+    options: { titre: string; detail: string; prix: string }[];
+    note: string;
+  };
 }
 
 export const offres: Offre[] = [
@@ -136,5 +143,43 @@ export const offres: Offre[] = [
       { q: 'Vous vous déplacez ?', r: 'Oui, en Alsace et partout en France. Le camping d’Audinac est en Ariège.' },
     ],
     fond: 'var(--vert)',
+    tarifs: {
+      intro: 'Des fourchettes claires pour vous situer. Le prix exact dépend du lieu, du nombre de personnes et des usages prévus : on le fixe ensemble avant la séance.',
+      grilles: [
+        {
+          titre: 'Photo',
+          sousTitre: 'Portrait, produit, événement, entreprise',
+          lignes: [
+            { duree: '1 h', detail: 'Portrait, produit · 20+ photos', prix: '90 – 120 €' },
+            { duree: '2 – 3 h', detail: '50+ photos', prix: '200 – 300 €' },
+            { duree: '4 h', detail: 'Demi-journée · 80+ photos', prix: '350 – 450 €', reco: true },
+            { duree: '8 h', detail: 'Journée complète · 120+ photos', prix: '600 – 800 €' },
+          ],
+          inclus: 'Tri et retouche, galerie pour les réseaux et l’impression. Livraison sous 5 jours ouvrables.',
+        },
+        {
+          titre: 'Vidéo',
+          sousTitre: 'Une session de tournage, du contenu pour des mois',
+          lignes: [
+            { duree: '2 h', prix: '200 – 300 €' },
+            { duree: '4 h', detail: 'Demi-journée', prix: '400 – 550 €', reco: true },
+            { duree: '8 h', detail: 'Journée complète', prix: '700 – 950 €' },
+          ],
+          inclus: 'Rushes prêts à monter : plans variés (larges, détails, interviews), tri des meilleures prises, export vertical et horizontal. Livraison sous 5 jours ouvrables.',
+        },
+      ],
+      montage: [
+        { titre: 'Reel vertical de 20 à 60 s', prix: '60 – 120 €' },
+        { titre: 'Vidéo de 1 à 2 min', prix: '150 – 300 €' },
+        { titre: 'Pack de 5 reels montés', prix: '250 – 400 €' },
+        { titre: 'Pack de 10 reels montés', prix: '450 – 700 €' },
+      ],
+      options: [
+        { titre: 'Drone', detail: 'Photos et images aériennes', prix: '100 – 150 €' },
+        { titre: 'Urgence moins de 48 h', detail: 'Livraison accélérée', prix: '+30 %' },
+        { titre: 'Déplacement', detail: 'Au-delà de 30 km de Benfeld', prix: '0,50 €/km' },
+      ],
+      note: 'Tarifs HT. Photos et vidéos utilisables sur tous vos supports : réseaux, site, impression. Besoin d’images tous les mois ? L’abonnement (une session par mois) est dégressif, sur devis.',
+    },
   },
 ];
