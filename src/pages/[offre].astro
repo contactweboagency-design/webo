@@ -16,6 +16,8 @@ const { o } = Astro.props as { o: Offre };
 const surBleu = o.fond === 'var(--bleu)';
 const exemples = o.projets.map((s) => projets.find((p) => p.slug === s)!).filter((p) => p && !p.sansPage);
 const avisClient = o.avis && tousAvis.find((a) => a.auteur === o.avis!.auteur);
+// Largeur réelle des cartes : la grille s'étire quand il y a peu d'exemples.
+const tailleEx = exemples.length === 1 ? '(max-width: 760px) 92vw, 1240px' : exemples.length === 2 ? '(max-width: 760px) 92vw, 620px' : '(max-width: 760px) 92vw, 33vw';
 const autres = offres.filter((x) => x.slug !== o.slug);
 const jsonld = [
   {
@@ -209,7 +211,7 @@ const jsonld = [
   {exemples.length > 0 && !o.sitesDefile && (
     <section class="wrap exemples" aria-labelledby="ex-t">
       <h2 id="ex-t" class="disp">Exemples</h2>
-      <div class="grille">{exemples.map((p) => <ProjetCarte p={p} sizes="(max-width: 760px) 92vw, 33vw" />)}</div>
+      <div class="grille">{exemples.map((p) => <ProjetCarte p={p} sizes={tailleEx} />)}</div>
     </section>
   )}
 
