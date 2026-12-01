@@ -103,6 +103,8 @@ export interface Projet {
   posts?: { label: string; url: string }[];
   /** Réels Instagram intégrés en haut de la page (identifiant du post). */
   reels?: { label: string; id: string }[];
+  /** Résultats chiffrés, avec leur source. */
+  resultats?: { titre: string; intro: string; chiffres: { valeur: string; label: string }[]; source: string };
   /** Contenus créés pour Instagram : réels intégrés et visuels (posts, stories). */
   instagram?: { compte: string; reels: { label: string; id: string }[]; visuels: Visuel[] };
 }
@@ -149,6 +151,19 @@ export const projets: Projet[] = [
       "Tout a commencé en 2024 par les photos : des séances à différents moments de la journée pour avoir la meilleure lumière, avec de vrais campeurs et l'équipe. Ces images ont ensuite nourri tous les supports.",
       "En 2025, j'ai refait le site de A à Z après une analyse des besoins et de la clientèle. Navigation simple, réservation accessible depuis chaque page, SEO pensé dès la conception.",
     ],
+    resultats: {
+      titre: 'Les résultats sur Google',
+      intro: "Le nouveau site est en ligne depuis septembre 2025. Bilan SEO de janvier à septembre 2026, comparé à 2025.",
+      chiffres: [
+        { valeur: '18 400', label: 'clics depuis Google de janvier à septembre 2026' },
+        { valeur: '+58 %', label: "de clics sur l'été 2026 par rapport à l'été 2025, à période égale" },
+        { valeur: '522 000', label: 'apparitions dans les résultats Google sur la même période' },
+        { valeur: '9,7', label: 'de position moyenne, contre 16 en 2025' },
+        { valeur: '× 2,5', label: 'de trafic SEO estimé entre septembre 2025 et novembre 2026' },
+        { valeur: '204', label: 'mots-clés dans le top 10 de Google' },
+      ],
+      source: 'Sources : Google Search Console (janv.–sept. 2026) et Ranxplorer (novembre 2026).',
+    },
     instagram: {
       compte: 'campingaudinac',
       reels: [

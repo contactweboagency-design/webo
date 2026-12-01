@@ -121,6 +121,16 @@ const jsonld = [
       </div>
     </div>
 
+    {p.resultats && (
+      <section class="wrap resultats" aria-labelledby="titre-resultats">
+        <p class="eyebrow">Les chiffres</p>
+        <h2 class="disp" id="titre-resultats">{p.resultats.titre}</h2>
+        <p class="intro">{p.resultats.intro}</p>
+        <ul>{p.resultats.chiffres.map((c) => <li><strong class="disp">{c.valeur}</strong><span>{c.label}</span></li>)}</ul>
+        <p class="source">{p.resultats.source}</p>
+      </section>
+    )}
+
     {p.instagram && (
       <section class="wrap insta" aria-labelledby="titre-insta">
         <div class="insta-tete">
@@ -183,6 +193,16 @@ const jsonld = [
   .couverture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px; border: 3px solid var(--encre); }
   .video { margin-bottom: 40px; }
   .site.premier { margin-bottom: 40px; }
+  .resultats { margin-bottom: 88px; display: flex; flex-direction: column; gap: 12px; }
+  .resultats h2 { margin: 0; font-size: clamp(40px, 5vw, 72px); }
+  .resultats .intro { margin: 0; max-width: 60ch; color: var(--encre-2); }
+  .resultats ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 980px) { .resultats ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .resultats ul { grid-template-columns: 1fr; } }
+  .resultats li { background: var(--vert); color: var(--encre); border: 3px solid var(--encre); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .resultats li strong { font-size: clamp(44px, 5vw, 64px); line-height: 1; }
+  .resultats li span { font-weight: 600; }
+  .resultats .source { margin: 4px 0 0; font-size: 14px; color: var(--encre-2); }
   .insta { margin-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
   .insta-tete { display: flex; flex-direction: column; gap: 8px; }
   .insta-tete h2 { margin: 0; font-size: clamp(40px, 5vw, 72px); }
