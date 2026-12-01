@@ -83,6 +83,12 @@ const jsonld = [
           </div>
         )}
         {p.lien && <a class="btn btn--ghost" href={p.lien} target="_blank" rel="noopener">{p.lienLabel ?? 'Voir le résultat'} ↗</a>}
+        {p.posts && (
+          <div class="posts">
+            <p class="eyebrow">Sur Instagram</p>
+            <ul>{p.posts.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label} ↗</a></li>)}</ul>
+          </div>
+        )}
       </aside>
       <div class="prose">
         {p.contexte && (<><h2>Le contexte</h2>{p.contexte.map((t) => <p>{t}</p>)}</>)}
@@ -124,6 +130,8 @@ const jsonld = [
   dd { margin: 4px 0 0; font-weight: 600; }
   .tags { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
   .tags li { background: var(--vert); padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+  .posts ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .posts a { font-weight: 600; text-underline-offset: 4px; }
   .couverture { margin: 0 auto; }
   .couverture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px; border: 3px solid var(--encre); }
   .video { margin-top: 40px; }

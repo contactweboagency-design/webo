@@ -82,7 +82,7 @@ export const offres: Offre[] = [
     ],
     etapes: ['Audit de vos comptes', 'Ligne éditoriale et calendrier', 'Production des contenus', 'Publication et bilan mensuel'],
     livrables: ['Ligne éditoriale', 'Calendrier mensuel', 'Contenus prêts à publier', 'Bilan chiffré'],
-    projets: ['camping-audinac', 'rotary-strasbourg-kleber'],
+    projets: ['camping-audinac', 'rotary-strasbourg-kleber', 'iscom-strasbourg'],
     faq: [
       { q: 'Quels réseaux ?', r: 'Instagram, Facebook et LinkedIn le plus souvent. TikTok si votre public y est.' },
       { q: 'Je dois fournir les photos ?', r: 'Non, je viens les faire. C’est l’avantage d’avoir le photographe et le community manager dans la même personne.' },
@@ -130,7 +130,7 @@ export const offres: Offre[] = [
     ],
     etapes: ['Échange et repérage', 'Prise de vue sur place', 'Sélection, retouche, montage', 'Livraison en HD et web'],
     livrables: ['Photos retouchées', 'Vidéos courtes et formats réseaux', 'Vues drone', 'Fichiers HD et web'],
-    projets: ['camping-audinac', 'odonata', 'cpts-erstein', 'rotary-strasbourg-kleber'],
+    projets: ['camping-audinac', 'odonata', 'cpts-erstein', 'rotary-strasbourg-kleber', 'iscom-strasbourg'],
     faq: [
       { q: 'Le drone, c’est autorisé partout ?', r: 'Non, certaines zones sont réglementées. Je vérifie avant chaque vol et fais les démarches si besoin.' },
       { q: 'Vous vous déplacez ?', r: 'Oui, en Alsace et partout en France. Le camping d’Audinac est en Ariège.' },

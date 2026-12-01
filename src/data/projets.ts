@@ -22,6 +22,17 @@ import hiphopGraff from '../assets/projets/hiphop-graff.jpg';
 import hiphopDanse from '../assets/projets/hiphop-danse.jpg';
 import outsiderMockup from '../assets/projets/outsider-mockup.jpg';
 import outsiderApp from '../assets/projets/outsider-app.jpg';
+import iscomClasseCmd from '../assets/projets/iscom-classe-cmd.jpg';
+import iscomClasseEir from '../assets/projets/iscom-classe-eir.jpg';
+import iscomConference from '../assets/projets/iscom-conference.jpg';
+import iscomConference2 from '../assets/projets/iscom-conference-2.jpg';
+import iscomSalon from '../assets/projets/iscom-salon.jpg';
+import iscomSalon2 from '../assets/projets/iscom-salon-2.jpg';
+import iscom24hEcran from '../assets/projets/iscom-24h-ecran.jpg';
+import iscom24hCartes from '../assets/projets/iscom-24h-cartes.jpg';
+import iscom24hEquipe from '../assets/projets/iscom-24h-equipe.jpg';
+import iscom24hAtelier from '../assets/projets/iscom-24h-atelier.jpg';
+import iscom24hRires from '../assets/projets/iscom-24h-rires.jpg';
 import siteAudinac from '../assets/sites/camping-audinac.png';
 import siteChemins from '../assets/sites/chemins-equilibre.png';
 import siteAero from '../assets/sites/aero-osteo.png';
@@ -72,6 +83,8 @@ export interface Projet {
   objectifs?: string[];
   approche?: string[];
   galerie?: Visuel[];
+  /** Publications Instagram liées au projet. */
+  posts?: { label: string; url: string }[];
 }
 
 export const projets: Projet[] = [
@@ -216,8 +229,57 @@ export const projets: Projet[] = [
     ],
   },
   {
-    slug: 'odonata',
+    slug: 'iscom-strasbourg',
     numero: '05',
+    titre: 'ISCOM Strasbourg',
+    client: 'ISCOM Strasbourg',
+    presta: 'Ambassadeur : photo, vidéo, réseaux',
+    categories: ['photo-video', 'reseaux'],
+    lieu: 'Strasbourg',
+    annee: '2025 → 2026',
+    teinte: '#E4E0F5',
+    image: iscomClasseCmd,
+    alt: "Photo de classe d'une promotion de 5e année de l'ISCOM Strasbourg, assise sur fond noir et qui fait des cœurs avec les mains",
+    seoTitle: "ISCOM Strasbourg : photo, vidéo et réseaux pour une école",
+    description:
+      "Ambassadeur de l'ISCOM Strasbourg : salon étudiant, 24h Créa, gala, conférence et photos de classe, en photo, en vidéo et pour les réseaux de l'école.",
+    chiffre: { valeur: '5', label: "temps forts de l'école couverts en photo et en vidéo" },
+    contexte: [
+      "Étudiant à l'ISCOM Strasbourg, je suis aussi l'ambassadeur de l'école. Concrètement, je couvre ses temps forts en photo et en vidéo, et je produis des contenus que l'école et le BDE publient sur leurs réseaux.",
+      "Une école de communication vit de ses images : salon, événements, soirées, promotions. Il faut des photos qui donnent envie d'y entrer, et des réels qui donnent envie d'y être.",
+    ],
+    prestations: [
+      "Salon étudiant du 11 octobre 2025 : le stand ISCOM × YOU et les échanges avec les futurs étudiants",
+      "24h Créa : 24 heures de reportage sur un défi créatif en équipe, publié en collaboration avec l'ISCOM",
+      'Gala ISCOM Strasbourg 2025 avec le BDE : réel et galerie photo de la soirée',
+      "Conférence au Grand Forum 2025, que j'ai animée",
+      'Photos de classe retouchées des promotions de 1re et de 5e année',
+    ],
+    approche: [
+      "Je connais les lieux et les gens, alors on oublie vite l'appareil. Les photos restent naturelles, et les réels sont montés pour être partagés : les étudiants se taguent, l'école reprend les publications.",
+    ],
+    galerie: [
+      { src: iscomConference, alt: "Conférence au Grand Forum, sous des voûtes gothiques éclairées en violet" },
+      { src: iscomConference2, alt: 'Deux intervenants sur scène face au public pendant la conférence' },
+      { src: iscomSalon, alt: "Deux étudiantes en t-shirt violet sur le stand ISCOM × YOU du salon étudiant" },
+      { src: iscomSalon2, alt: 'Accueil des visiteurs sur le stand ISCOM au salon étudiant' },
+      { src: iscom24hEcran, alt: "Pendant les 24h Créa, un ours dessiné sur un ordinateur portable" },
+      { src: iscom24hCartes, alt: 'Cartes du jeu imaginé par une équipe pendant les 24h Créa' },
+      { src: iscom24hEquipe, alt: 'Une équipe concentrée sur ses ordinateurs pendant les 24h Créa' },
+      { src: iscom24hAtelier, alt: "Une intervenante échange avec une étudiante pendant les 24h Créa" },
+      { src: iscom24hRires, alt: 'Deux étudiantes éclatent de rire pendant les 24h Créa' },
+      { src: iscomClasseEir, alt: "Photo de classe en plongée d'une promotion de l'ISCOM, serrée dans un escalier" },
+    ],
+    posts: [
+      { label: 'Le réel des 24h Créa', url: 'https://www.instagram.com/p/Df9-NYin-eT/' },
+      { label: 'Le réel du gala 2025', url: 'https://www.instagram.com/p/DS2DAbPDQ-v/' },
+      { label: 'Les photos du gala 2025', url: 'https://www.instagram.com/p/DSkt46LDYsd/' },
+      { label: 'La vidéo du projet Munstercard', url: 'https://www.instagram.com/p/DXwm79YIZHs/' },
+    ],
+  },
+  {
+    slug: 'odonata',
+    numero: '06',
     titre: 'Odonata',
     client: 'Odonata, spectacles de drones lumineux',
     presta: 'Photo, vidéo trailer',
@@ -253,7 +315,7 @@ export const projets: Projet[] = [
   },
   {
     slug: 'groupe-cam',
-    numero: '06',
+    numero: '07',
     titre: 'Groupe CAM',
     client: 'Groupe CAM, BTP',
     presta: 'Reportage photo événementiel',
@@ -275,7 +337,7 @@ export const projets: Projet[] = [
   },
   {
     slug: 'wheres-my-hip-hop',
-    numero: '07',
+    numero: '08',
     titre: "Where's My Hip Hop",
     client: 'Soundworkerz',
     presta: 'Reportage photo événementiel',
@@ -298,7 +360,7 @@ export const projets: Projet[] = [
   },
   {
     slug: 'outsider',
-    numero: '08',
+    numero: '09',
     titre: 'Outsider',
     client: 'Projet maison',
     presta: 'App mobile : design et développement',
@@ -319,7 +381,7 @@ export const projets: Projet[] = [
   },
   {
     slug: 'aero-osteo',
-    numero: '09',
+    numero: '10',
     titre: 'AERO Ostéo',
     client: 'Association AERO Ostéo',
     presta: 'Site WordPress',
@@ -356,7 +418,7 @@ export const projets: Projet[] = [
   },
   {
     slug: 'anne-lise-collet',
-    numero: '10',
+    numero: '11',
     titre: 'Anne-Lise Collet',
     client: 'Anne-Lise Collet, diététicienne',
     presta: 'Refonte du site WordPress',
@@ -370,7 +432,7 @@ export const projets: Projet[] = [
   },
   {
     slug: 'soriavie',
-    numero: '11',
+    numero: '12',
     titre: 'Soriavie',
     client: 'Soriavie, phytothérapie',
     presta: 'Maquette e-commerce, charte, vidéo',
