@@ -126,7 +126,7 @@ const jsonld = [
         </div>
       )}
       {o.formulesNote
-        ? <p class="fo-note">{o.formulesNote}</p>
+        ? <p class="fo-note">{o.formulesNote}{o.formulesLien && <> <a class="fo-lien" href={o.formulesLien.href}>{o.formulesLien.texte}</a></>}</p>
         : <p class="fo-note">Photos, vidéo et drone en option, aux <a href="/photo-video-drone#tarifs">tarifs de la page photo</a>. Le prix exact est fixé sur devis après l'appel.</p>}
     </section>
   )}
@@ -286,7 +286,9 @@ const jsonld = [
   .fo ul li::before { content: '✓'; position: absolute; left: 0; color: var(--sig); font-weight: 800; }
   .fo.reco ul li::before { color: var(--encre); }
   .fo-carte { margin-top: 40px; }
+  .fo-carte .t-cartes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
   .fo-carte h3 { margin: 0; font-size: 40px; }
+  .fo-lien { font-weight: 700; color: var(--encre); white-space: nowrap; }
   .fo-note { margin: 28px 0 0; color: var(--encre-2); }
   @media (max-width: 860px) { .fo.reco { box-shadow: 6px 6px 0 var(--encre); margin-right: 6px; } }
   .delai { margin: 20px 0 0; padding: 14px 18px; background: var(--vert); border-radius: 14px; font-weight: 600; }

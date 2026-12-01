@@ -31,6 +31,8 @@ export interface Offre {
   /** Prestations à l'unité et note sous les formules. */
   aLaCarte?: { titre: string; prix: string }[];
   formulesNote?: string;
+  /** Lien affiché après la note des formules. */
+  formulesLien?: { texte: string; href: string };
   forfait?: { titre: string; prix: string; periode: string; intro: string; inclus: string[]; horsForfait: string };
   tarifs?: {
     intro: string;
@@ -185,7 +187,7 @@ export const offres: Offre[] = [
     faq: [
       { q: 'Combien ça coûte ?', r: 'De 390 à 1 290 € HT par mois selon le nombre de réseaux et de contenus, ou à l\'unité dès 40 € HT le post. La stratégie de départ est offerte avec un engagement de 6 mois.' },
       { q: 'Quels réseaux ?', r: 'Instagram, Facebook et LinkedIn le plus souvent. TikTok si votre public y est.' },
-      { q: 'Je dois fournir les photos ?', r: 'Non, je viens les faire. C’est l’avantage d’avoir le photographe et le community manager dans la même personne.' },
+      { q: 'Je dois fournir les photos ?', r: 'Non, je viens les faire. C’est l’avantage d’avoir le photographe et le community manager dans la même personne. La formule Complet inclut une séance par mois ; sinon, les tournages photo et vidéo s’ajoutent aux tarifs de la page photo-vidéo.' },
       { q: 'Je valide avant publication ?', r: 'Oui. Tous les posts arrivent dans un tableau Airtable partagé : vous les validez, demandez une modification si besoin, et vous voyez ce qui est programmé et quand. Rien ne part sans votre accord.' },
       { q: 'Vous répondez aux commentaires et aux messages ?', r: 'On le définit ensemble. Souvent, je m\'occupe de la modération et je vous transmets les demandes de clients pour que vous gardiez le lien direct.' },
     ],
@@ -199,8 +201,10 @@ export const offres: Offre[] = [
       { titre: 'Carrousel', prix: '70 € HT' },
       { titre: 'Reel monté', prix: '60 – 120 € HT' },
       { titre: 'Stratégie de départ', prix: '290 € HT' },
+      { titre: 'Tournage photo ou vidéo', prix: 'Dès 90 € HT' },
     ],
-    formulesNote: 'La stratégie de départ est offerte avec un engagement de 6 mois. Tous les tarifs sont HT.',
+    formulesNote: 'La stratégie de départ est offerte avec un engagement de 6 mois. Besoin de plus d’images ? Tournages photo et vidéo en supplément, aux tarifs de la page photo-vidéo. Tous les tarifs sont HT.',
+    formulesLien: { texte: 'Voir les tarifs photo et vidéo →', href: '/photo-video-drone#tarifs' },
     logos: true,
     visuel: { type: 'reseaux', fond: 'var(--vert)' },
     constats: [
