@@ -40,4 +40,4 @@ for rel in pages:
 for dp,_,fs in os.walk(os.path.join(root,'_astro')):
   for f in fs:
     if f.endswith('.css'):
-      fp=os.path.join(dp,f); s=open(fp).read(); s=re.sub(r'url\((["\']?)/_astro/',r'url(\1',s); open(fp,'w').write(s)
+      fp=os.path.join(dp,f); s=open(fp).read(); s=re.sub(r'url\((["\']?)/_astro/',r'url(\1',s); s=re.sub(r'url\((["\']?)/(?!/)',r'url(\1../',s); open(fp,'w').write(s)
