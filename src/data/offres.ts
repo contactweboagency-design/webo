@@ -27,7 +27,10 @@ export interface Offre {
   /** Délai indicatif, affiché sous les étapes. */
   delai?: string;
   /** Formules à prix de départ (HT). */
-  formules?: { nom: string; prix: string; pour: string; inclus: string[]; reco?: boolean }[];
+  formules?: { nom: string; prix: string; pour: string; inclus: string[]; reco?: boolean; periode?: string; fixe?: boolean }[];
+  /** Prestations à l'unité et note sous les formules. */
+  aLaCarte?: { titre: string; prix: string }[];
+  formulesNote?: string;
   forfait?: { titre: string; prix: string; periode: string; intro: string; inclus: string[]; horsForfait: string };
   tarifs?: {
     intro: string;
@@ -180,11 +183,24 @@ export const offres: Offre[] = [
     livrables: ['Stratégie et ligne éditoriale', 'Présentation de la stratégie de contenu', 'Tableau Airtable pour valider et suivre vos posts', 'Contenus prêts à publier', 'Bilan chiffré'],
     projets: ['camping-audinac', 'rotary-strasbourg-kleber', 'iscom-strasbourg'],
     faq: [
+      { q: 'Combien ça coûte ?', r: 'De 390 à 1 290 € HT par mois selon le nombre de réseaux et de contenus, ou à l\'unité dès 40 € HT le post. La stratégie de départ est offerte avec un engagement de 6 mois.' },
       { q: 'Quels réseaux ?', r: 'Instagram, Facebook et LinkedIn le plus souvent. TikTok si votre public y est.' },
       { q: 'Je dois fournir les photos ?', r: 'Non, je viens les faire. C’est l’avantage d’avoir le photographe et le community manager dans la même personne.' },
       { q: 'Je valide avant publication ?', r: 'Oui. Tous les posts arrivent dans un tableau Airtable partagé : vous les validez, demandez une modification si besoin, et vous voyez ce qui est programmé et quand. Rien ne part sans votre accord.' },
       { q: 'Vous répondez aux commentaires et aux messages ?', r: 'On le définit ensemble. Souvent, je m\'occupe de la modération et je vous transmets les demandes de clients pour que vous gardiez le lien direct.' },
     ],
+    formules: [
+      { nom: 'Présence', prix: '390 €', periode: 'HT / mois', fixe: true, pour: 'Rester visible sur votre réseau principal.', inclus: ['1 réseau', '8 posts par mois', 'Validation sur Airtable', 'Bilan mensuel'] },
+      { nom: 'Régulier', prix: '690 €', periode: 'HT / mois', fixe: true, pour: 'Publier toutes les semaines, avec de la vidéo.', inclus: ['2 réseaux', '12 posts et 4 reels par mois', 'Validation sur Airtable', 'Bilan mensuel'], reco: true },
+      { nom: 'Complet', prix: '1 290 €', periode: 'HT / mois', fixe: true, pour: 'Toute votre com réseaux, images comprises.', inclus: ['3 réseaux', '16 posts, 8 reels et stories', 'Une séance photo ou vidéo par mois', 'Validation sur Airtable', 'Bilan mensuel'] },
+    ],
+    aLaCarte: [
+      { titre: 'Post (visuel et texte)', prix: '40 € HT' },
+      { titre: 'Carrousel', prix: '70 € HT' },
+      { titre: 'Reel monté', prix: '60 – 120 € HT' },
+      { titre: 'Stratégie de départ', prix: '290 € HT' },
+    ],
+    formulesNote: 'La stratégie de départ est offerte avec un engagement de 6 mois. Tous les tarifs sont HT.',
     logos: true,
     visuel: { type: 'reseaux', fond: 'var(--vert)' },
     constats: [

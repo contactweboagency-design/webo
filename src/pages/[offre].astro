@@ -114,12 +114,20 @@ const jsonld = [
             {f.reco && <span class="fo-badge">Recommandé</span>}
             <h3 class="disp">{f.nom}</h3>
             <p class="fo-pour">{f.pour}</p>
-            <p class="fo-prix"><span>à partir de</span><strong class="disp">{f.prix}</strong><span>HT</span></p>
+            <p class="fo-prix">{!f.fixe && <span>à partir de</span>}<strong class="disp">{f.prix}</strong><span>{f.periode ?? 'HT'}</span></p>
             <ul>{f.inclus.map((x) => <li>{x}</li>)}</ul>
           </li>
         ))}
       </ul>
-      <p class="fo-note">Photos, vidéo et drone en option, aux <a href="/photo-video-drone#tarifs">tarifs de la page photo</a>. Le prix exact est fixé sur devis après l'appel.</p>
+      {o.aLaCarte && (
+        <div class="t-bloc fo-carte">
+          <h3 class="disp">À la carte</h3>
+          <ul class="t-cartes quatre">{o.aLaCarte.map((m) => <li><span>{m.titre}</span><strong class="disp">{m.prix}</strong></li>)}</ul>
+        </div>
+      )}
+      {o.formulesNote
+        ? <p class="fo-note">{o.formulesNote}</p>
+        : <p class="fo-note">Photos, vidéo et drone en option, aux <a href="/photo-video-drone#tarifs">tarifs de la page photo</a>. Le prix exact est fixé sur devis après l'appel.</p>}
     </section>
   )}
 
@@ -277,6 +285,8 @@ const jsonld = [
   .fo ul li { padding: 10px 0 10px 28px; border-top: 2px solid var(--encre); position: relative; font-weight: 600; }
   .fo ul li::before { content: '✓'; position: absolute; left: 0; color: var(--sig); font-weight: 800; }
   .fo.reco ul li::before { color: var(--encre); }
+  .fo-carte { margin-top: 40px; }
+  .fo-carte h3 { margin: 0; font-size: 40px; }
   .fo-note { margin: 28px 0 0; color: var(--encre-2); }
   @media (max-width: 860px) { .fo.reco { box-shadow: 6px 6px 0 var(--encre); margin-right: 6px; } }
   .delai { margin: 20px 0 0; padding: 14px 18px; background: var(--vert); border-radius: 14px; font-weight: 600; }
