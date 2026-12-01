@@ -22,6 +22,9 @@ import hiphopGraff from '../assets/projets/hiphop-graff.jpg';
 import hiphopDanse from '../assets/projets/hiphop-danse.jpg';
 import outsiderMockup from '../assets/projets/outsider-mockup.jpg';
 import outsiderApp from '../assets/projets/outsider-app.jpg';
+import siteAudinac from '../assets/sites/camping-audinac.png';
+import siteChemins from '../assets/sites/chemins-equilibre.png';
+import siteAero from '../assets/sites/aero-osteo.png';
 
 export type Categorie = 'web' | 'photo-video' | 'reseaux' | 'seo';
 export const categories: Record<Categorie, string> = {
@@ -48,6 +51,8 @@ export interface Projet {
   lien?: string;
   lienLabel?: string;
   youtube?: string;
+  /** Capture de la page d'accueil du site livré. */
+  site?: { src: ImageMetadata; alt: string; url: string };
   statut?: string;
   /** Pas encore d'étude de cas publiée : la carte ne mène nulle part. */
   sansPage?: boolean;
@@ -75,6 +80,7 @@ export const projets: Projet[] = [
     image: audinacTerrasse,
     alt: 'Vacanciers à table sous la terrasse couverte du camping, en plein été',
     lien: 'https://camping-audinaclesbains.com',
+    site: { src: siteAudinac, alt: "Page d'accueil du site du camping : « Camping Ariège, Parc d'Audinac les Bains », note 4,6/5", url: 'camping-audinaclesbains.com' },
     lienLabel: 'Voir le site du camping',
     seoTitle: "Création de site internet pour camping : Camping Parc d'Audinac les Bains",
     description:
@@ -120,9 +126,8 @@ export const projets: Projet[] = [
     lieu: 'Strasbourg',
     annee: '2026',
     teinte: '#FFD9C2',
-    image: katiaConference,
-    alt: 'Pendant la conférence de Katia Muller, en mars 2026',
     lien: 'https://www.les-chemins-de-lequilibre.fr',
+    site: { src: siteChemins, alt: "Page d'accueil des Chemins de l'Équilibre : « Photothérapie et soins transgénérationnels à Strasbourg »", url: 'les-chemins-de-lequilibre.fr' },
     lienLabel: 'Voir le site',
     description:
       "Site WordPress et photos pour Les Chemins de l'Équilibre, cabinet de thérapie à Strasbourg : un site qui rassure, présente les accompagnements et pousse à la prise de rendez-vous.",
@@ -138,6 +143,7 @@ export const projets: Projet[] = [
       "Dans le bien-être, la confiance passe avant tout. Le site met en avant la personne, sa méthode et les retours de ses patients, avec un ton doux et des appels à l'action simples.",
     ],
     galerie: [
+      { src: katiaConference, alt: 'Pendant la conférence de Katia Muller, en mars 2026' },
       { src: katiaCarte, alt: 'Une participante tient une carte de méditation pendant la conférence' },
     ],
   },
@@ -312,6 +318,7 @@ export const projets: Projet[] = [
     annee: '2025',
     teinte: '#D4ECFF',
     lien: 'https://aero-osteo.com',
+    site: { src: siteAero, alt: "Page d'accueil du site d'AERO Ostéo : « Association de formation ostéopathique certifiée »", url: 'aero-osteo.com' },
     lienLabel: 'Voir le site',
     seoTitle: 'Création du site internet WordPress : AERO Ostéo',
     description:

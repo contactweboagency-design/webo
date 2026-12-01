@@ -11,6 +11,8 @@ const Tag = href ? 'a' : 'div';
   <div class="visuel">
     {p.image
       ? <Image src={p.image} alt={p.alt ?? ''} widths={[600, 900, 1300]} sizes={sizes} />
+      : p.site
+      ? <div class="ecran"><span class="barre" aria-hidden="true"><i></i><i></i><i></i></span><Image src={p.site.src} alt={p.site.alt} widths={[400, 800]} sizes={sizes} /></div>
       : <div class="vide"><span class="disp">{p.titre}</span><span class="eyebrow">{p.statut ?? 'Capture du site à venir'}</span></div>}
     {p.statut && p.image && <span class="statut">{p.statut}</span>}
     {href && <span class="plus">Voir le projet →</span>}
@@ -29,6 +31,12 @@ const Tag = href ? 'a' : 'div';
   .plus { position: absolute; right: 18px; bottom: 18px; background: var(--encre); color: var(--papier); font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 999px; opacity: 0; transition: opacity .25s; }
   a.carte:hover .plus, a.carte:focus-visible .plus { opacity: 1; }
   .statut { position: absolute; left: 16px; top: 16px; background: var(--vert); color: var(--encre); font-weight: 600; font-size: 13px; padding: 8px 12px; border-radius: 999px; }
+  .ecran { position: absolute; inset: 9% 7% 0; border: 3px solid var(--encre); border-bottom: 0; border-radius: 14px 14px 0 0; overflow: hidden; background: #fff; display: flex; flex-direction: column; box-shadow: 0 -2px 0 rgba(0,0,0,.04); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .ecran .barre { display: flex; gap: 5px; padding: 8px 10px; background: var(--papier-2); border-bottom: 2px solid var(--encre); flex: none; }
+  .ecran .barre i { width: 8px; height: 8px; border-radius: 50%; background: var(--encre); opacity: .25; }
+  .ecran img { flex: 1; min-height: 0; object-fit: cover; object-position: left top; }
+  a.carte:hover .ecran { transform: translateY(-6px); }
+  a.carte:hover .ecran img { transform: none; }
   .meta { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; }
   h2, h3 { margin: 0; font-size: clamp(28px, 3.4vw, 44px); }
 </style>
