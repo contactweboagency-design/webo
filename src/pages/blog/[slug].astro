@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { BOOKING_URL, SITE_URL } from '../../data/site';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('journal');
+  return articles.map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content, headings } = await render(a);
+const fmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const sommaire = headings.filter((h) => h.depth === 2);
+const url = `${SITE_URL}/blog/${a.id}`;
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: a.data.title,
+    description: a.data.description,
+    datePublished: a.data.date.toISOString().slice(0, 10),
+    author: { '@type': 'Person', name: 'Luc Allain', url: `${SITE_URL}/a-propos` },
+    publisher: { '@id': `${SITE_URL}/#webo` },
+    mainEntityOfPage: url,
+    inLanguage: 'fr-FR',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE_URL}/blog` },
+      { '@type': 'ListItem', position: 3, name: a.data.title },
+    ],
+  },
+];
+---
+<Base title={`${a.data.seoTitle ?? a.data.title} | Webo`} description={a.data.description} type="article" jsonld={jsonld}>
+  <article>
+    <header class="wrap page-tete">
+      <nav class="fil" aria-label="Fil d'Ariane"><a href="/blog">Journal</a><span aria-hidden="true">/</span><span>{a.data.categorie}</span></nav>
+      <h1 class="disp">{a.data.title}</h1>
+      <p class="chapo">{a.data.description}</p>
+      <p class="auteur">Par Luc Allain · <time datetime={a.data.date.toISOString()}>{fmt.format(a.data.date)}</time></p>
+    </header>
+    <div class="wrap corps">
+      {sommaire.length > 2 && (
+        <aside class="sommaire" aria-label="Sommaire">
+          <p class="eyebrow">Sommaire</p>
+          <ol>{sommaire.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </aside>
+      )}
+      <div class="prose"><Content /></div>
+    </div>
+    <aside class="wrap encart">
+      <div>
+        <p class="disp">Vous voulez qu'on regarde votre cas ?</p>
+        <p>30 minutes en visio pour faire le point, gratuit et sans engagement.</p>
+        <a class="btn btn--encre" href={BOOKING_URL}>Réserver un appel →</a>
+      </div>
+    </aside>
+  </article>
+</Base>
+<style>
+  .page-tete h1 { font-size: clamp(44px, 6.4vw, 96px); max-width: 18ch; }
+  .auteur { margin: 0; font-weight: 600; font-size: 15px; }
+  .corps { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 64px; padding-bottom: 72px; }
+  .corps:not(:has(.sommaire)) { grid-template-columns: minmax(0, 1fr); }
+  .sommaire { position: sticky; top: 24px; align-self: start; font-size: 15px; }
+  .sommaire p { margin: 0 0 12px; }
+  .sommaire ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .sommaire a { text-decoration: none; }
+  .sommaire a:hover { color: var(--sig); }
+  .encart { padding-bottom: 112px; }
+  .encart > div { background: var(--vert); border: 3px solid var(--encre); border-radius: 32px; padding: clamp(28px, 5vw, 56px); display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .encart p { margin: 0; }
+  .encart .disp { font-size: clamp(36px, 5vw, 64px); }
+  @media (max-width: 960px) { .corps { grid-template-columns: 1fr; gap: 32px; } .sommaire { position: static; } }
+</style>

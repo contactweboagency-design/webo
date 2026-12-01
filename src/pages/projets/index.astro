@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjetCarte from '../../components/ProjetCarte.astro';
+import { projets, categories } from '../../data/projets';
+---
+<Base
+  title="Projets : sites, SEO, photo, vidéo et drone | Webo, par Luc Allain"
+  description="Les projets de Webo : sites web, SEO, réseaux sociaux, photo, vidéo et drone pour des campings, des thérapeutes, des associations et des événements."
+>
+  <section class="wrap page-tete">
+    <h1 class="disp">Projets<sup>({projets.length})</sup></h1>
+    <p class="chapo">Des clients réels, du site à la photo. Les projets fictifs et les exercices de style sont rangés à part, dans le <a href="/labo">Labo</a>.</p>
+    <div class="filtres" role="group" aria-label="Filtrer par métier">
+      <button type="button" aria-pressed="true" data-filtre="tout">Tout</button>
+      {Object.entries(categories).map(([k, v]) => <button type="button" aria-pressed="false" data-filtre={k}>{v}</button>)}
+    </div>
+  </section>
+  <section class="wrap grille" aria-label="Liste des projets">
+    {projets.map((p, i) => <div class="cellule" data-cat={p.categories.join(' ')}><ProjetCarte p={p} ratio={!p.image || i % 3 === 0 ? '16 / 11' : '4 / 5'} sizes="(max-width: 760px) 92vw, 45vw" titre="h2" /></div>)}
+  </section>
+  <p class="wrap vide-filtre" hidden>Aucun projet dans cette catégorie pour l’instant.</p>
+</Base>
+<style>
+  sup { font-size: 0.28em; color: var(--sig); vertical-align: top; }
+  .filtres { display: flex; flex-wrap: wrap; gap: 10px; }
+  .filtres button { font: inherit; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 999px; border: 2px solid var(--encre); background: transparent; color: var(--encre); cursor: pointer; }
+  .filtres button[aria-pressed='true'] { background: var(--encre); color: var(--papier); }
+  .grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 24px; padding-bottom: 128px; align-items: start; }
+  .cellule:nth-child(even) { margin-top: 96px; }
+  .cellule[hidden] { display: none; }
+  .vide-filtre { padding-bottom: 96px; }
+  @media (max-width: 760px) { .grille { grid-template-columns: 1fr; gap: 40px; } .cellule:nth-child(even) { margin-top: 0; } }
+</style>
+<script>
+  const boutons = document.querySelectorAll<HTMLButtonElement>('[data-filtre]');
+  const cellules = document.querySelectorAll<HTMLElement>('.cellule');
+  const vide = document.querySelector<HTMLElement>('.vide-filtre');
+  boutons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filtre!;
+    boutons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    let n = 0;
+    cellules.forEach((c) => {
+      const ok = f === 'tout' || (c.dataset.cat ?? '').split(' ').includes(f);
+      c.hidden = !ok; if (ok) n++;
+    });
+    if (vide) vide.hidden = n > 0;
+  }));
+</script>

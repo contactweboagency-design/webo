@@ -1,5 +1,7 @@
 ---
-import { labo } from '../data/site';
+import { Image } from 'astro:assets';
+import { labo } from '../data/labo';
+const apercu = labo.slice(0, 4);
 ---
 <section id="labo" class="labo" aria-labelledby="labo-titre">
   <div class="wrap interieur">
@@ -8,13 +10,15 @@ import { labo } from '../data/site';
       <p>Apps, identités et sites imaginés pour le plaisir de chercher. Des projets fictifs, clairement présentés comme tels.</p>
     </div>
     <div class="grille">
-      {labo.map((l) => (
-        <a class="carte" href="#labo" style={`background:${l.fond};color:${l.texte}`}>
+      {apercu.map((l) => (
+        <a class="carte" href={`/labo/${l.slug}`} style={`background:${l.fond};color:${l.texte}`}>
           <span class="eyebrow">{l.type} · fictif</span>
+          <Image class:list={[{ contain: l.contain }]} src={l.image} alt="" widths={[400, 700]} sizes="(max-width: 760px) 90vw, 25vw" />
           <span class="disp">{l.titre}</span>
         </a>
       ))}
     </div>
+    <a class="btn btn--vert tout" href="/labo">Tout le Labo →</a>
   </div>
 </section>
 <style>
@@ -25,7 +29,10 @@ import { labo } from '../data/site';
   h2 span { color: var(--vert); }
   .tete p { margin: 0; max-width: 420px; font-size: 18px; }
   .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
-  .carte { aspect-ratio: 3 / 4; border-radius: var(--radius); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .carte { aspect-ratio: 3 / 4; border-radius: var(--radius); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 20px; transition: transform .35s cubic-bezier(.2,.8,.2,1); overflow: hidden; }
   .carte:hover { transform: translateY(-8px) rotate(-1deg); }
+  .carte img { flex: 1; min-height: 0; width: 100%; object-fit: cover; border-radius: 14px; }
   .carte .disp { font-size: 40px; }
+  .tout { align-self: flex-start; }
+  img.contain { object-fit: contain; }
 </style>

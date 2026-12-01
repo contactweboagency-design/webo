@@ -4,7 +4,7 @@ import { services } from '../data/site';
 <section id="offres" class="wrap offres" aria-labelledby="offres-titre">
   <h2 id="offres-titre" class="disp">Ce que je fais</h2>
   {services.map((s) => (
-    <a class="ligne" href="#contact">
+    <a class="ligne" href={s.href}>
       <span class="disp nom">{s.titre}</span>
       <span class="texte">{s.texte}</span>
       <span class="fleche" aria-hidden="true">→</span>

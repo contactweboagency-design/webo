@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { BOOKING_URL, SITE_URL, RESEAUX } from '../data/site';
+import coulisses from '../assets/projets/coulisses-luc.jpg';
+import drone from '../assets/projets/audinac-drone.jpg';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Luc Allain',
+    jobTitle: 'Freelance en communication digitale',
+    worksFor: { '@id': `${SITE_URL}/#webo` },
+    address: { '@type': 'PostalAddress', addressLocality: 'Strasbourg', addressCountry: 'FR' },
+    sameAs: RESEAUX.map((r) => r.url),
+  },
+};
+---
+<Base
+  title="À propos : Luc Allain, freelance en com digitale à Strasbourg | Webo"
+  description="Je suis Luc Allain, fondateur de Webo à Strasbourg : sites web, SEO, réseaux, photo, vidéo et drone. Un seul interlocuteur, du site à l'image."
+  jsonld={jsonld}
+>
+  <section class="wrap page-tete">
+    <h1 class="disp">Salut, moi c'est <mark>Luc.</mark></h1>
+    <p class="chapo">Freelance à Strasbourg. Je fais des sites, du SEO, des réseaux, et je fais moi-même les photos, les vidéos et le drone. Un seul interlocuteur, du premier appel à la mise en ligne.</p>
+  </section>
+
+  <section class="wrap duo">
+    <figure class="photo">
+      <Image src={coulisses} alt="Luc Allain en train de photographier, vu d'en haut par le drone, l'appareil devant le visage" widths={[600, 1000, 1400]} sizes="(max-width: 860px) 92vw, 50vw" loading="eager" />
+      <figcaption>En repérage au camping d'Audinac. Oui, c'est le drone qui me photographie.</figcaption>
+    </figure>
+    <div class="prose">
+      <h2>Comment j'en suis arrivé là</h2>
+      <p>J'ai appris le web en autodidacte, par passion, en construisant des sites et en faisant des photos pour des gens autour de moi. Pour structurer tout ça, j'ai suivi la formation de chef de projet digital à Digital Campus, avec une spécialisation en marketing digital.</p>
+      <p>J'ai créé Webo pour une raison simple : les petites structures n'ont pas le temps de coordonner un webdesigner, un photographe, un vidéaste et quelqu'un pour les réseaux. Alors je fais les quatre, et tout se tient.</p>
+      <h2>Pour qui je travaille</h2>
+      <p>Des TPE et des indépendants, des campings et des hébergements touristiques, des thérapeutes et des pros du bien-être. Je suis basé en Alsace, mais mes clients sont partout en France : le camping d'Audinac est en Ariège.</p>
+      <h2>Ce qui compte pour moi</h2>
+      <ul>
+        <li><strong>Des résultats qu'on peut mesurer</strong> : des appels, des réservations, des demandes de devis.</li>
+        <li><strong>De vraies images</strong> : vos lieux, votre équipe, pas des photos de banque d'images.</li>
+        <li><strong>Votre autonomie</strong> : un site que vous savez mettre à jour sans moi.</li>
+        <li><strong>Un seul contact</strong> : vous m'appelez, c'est moi qui réponds.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="metiers" aria-labelledby="m-t">
+    <div class="wrap interieur">
+      <h2 id="m-t" class="disp">4 métiers, 1 interlocuteur</h2>
+      <ul>
+        <li><a href="/site-wordpress"><span class="disp">Site web</span></a></li>
+        <li><a href="/services-audit-seo"><span class="disp">SEO</span></a></li>
+        <li><a href="/agence-social-media-a-strasbourg"><span class="disp">Réseaux et mailing</span></a></li>
+        <li><a href="/photo-video-drone"><span class="disp">Photo, vidéo, drone</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap fin">
+    <Image src={drone} alt="Vue aérienne du camping d'Audinac et des montagnes ariégeoises" widths={[800, 1400, 1900]} sizes="100vw" class="large" />
+    <div class="appel">
+      <p class="disp">On se parle ?</p>
+      <a class="btn btn--sig" href={BOOKING_URL}>Réserver un appel de 30 min →</a>
+      <a class="btn btn--ghost" href="/contact">Écrire un message</a>
+    </div>
+  </section>
+</Base>
+<style>
+  h1 mark { background: linear-gradient(transparent 0.26em, var(--vert) 0.26em); color: inherit; padding: 0 .06em; }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; padding-bottom: 96px; align-items: start; }
+  .photo { margin: 0; position: sticky; top: 24px; }
+  .photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; border: 3px solid var(--encre); transform: rotate(-1.5deg); }
+  figcaption { margin-top: 16px; font-size: 14px; font-weight: 600; }
+  .prose h2:first-child { margin-top: 0; }
+  .metiers { background: var(--encre); color: var(--papier); }
+  .metiers .interieur { padding-top: 96px; padding-bottom: 96px; }
+  .metiers h2 { margin: 0 0 32px; font-size: clamp(44px, 6vw, 96px); color: var(--vert); }
+  .metiers ul { list-style: none; margin: 0; padding: 0; }
+  .metiers a { display: block; text-decoration: none; padding: 20px 0; border-top: 2px solid rgba(244,239,230,.3); }
+  .metiers a:hover { color: var(--eclat); }
+  .metiers .disp { font-size: clamp(40px, 6vw, 88px); }
+  .fin { padding-top: 96px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 40px; }
+  .large { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 28px; }
+  .appel { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .appel .disp { margin: 0 24px 0 0; font-size: clamp(48px, 7vw, 104px); }
+  @media (max-width: 860px) { .duo { grid-template-columns: 1fr; } .photo { position: static; } .large { aspect-ratio: 4 / 3; } }
+</style>

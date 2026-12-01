@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { labo } from '../../data/labo';
+---
+<Base
+  title="Le Labo : projets fictifs, apps et identités | Webo, par Luc Allain"
+  description="Le Labo de Webo : apps, chartes, sites et photos imaginés pour l'école ou pour le plaisir. Des projets fictifs, présentés comme tels."
+>
+  <div class="fond">
+    <section class="wrap page-tete">
+      <h1 class="disp">Le <span>Labo</span></h1>
+      <p class="chapo">Des apps, des identités et des sites imaginés à l'école ou pour le plaisir de chercher. Aucun de ces projets n'est une commande client : c'est là que j'essaie des choses avant de les proposer pour de vrai.</p>
+    </section>
+    <section class="wrap grille" aria-label="Projets du Labo">
+      {labo.map((l, i) => (
+        <a class="carte" href={`/labo/${l.slug}`} style={`--fond:${l.fond};--texte:${l.texte}`}>
+          <div class="visuel"><Image class:list={[{ contain: l.contain }]} src={l.image} alt={l.alt} widths={[500, 900]} sizes="(max-width: 760px) 92vw, 33vw" /></div>
+          <div class="bas">
+            <span class="eyebrow">{l.type} · fictif</span>
+            <h2 class="disp">{l.titre}</h2>
+            <span class="cadre">{l.cadre}{l.annee && ` · ${l.annee}`}</span>
+          </div>
+        </a>
+      ))}
+    </section>
+  </div>
+</Base>
+<style>
+  .fond { background: var(--bleu); color: var(--papier); padding-bottom: 128px; }
+  .page-tete h1 span { color: var(--vert); }
+  .page-tete .chapo { color: var(--papier); }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+  .carte { background: var(--fond); color: var(--texte); border-radius: var(--radius); padding: 16px; text-decoration: none; display: flex; flex-direction: column; gap: 16px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .carte:hover { transform: translateY(-8px) rotate(-1deg); }
+  .visuel { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: rgba(0,0,0,.06); }
+  .visuel img { width: 100%; height: 100%; object-fit: cover; }
+  .bas { display: flex; flex-direction: column; gap: 8px; padding: 0 8px 8px; }
+  h2 { margin: 0; font-size: 44px; }
+  .cadre { font-size: 14px; font-weight: 600; }
+  img.contain { object-fit: contain; }
+</style>

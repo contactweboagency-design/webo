@@ -1,0 +1,49 @@
+---
+import Logo from './Logo.astro';
+import { BOOKING_URL, RESEAUX } from '../data/site';
+import { offres } from '../data/offres';
+---
+<footer id="contact" class="contact">
+  <div class="wrap interieur">
+    <p class="intro">30 minutes en visio, gratuites et sans engagement.</p>
+    <a class="disp gros" href={BOOKING_URL}>On en parle&nbsp;→</a>
+    <div class="colonnes">
+      <div>
+        <p class="eyebrow">Offres</p>
+        <ul>{offres.map((o) => <li><a href={`/${o.slug}`}>{o.nomCourt}</a></li>)}</ul>
+      </div>
+      <div>
+        <p class="eyebrow">Webo</p>
+        <ul>
+          <li><a href="/projets">Projets</a></li>
+          <li><a href="/labo">Labo</a></li>
+          <li><a href="/blog">Journal</a></li>
+          <li><a href="/a-propos">À propos</a></li>
+          <li><a href="/contact">Écrire un message</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Suivre</p>
+        <ul>{RESEAUX.map((r) => <li><a href={r.url} rel="me noopener" target="_blank">{r.nom}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="pied">
+      <Logo width="96px" w="var(--encre)" ebo="var(--encre)" label="Webo" />
+      <span>Webo, par Luc Allain · Strasbourg, et partout en France</span>
+      <a href="/mentions-legales">Mentions légales</a>
+    </div>
+  </div>
+</footer>
+<style>
+  .contact { background: var(--grad); color: var(--encre); }
+  .interieur { padding-top: 96px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 32px; }
+  .intro { margin: 0; font-size: 18px; font-weight: 600; }
+  .gros { text-decoration: none; font-size: clamp(72px, 15vw, 240px); line-height: 0.85; letter-spacing: -0.03em; }
+  .gros:hover { text-decoration: underline; text-decoration-thickness: 6px; text-underline-offset: 10px; }
+  .colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px; padding-top: 32px; }
+  .colonnes p { margin: 0 0 12px; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
+  ul a { text-decoration: none; }
+  ul a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .pied { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: flex-end; font-size: 14px; padding-top: 32px; border-top: 2px solid rgba(20,18,16,.4); }
+</style>

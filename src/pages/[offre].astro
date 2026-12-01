@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjetCarte from '../components/ProjetCarte.astro';
+import { offres, type Offre } from '../data/offres';
+import { projets } from '../data/projets';
+import { BOOKING_URL, SITE_URL } from '../data/site';
+
+export function getStaticPaths() {
+  return offres.map((o) => ({ params: { offre: o.slug }, props: { o } }));
+}
+const { o } = Astro.props as { o: Offre };
+const surBleu = o.fond === 'var(--bleu)';
+const exemples = o.projets.map((s) => projets.find((p) => p.slug === s)!).filter((p) => p && !p.sansPage);
+const autres = offres.filter((x) => x.slug !== o.slug);
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: o.nomCourt,
+    serviceType: o.pole,
+    description: o.description,
+    url: `${SITE_URL}/${o.slug}`,
+    provider: { '@id': `${SITE_URL}/#webo` },
+    areaServed: { '@type': 'Country', name: 'France' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: o.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+  },
+];
+---
+<Base title={o.seoTitle} description={o.description} jsonld={jsonld}>
+  <section class="haut" style={`--fond:${o.fond};--texte:${surBleu ? 'var(--papier)' : 'var(--encre)'}`}>
+    <div class="wrap page-tete">
+      <nav class="fil" aria-label="Fil d'Ariane"><a href="/#offres">Offres</a><span aria-hidden="true">/</span><span>{o.pole}</span></nav>
+      <h1 class="disp">{o.titre}</h1>
+      <p class="chapo">{o.chapo}</p>
+      <div><a class="btn btn--encre" href={BOOKING_URL}>Réserver un appel de 30 min →</a></div>
+    </div>
+  </section>
+
+  <section class="wrap pourqui">
+    <p class="eyebrow">Pour qui</p>
+    <p class="gros">{o.pourQui}</p>
+  </section>
+
+  <section class="wrap piliers" aria-labelledby="piliers-t">
+    <h2 id="piliers-t" class="disp">Comment je m'y prends</h2>
+    <div class="trois">
+      {o.piliers.map((p, i) => (
+        <div class="pilier">
+          <span class="num disp">{i + 1}</span>
+          <h3 class="disp">{p.titre}</h3>
+          <p>{p.texte}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap duo">
+    <div>
+      <h2 class="disp">Les étapes</h2>
+      <ol>{o.etapes.map((e) => <li>{e}</li>)}</ol>
+    </div>
+    <div>
+      <h2 class="disp">Ce que vous recevez</h2>
+      <ul>{o.livrables.map((l) => <li>{l}</li>)}</ul>
+    </div>
+  </section>
+
+  {exemples.length > 0 && (
+    <section class="wrap exemples" aria-labelledby="ex-t">
+      <h2 id="ex-t" class="disp">Exemples</h2>
+      <div class="grille">{exemples.map((p) => <ProjetCarte p={p} sizes="(max-width: 760px) 92vw, 33vw" />)}</div>
+    </section>
+  )}
+
+  <section class="wrap faq" aria-labelledby="faq-t">
+    <h2 id="faq-t" class="disp">Questions fréquentes</h2>
+    {o.faq.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.r}</p>
+      </details>
+    ))}
+  </section>
+
+  <nav class="wrap autres" aria-label="Autres offres">
+    <p class="eyebrow">Les autres offres</p>
+    <ul>{autres.map((a) => <li><a href={`/${a.slug}`}>{a.nomCourt} →</a></li>)}</ul>
+  </nav>
+</Base>
+<style>
+  .haut { background: var(--fond); color: var(--texte); }
+  .haut .page-tete { padding-top: 88px; padding-bottom: 88px; }
+  .haut h1 { font-size: clamp(52px, 8.5vw, 136px); max-width: 13ch; }
+  .haut .chapo { color: inherit; }
+  .pourqui { padding-top: 96px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 12px; }
+  .pourqui p { margin: 0; }
+  .gros { font-family: var(--display); font-weight: 600; font-stretch: 85%; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.1; max-width: 26ch; }
+  h2 { margin: 0 0 32px; font-size: clamp(40px, 5vw, 72px); }
+  .piliers { padding-top: 72px; padding-bottom: 72px; }
+  .trois { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; }
+  .pilier { border: 3px solid var(--encre); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .pilier .num { width: 48px; height: 48px; border-radius: 50%; background: var(--encre); color: var(--papier); display: grid; place-items: center; font-size: 26px; }
+  .pilier h3 { margin: 0; font-size: 32px; }
+  .pilier p { margin: 0; color: var(--encre-2); }
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; padding-top: 72px; padding-bottom: 72px; }
+  ol, .duo ul { margin: 0; padding: 0; list-style: none; counter-reset: e; }
+  ol li, .duo ul li { padding: 16px 0; border-top: 2px solid var(--encre); font-weight: 600; font-size: 19px; display: flex; gap: 16px; }
+  ol li::before { counter-increment: e; content: counter(e, decimal-leading-zero); color: var(--sig); font-family: var(--display); font-weight: 800; }
+  .duo ul li::before { content: '✓'; color: var(--sig); }
+  .exemples { padding-top: 72px; padding-bottom: 72px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+  .faq { padding-top: 72px; padding-bottom: 72px; max-width: 960px; margin-left: auto; margin-right: auto; }
+  details { border-top: 3px solid var(--encre); padding: 20px 0; }
+  details:last-child { border-bottom: 3px solid var(--encre); }
+  summary { cursor: pointer; font-weight: 600; font-size: 21px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::after { content: '+'; font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1; color: var(--sig); }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 12px 0 0; max-width: 680px; color: var(--encre-2); }
+  .autres { padding-top: 48px; padding-bottom: 112px; }
+  .autres ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .autres a { display: inline-block; text-decoration: none; font-weight: 600; padding: 12px 18px; border: 2px solid var(--encre); border-radius: 999px; }
+  .autres a:hover { background: var(--encre); color: var(--papier); }
+</style>

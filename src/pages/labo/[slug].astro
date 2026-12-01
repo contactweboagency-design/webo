@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { labo, type Experience } from '../../data/labo';
+import { BOOKING_URL } from '../../data/site';
+
+export function getStaticPaths() {
+  return labo.map((l) => ({ params: { slug: l.slug }, props: { l } }));
+}
+const { l } = Astro.props as { l: Experience };
+const i = labo.findIndex((x) => x.slug === l.slug);
+const suivant = labo[(i + 1) % labo.length];
+---
+<Base title={`${l.titre}, projet fictif du Labo | Webo`} description={l.description}>
+  <article>
+    <header class="wrap page-tete">
+      <nav class="fil" aria-label="Fil d'Ariane"><a href="/labo">Labo</a><span aria-hidden="true">/</span><span>{l.titre}</span></nav>
+      <p class="etiquette">Projet fictif · {l.cadre}{l.annee && ` · ${l.annee}`}</p>
+      <h1 class="disp">{l.titre}</h1>
+      <p class="chapo">{l.description}</p>
+    </header>
+    <figure class="wrap couverture" style={`--fond:${l.fond}`}>
+      <Image src={l.image} alt={l.alt} widths={[800, 1300, 1900]} sizes="(max-width: 1360px) 100vw, 1360px" loading="eager" />
+    </figure>
+    <section class="wrap recit">
+      {l.recit.map((r, n) => (
+        <div class="etape">
+          <span class="num disp">{String(n + 1).padStart(2, '0')}</span>
+          <h2 class="disp">{r.titre}</h2>
+          <p>{r.texte}</p>
+        </div>
+      ))}
+    </section>
+    {l.galerie && (
+      <section class="wrap galerie" aria-label="Galerie" style={`--n:${l.galerie.length}`}>
+        {l.galerie.map((g) => <figure><Image src={g.src} alt={g.alt} widths={[400, 800]} sizes="(max-width: 760px) 46vw, 25vw" /></figure>)}
+      </section>
+    )}
+    <nav class="wrap pied" aria-label="Navigation du Labo">
+      <a class="suivant" href={`/labo/${suivant.slug}`}><span class="eyebrow">Projet suivant</span><span class="disp">{suivant.titre} →</span></a>
+      <p>Envie de ce style pour un vrai projet ? <a href={BOOKING_URL}>Réservez un appel</a>.</p>
+    </nav>
+  </article>
+</Base>
+<style>
+  .etiquette { margin: 0; align-self: flex-start; background: var(--bleu); color: var(--papier); font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 999px; }
+  .couverture { margin: 0 auto; }
+  .couverture img { width: 100%; max-height: 80vh; object-fit: contain; background: var(--fond); border-radius: 28px; border: 3px solid var(--encre); }
+  .recit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 40px 32px; padding-top: 88px; padding-bottom: 88px; }
+  .etape { border-top: 3px solid var(--encre); padding-top: 20px; }
+  .num { color: var(--sig); font-size: 32px; }
+  .etape h2 { margin: 8px 0 12px; font-size: 40px; }
+  .etape p { margin: 0; color: var(--encre-2); }
+  .galerie { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .galerie figure { margin: 0; }
+  .galerie img { width: 100%; border-radius: 20px; border: 3px solid var(--encre); }
+  .pied { padding-top: 112px; padding-bottom: 112px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+  .suivant { text-decoration: none; display: flex; flex-direction: column; gap: 8px; }
+  .suivant .disp { font-size: clamp(48px, 7vw, 104px); }
+  .suivant:hover .disp { color: var(--sig); }
+  .pied p { margin: 0; }
+  @media (max-width: 760px) { .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

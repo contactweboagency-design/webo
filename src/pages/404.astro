@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Monogramme from '../components/Monogramme.astro';
+---
+<Base title="Page introuvable | Webo" description="Cette page n'existe pas ou a déménagé." noindex>
+  <section class="wrap perdu">
+    <Monogramme height="clamp(160px, 30vw, 360px)" class="w" />
+    <h1 class="disp">404. Cette page a pris la clé des champs.</h1>
+    <p class="chapo">Elle a peut-être déménagé avec la refonte du site. Le reste est par ici :</p>
+    <div class="actions">
+      <a class="btn btn--sig" href="/">Accueil</a>
+      <a class="btn btn--ghost" href="/projets">Projets</a>
+      <a class="btn btn--ghost" href="/blog">Journal</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .perdu { padding-top: 64px; padding-bottom: 160px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  h1 { margin: 0; font-size: clamp(48px, 7vw, 112px); max-width: 16ch; }
+  .chapo { margin: 0; font-size: 19px; color: var(--encre-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

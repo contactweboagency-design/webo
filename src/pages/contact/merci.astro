@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BOOKING_URL } from '../../data/site';
+---
+<Base title="Message envoyé | Webo" description="Merci, votre message est bien arrivé." noindex>
+  <section class="wrap page-tete merci">
+    <h1 class="disp">Bien reçu, merci&nbsp;!</h1>
+    <p class="chapo">Je lis votre message et je vous réponds sous 48 h ouvrées. Si c'est urgent, le plus rapide reste de réserver un créneau.</p>
+    <div class="actions"><a class="btn btn--sig" href={BOOKING_URL}>Réserver un appel →</a><a class="btn btn--ghost" href="/projets">Voir les projets</a></div>
+  </section>
+</Base>
+<style>.merci { padding-bottom: 160px; } .actions { display: flex; flex-wrap: wrap; gap: 12px; }</style>

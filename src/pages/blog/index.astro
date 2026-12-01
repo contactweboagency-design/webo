@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const articles = (await getCollection('journal')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const couleurs: Record<string, string> = { SEO: 'var(--vert)', IA: 'var(--eclat)', 'Réseaux sociaux': 'var(--bleu)' };
+---
+<Base
+  title="Journal : SEO, réseaux sociaux et web pour les TPE | Webo"
+  description="Le journal de Webo : des articles concrets sur le SEO, la visibilité sur Google et ChatGPT, et les réseaux sociaux pour les TPE et indépendants."
+>
+  <section class="wrap page-tete">
+    <h1 class="disp">Journal</h1>
+    <p class="chapo">Ce que j'apprends sur le terrain, en clair : SEO, Google, IA et réseaux sociaux pour les petites structures.</p>
+  </section>
+  <section class="wrap liste" aria-label="Articles">
+    {articles.map((a) => (
+      <a class="article" href={`/blog/${a.id}`}>
+        <span class="cat" style={`--c:${couleurs[a.data.categorie] ?? 'var(--papier-2)'};--t:${a.data.categorie === 'Réseaux sociaux' ? 'var(--papier)' : 'var(--encre)'}`}>{a.data.categorie}</span>
+        <h2 class="disp">{a.data.title}</h2>
+        <p>{a.data.description}</p>
+        <time datetime={a.data.date.toISOString()}>{fmt.format(a.data.date)}</time>
+      </a>
+    ))}
+  </section>
+</Base>
+<style>
+  .liste { padding-bottom: 128px; display: flex; flex-direction: column; }
+  .article { display: grid; grid-template-columns: 180px minmax(0, 1fr) 160px; grid-template-rows: auto auto; gap: 8px 32px; padding: 32px 0; border-top: 3px solid var(--encre); text-decoration: none; align-items: start; }
+  .article:last-child { border-bottom: 3px solid var(--encre); }
+  .cat { grid-row: span 2; justify-self: start; background: var(--c); color: var(--t); font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px; }
+  h2 { margin: 0; font-size: clamp(30px, 3.4vw, 48px); transition: color .2s; }
+  .article:hover h2 { color: var(--sig); }
+  .article p { margin: 0; color: var(--encre-2); grid-column: 2; max-width: 640px; }
+  time { grid-column: 3; grid-row: 1; font-size: 14px; font-weight: 600; text-align: right; }
+  @media (max-width: 760px) {
+    .article { grid-template-columns: 1fr; }
+    .cat, .article p, time { grid-column: 1; grid-row: auto; text-align: left; }
+  }
+</style>

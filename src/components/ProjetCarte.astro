@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import type { Projet } from '../data/projets';
+interface Props { p: Projet; ratio?: string; sizes?: string; style?: string; titre?: 'h2' | 'h3'; }
+const { p, ratio = '4 / 3', sizes = '(max-width: 760px) 92vw, 50vw', style = '', titre = 'h3' } = Astro.props;
+const Titre = titre;
+const href = p.sansPage ? undefined : `/projets/${p.slug}`;
+const Tag = href ? 'a' : 'div';
+---
+<Tag class:list={['carte', { inactive: !href }]} href={href} style={`--ar:${ratio};--teinte:${p.teinte};${style}`} data-cat={p.categories.join(' ')}>
+  <div class="visuel">
+    {p.image
+      ? <Image src={p.image} alt={p.alt ?? ''} widths={[600, 900, 1300]} sizes={sizes} />
+      : <div class="vide"><span class="disp">{p.titre}</span><span class="eyebrow">{p.statut ?? 'Capture du site à venir'}</span></div>}
+    {p.statut && p.image && <span class="statut">{p.statut}</span>}
+    {href && <span class="plus">Voir le projet →</span>}
+  </div>
+  <div class="meta"><span>{p.numero} · {p.presta} · {p.lieu}</span><span>{p.annee}</span></div>
+  <Titre class="disp">{p.titre}</Titre>
+</Tag>
+<style>
+  .carte { min-width: 0; text-decoration: none; display: flex; flex-direction: column; gap: 14px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  a.carte:hover { transform: translateY(-8px) rotate(-1deg); }
+  .visuel { position: relative; aspect-ratio: var(--ar); border-radius: 28px; overflow: hidden; border: 3px solid var(--encre); background: var(--teinte); }
+  .visuel img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  a.carte:hover .visuel img { transform: scale(1.04); }
+  .vide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; }
+  .vide .disp { font-size: clamp(36px, 4.4vw, 64px); }
+  .plus { position: absolute; right: 18px; bottom: 18px; background: var(--encre); color: var(--papier); font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 999px; opacity: 0; transition: opacity .25s; }
+  a.carte:hover .plus, a.carte:focus-visible .plus { opacity: 1; }
+  .statut { position: absolute; left: 16px; top: 16px; background: var(--vert); color: var(--encre); font-weight: 600; font-size: 13px; padding: 8px 12px; border-radius: 999px; }
+  .meta { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; }
+  h2, h3 { margin: 0; font-size: clamp(28px, 3.4vw, 44px); }
+</style>

@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BOOKING_URL } from '../../data/site';
+import { offres } from '../../data/offres';
+---
+<Base
+  title="Contact : parlons de votre projet | Webo, par Luc Allain"
+  description="Réservez un appel de 30 minutes ou décrivez votre projet : site web, SEO, réseaux, mailing, photo, vidéo ou drone. Réponse sous 48 h ouvrées."
+>
+  <section class="wrap page-tete">
+    <h1 class="disp">On en parle ?</h1>
+    <p class="chapo">Le plus simple : un appel de 30 minutes en visio, gratuit et sans engagement. Vous préférez écrire ? Le formulaire est juste en dessous, je réponds sous 48 h ouvrées.</p>
+    <div><a class="btn btn--sig" href={BOOKING_URL}>Réserver un appel de 30 min →</a></div>
+  </section>
+
+  <section class="wrap bloc">
+    <form name="contact" method="POST" action="/contact/merci" data-netlify="true" netlify-honeypot="site-web-bis" class="formulaire">
+      <input type="hidden" name="form-name" value="contact" />
+      <p class="cache"><label>Ne pas remplir <input name="site-web-bis" tabindex="-1" autocomplete="off" /></label></p>
+
+      <fieldset>
+        <legend>Vous avez besoin de…</legend>
+        <div class="choix">
+          {offres.map((o) => (
+            <label class="puce"><input type="checkbox" name="besoin" value={o.nomCourt} /><span>{o.nomCourt}</span></label>
+          ))}
+          <label class="puce"><input type="checkbox" name="besoin" value="Je ne sais pas encore" /><span>Je ne sais pas encore</span></label>
+        </div>
+      </fieldset>
+
+      <div class="deux">
+        <label class="champ">Votre nom<input name="nom" autocomplete="name" required /></label>
+        <label class="champ">Votre email<input type="email" name="email" autocomplete="email" required /></label>
+        <label class="champ">Votre activité<input name="activite" placeholder="Camping, cabinet, boutique…" /></label>
+        <label class="champ">Votre site actuel (si vous en avez un)<input type="url" name="site" placeholder="https://" inputmode="url" /></label>
+      </div>
+
+      <fieldset>
+        <legend>Votre budget</legend>
+        <div class="choix">
+          {['Moins de 1 500 €', '1 500 à 3 000 €', '3 000 à 6 000 €', 'Plus de 6 000 €', 'À définir ensemble'].map((b) => (
+            <label class="puce"><input type="radio" name="budget" value={b} /><span>{b}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pour quand ?</legend>
+        <div class="choix">
+          {['Dès que possible', "D'ici 3 mois", 'Plus tard', 'Pas de date'].map((b) => (
+            <label class="puce"><input type="radio" name="delai" value={b} /><span>{b}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <label class="champ">Parlez-moi du projet<textarea name="message" rows="6" required placeholder="Ce que vous faites, ce que vous voulez changer, ce qui vous bloque aujourd'hui."></textarea></label>
+
+      <p class="rgpd">Vos réponses servent uniquement à vous recontacter. Voir les <a href="/mentions-legales">mentions légales</a>.</p>
+      <button class="btn btn--encre" type="submit">Envoyer →</button>
+    </form>
+  </section>
+</Base>
+<style>
+  .bloc { padding-bottom: 128px; }
+  .formulaire { max-width: 880px; display: flex; flex-direction: column; gap: 32px; border: 3px solid var(--encre); border-radius: 32px; padding: clamp(24px, 4vw, 48px); background: #fffdf9; }
+  .cache { position: absolute; left: -9999px; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font-family: var(--display); font-weight: 800; font-stretch: 75%; font-size: 30px; margin-bottom: 14px; }
+  .choix { display: flex; flex-wrap: wrap; gap: 10px; }
+  .puce { position: relative; }
+  .puce input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .puce span { display: inline-block; padding: 10px 16px; border: 2px solid var(--encre); border-radius: 999px; font-weight: 600; font-size: 15px; }
+  .puce input:checked + span { background: var(--vert); }
+  .puce input:focus-visible + span { outline: 3px solid var(--bleu); outline-offset: 2px; }
+  .deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+  .champ { display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 15px; }
+  input:not([type='checkbox']):not([type='radio']), textarea { font: inherit; font-weight: 400; font-size: 17px; padding: 14px 16px; border: 2px solid var(--encre); border-radius: 14px; background: var(--papier); color: var(--encre); width: 100%; }
+  textarea { resize: vertical; }
+  .rgpd { margin: 0; font-size: 14px; color: var(--encre-2); }
+  button.btn { align-self: flex-start; cursor: pointer; font: inherit; font-weight: 600; }
+</style>

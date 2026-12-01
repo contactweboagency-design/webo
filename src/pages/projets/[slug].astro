@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProjetCarte from '../../components/ProjetCarte.astro';
+import { projets, categories, type Projet } from '../../data/projets';
+import { offres } from '../../data/offres';
+import { BOOKING_URL, SITE_URL } from '../../data/site';
+
+export function getStaticPaths() {
+  return projets.filter((p) => !p.sansPage).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Projet };
+const autres = projets.filter((x) => x.slug !== p.slug && !x.sansPage && x.image).slice(0, 2);
+const offresLiees = offres.filter((o) => o.projets.includes(p.slug));
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: p.titre,
+    description: p.description,
+    creator: { '@type': 'Person', name: 'Luc Allain', url: SITE_URL },
+    dateCreated: p.annee.slice(0, 4),
+    url: `${SITE_URL}/projets/${p.slug}`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Projets', item: `${SITE_URL}/projets` },
+      { '@type': 'ListItem', position: 3, name: p.titre },
+    ],
+  },
+];
+---
+<Base title={`${p.seoTitle ?? p.titre} | Webo`} description={p.description} jsonld={jsonld}>
+  <article>
+    <header class="wrap page-tete">
+      <nav class="fil" aria-label="Fil d'Ariane"><a href="/projets">Projets</a><span aria-hidden="true">/</span><span>{p.titre}</span></nav>
+      <h1 class="disp">{p.titre}</h1>
+      <p class="chapo">{p.description}</p>
+      <dl class="infos">
+        <div><dt>Client</dt><dd>{p.client}</dd></div>
+        <div><dt>Ce que j'ai fait</dt><dd>{p.presta}</dd></div>
+        <div><dt>Où</dt><dd>{p.lieu}</dd></div>
+        <div><dt>Quand</dt><dd>{p.annee}</dd></div>
+      </dl>
+      <ul class="tags">{p.categories.map((c) => <li>{categories[c]}</li>)}</ul>
+    </header>
+
+    {p.image && (
+      <figure class="wrap couverture">
+        <Image src={p.image} alt={p.alt ?? ''} widths={[800, 1300, 1900]} sizes="(max-width: 1360px) 100vw, 1360px" loading="eager" fetchpriority="high" />
+      </figure>
+    )}
+
+    {p.youtube && (
+      <div class="wrap video">
+        <div class="cadre">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${p.youtube}`} title={`Vidéo : ${p.titre}`} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    )}
+
+    <div class="wrap corps">
+      <aside class="cote">
+        {p.chiffre && (
+          <div class="chiffre">
+            <strong class="disp">{p.chiffre.valeur}</strong>
+            <span>{p.chiffre.label}</span>
+          </div>
+        )}
+        {p.lien && <a class="btn btn--ghost" href={p.lien} target="_blank" rel="noopener">{p.lienLabel ?? 'Voir le résultat'} ↗</a>}
+      </aside>
+      <div class="prose">
+        {p.contexte && (<><h2>Le contexte</h2>{p.contexte.map((t) => <p>{t}</p>)}</>)}
+        {p.prestations && (<><h2>Ce que j'ai fait</h2><ul>{p.prestations.map((t) => <li>{t}</li>)}</ul></>)}
+        {p.objectifs && (<><h2>Les objectifs</h2><ul>{p.objectifs.map((t) => <li>{t}</li>)}</ul></>)}
+        {p.approche && (<><h2>Mon approche</h2>{p.approche.map((t) => <p>{t}</p>)}</>)}
+      </div>
+    </div>
+
+    {p.galerie && p.galerie.length > 0 && (
+      <section class="wrap galerie" aria-label="Galerie">
+        {p.galerie.map((g, i) => (
+          <figure class:list={[{ large: i === 0 && p.galerie!.length % 2 === 1 }]}>
+            <Image src={g.src} alt={g.alt} widths={[600, 1000, 1500]} sizes="(max-width: 760px) 92vw, 50vw" />
+          </figure>
+        ))}
+      </section>
+    )}
+
+    <section class="wrap suite">
+      <div class="appel">
+        <p class="disp">Un projet comme celui-ci ?</p>
+        <a class="btn btn--sig" href={BOOKING_URL}>Réserver un appel de 30 min →</a>
+        {offresLiees.length > 0 && <p class="liees">Voir aussi : {offresLiees.map((o, i) => <>{i > 0 && ' · '}<a href={`/${o.slug}`}>{o.nomCourt}</a></>)}</p>}
+      </div>
+      {autres.length > 0 && (
+        <div class="autres">
+          <h2 class="disp">D'autres projets</h2>
+          <div class="deux">{autres.map((a) => <ProjetCarte p={a} sizes="(max-width: 760px) 92vw, 40vw" />)}</div>
+        </div>
+      )}
+    </section>
+  </article>
+</Base>
+<style>
+  .page-tete h1 { font-size: clamp(52px, 8.5vw, 128px); max-width: 14ch; }
+  .infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 16px 32px; margin: 8px 0 0; padding-top: 24px; border-top: 3px solid var(--encre); }
+  dt { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--encre-2); }
+  dd { margin: 4px 0 0; font-weight: 600; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tags li { background: var(--vert); padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+  .couverture { margin: 0 auto; }
+  .couverture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px; border: 3px solid var(--encre); }
+  .video { margin-top: 40px; }
+  .cadre { aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; border: 3px solid var(--encre); background: var(--encre); }
+  .cadre iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .corps { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; padding-top: 72px; padding-bottom: 72px; }
+  .cote { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; position: sticky; top: 24px; align-self: start; }
+  .chiffre { background: var(--grad); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 8px; border: 3px solid var(--encre); }
+  .chiffre strong { font-size: clamp(64px, 7vw, 104px); }
+  .chiffre span { font-weight: 600; }
+  .prose h2:first-child { margin-top: 0; }
+  .galerie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .galerie figure { margin: 0; }
+  .galerie .large { grid-column: span 2; }
+  .galerie img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; }
+  .galerie .large img { aspect-ratio: 21 / 9; }
+  .suite { padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 96px; }
+  .appel { background: var(--encre); color: var(--papier); border-radius: 32px; padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  .appel .disp { margin: 0; font-size: clamp(44px, 6vw, 88px); }
+  .liees { margin: 0; }
+  .liees a { color: var(--vert); }
+  .autres h2 { margin: 0 0 32px; font-size: clamp(40px, 5vw, 72px); }
+  .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 860px) {
+    .corps { grid-template-columns: 1fr; gap: 32px; }
+    .cote { position: static; }
+    .galerie, .deux { grid-template-columns: 1fr; }
+    .galerie .large { grid-column: auto; }
+    .galerie .large img { aspect-ratio: 4 / 3; }
+  }
+</style>
