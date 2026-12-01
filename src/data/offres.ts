@@ -24,6 +24,8 @@ export interface Offre {
   /** Forfait mensuel après la mise en ligne. */
   /** Défilé des logos des réseaux sous l'en-tête. */
   logos?: boolean;
+  /** Défilé des outils, avant les formules. */
+  outils?: boolean;
   /** Délai indicatif, affiché sous les étapes. */
   delai?: string;
   /** Formules à prix de départ (HT). */
@@ -74,6 +76,7 @@ export const offres: Offre[] = [
       { q: 'Combien de temps pour créer un site ?', r: 'Deux semaines en moyenne, et c\'est plutôt une fourchette haute. Le délai dépend surtout de la validation des pages et des textes : plus on avance vite ensemble, plus le site est en ligne tôt.' },
       { q: 'Et après la mise en ligne ?', r: 'Le forfait à 95 € HT par mois couvre l\'hébergement, le nom de domaine, les mises à jour et les petites modifications de textes ou d\'ergonomie. Les gros changements, comme une nouvelle page ou des contenus à retravailler, font l\'objet d\'un devis.' },
     ],
+    outils: true,
     visuel: { type: 'site', fond: 'var(--encre)' },
     constats: [
       'Votre site date et vous n\'osez plus l\'envoyer à vos clients.',
