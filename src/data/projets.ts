@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import katiaConference from '../assets/projets/katia-conference.jpg';
 import katiaCarte from '../assets/projets/katia-carte.jpg';
+import cptsCouverture from '../assets/projets/cpts-couverture.jpg';
 import cptsInterview from '../assets/projets/cpts-interview.jpg';
 import cptsInterview2 from '../assets/projets/cpts-interview-2.jpg';
 import cptsConference from '../assets/projets/cpts-conference.jpg';
@@ -272,8 +273,8 @@ export const projets: Projet[] = [
     lieu: 'Erstein',
     annee: '2026',
     teinte: '#D9DBFA',
-    image: cptsInterview,
-    alt: 'Professionnelle de santé interviewée face caméra dans un bureau lumineux',
+    image: cptsCouverture,
+    alt: 'Tournage d’une interview : une professionnelle de santé assise en salle de réunion, filmée par un appareil photo sur trépied au premier plan',
     youtube: 'ipY0CKBeO8M',
     description:
       'Vidéo interview et reportage photo pour la CPTS Erstein : faire connaître la communauté de santé du territoire par la parole de ses professionnels.',
@@ -289,6 +290,7 @@ export const projets: Projet[] = [
       "Des soignants qui ne sont pas habitués à la caméra : l'enjeu était de les mettre à l'aise, dans leur cabinet, pour qu'ils parlent comme à un patient. La lumière naturelle et un cadrage sobre font le reste.",
     ],
     galerie: [
+      { src: cptsInterview, alt: 'Professionnelle de santé interviewée face caméra dans un bureau lumineux' },
       { src: cptsInterview2, alt: 'Médecin interviewé à son bureau' },
       { src: cptsConference, alt: 'Public assistant à une présentation de la CPTS dans une salle de réunion' },
     ],
