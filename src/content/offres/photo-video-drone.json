@@ -1,0 +1,168 @@
+{
+  "ordre": 50,
+  "slug": "photo-video-drone",
+  "pole": "Photo, vidéo, drone",
+  "nomCourt": "Photo, vidéo, drone",
+  "seoTitle": "Photographe, vidéaste et drone à Strasbourg pour les pros | Webo",
+  "description": "Photo, vidéo et prises de vue drone pour entreprises, campings, hébergements et indépendants : des images pensées pour votre site, vos réseaux et votre fiche Google.",
+  "titre": "Les images qui font vivre votre com.",
+  "chapo": "Photos, vidéos et vues drone pensées dès la prise de vue pour votre site, vos réseaux et votre fiche Google. Basé à Strasbourg, je me déplace partout en France.",
+  "pourQui": "PME, indépendants, thérapeutes, restaurants, campings, hébergements et événements qui veulent des visuels qui leur ressemblent.",
+  "piliers": [
+    {
+      "titre": "Comprendre votre activité",
+      "texte": "Un échange pour savoir qui sont vos clients et l'image que vous voulez renvoyer, puis un style photo cohérent."
+    },
+    {
+      "titre": "Mettre en scène",
+      "texte": "Votre lieu, votre équipe, vos prestations, avec une approche naturelle. Et le drone pour montrer le cadre."
+    },
+    {
+      "titre": "Livrer prêt à l’emploi",
+      "texte": "Sélection, retouche, et fichiers en deux versions : haute définition et légère pour le web."
+    }
+  ],
+  "etapes": [
+    "Échange et repérage",
+    "Prise de vue sur place",
+    "Sélection, retouche, montage",
+    "Livraison en HD et web"
+  ],
+  "livrables": [
+    "Photos retouchées",
+    "Vidéos courtes et formats réseaux",
+    "Vues drone",
+    "Fichiers HD et web"
+  ],
+  "projets": [
+    "camping-audinac",
+    "odonata",
+    "cpts-erstein",
+    "rotary-strasbourg-kleber",
+    "iscom-strasbourg"
+  ],
+  "faq": [
+    {
+      "q": "Le drone, c’est autorisé partout ?",
+      "r": "Non, certaines zones sont réglementées. Je vérifie avant chaque vol et fais les démarches si besoin."
+    },
+    {
+      "q": "Vous vous déplacez ?",
+      "r": "Oui, en Alsace et partout en France. Le camping d’Audinac est en Ariège. Au-delà de 30 km de Strasbourg, le déplacement est facturé 0,50 €/km."
+    },
+    {
+      "q": "En combien de temps je reçois les fichiers ?",
+      "r": "Sous 5 jours ouvrables. En urgence, moins de 48 h, avec un supplément de 30 %."
+    },
+    {
+      "q": "Je peux utiliser les images partout ?",
+      "r": "Oui : réseaux, site, impression. Les droits d'usage pour vos supports sont compris."
+    }
+  ],
+  "visuel": {
+    "type": "images",
+    "fond": "var(--encre)"
+  },
+  "constats": [
+    "Votre site et vos réseaux tournent avec des photos de banque d'images.",
+    "Vos photos datent, ou ont été faites au téléphone.",
+    "Vous voulez montrer votre lieu vu du ciel.",
+    "Il vous faut des vidéos courtes pour Instagram, sans savoir par où commencer."
+  ],
+  "avis": {
+    "auteur": "Lucas Perrin",
+    "extrait": "Grâce à lui, j’ai pu augmenter les rendements de mes activités. Cela passe par de la captation vidéo fixe et drone, de la photographie et du montage."
+  },
+  "fond": "var(--vert)",
+  "tarifs": {
+    "intro": "Des fourchettes claires pour vous situer. Le prix exact dépend du lieu, du nombre de personnes et des usages prévus : on le fixe ensemble avant la séance.",
+    "grilles": [
+      {
+        "titre": "Photo",
+        "sousTitre": "Portrait, produit, événement, entreprise",
+        "lignes": [
+          {
+            "duree": "1 h",
+            "detail": "Portrait, produit · 20+ photos",
+            "prix": "90 – 120 €"
+          },
+          {
+            "duree": "2 – 3 h",
+            "detail": "50+ photos",
+            "prix": "200 – 300 €"
+          },
+          {
+            "duree": "4 h",
+            "detail": "Demi-journée · 80+ photos",
+            "prix": "350 – 450 €",
+            "reco": true
+          },
+          {
+            "duree": "8 h",
+            "detail": "Journée complète · 120+ photos",
+            "prix": "600 – 800 €"
+          }
+        ],
+        "inclus": "Tri et retouche, galerie pour les réseaux et l’impression. Livraison sous 5 jours ouvrables."
+      },
+      {
+        "titre": "Vidéo",
+        "sousTitre": "Une session de tournage, du contenu pour des mois",
+        "lignes": [
+          {
+            "duree": "2 h",
+            "prix": "200 – 300 €"
+          },
+          {
+            "duree": "4 h",
+            "detail": "Demi-journée",
+            "prix": "400 – 550 €",
+            "reco": true
+          },
+          {
+            "duree": "8 h",
+            "detail": "Journée complète",
+            "prix": "700 – 950 €"
+          }
+        ],
+        "inclus": "Rushes prêts à monter : plans variés (larges, détails, interviews), tri des meilleures prises, export vertical et horizontal. Livraison sous 5 jours ouvrables."
+      }
+    ],
+    "montage": [
+      {
+        "titre": "Reel vertical de 20 à 60 s",
+        "prix": "60 – 120 €"
+      },
+      {
+        "titre": "Vidéo de 1 à 2 min",
+        "prix": "150 – 300 €"
+      },
+      {
+        "titre": "Pack de 5 reels montés",
+        "prix": "250 – 400 €"
+      },
+      {
+        "titre": "Pack de 10 reels montés",
+        "prix": "450 – 700 €"
+      }
+    ],
+    "options": [
+      {
+        "titre": "Drone",
+        "detail": "Photos et images aériennes",
+        "prix": "100 – 150 €"
+      },
+      {
+        "titre": "Urgence moins de 48 h",
+        "detail": "Livraison accélérée",
+        "prix": "+30 %"
+      },
+      {
+        "titre": "Déplacement",
+        "detail": "Au-delà de 30 km de Strasbourg",
+        "prix": "0,50 €/km"
+      }
+    ],
+    "note": "Tarifs HT. Photos et vidéos utilisables sur tous vos supports : réseaux, site, impression. Besoin d’images tous les mois ? L’abonnement (une session par mois) est dégressif, sur devis."
+  }
+}

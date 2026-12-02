@@ -1,0 +1,47 @@
+{
+  "ordre": 100,
+  "slug": "aero-osteo",
+  "numero": "10",
+  "titre": "AERO Ostéo",
+  "client": "Association AERO Ostéo",
+  "presta": "Site WordPress",
+  "categories": [
+    "web"
+  ],
+  "lieu": "Toulouse",
+  "annee": "2025",
+  "teinte": "#D4ECFF",
+  "lien": "https://aero-osteo.com",
+  "site": {
+    "src": "src/assets/sites/aero-osteo.png",
+    "alt": "Page d'accueil du site d'AERO Ostéo : « Association de formation ostéopathique certifiée »",
+    "url": "aero-osteo.com"
+  },
+  "mockup": {
+    "land": "src/assets/mockups/aero-land.jpg",
+    "port": "src/assets/mockups/aero-port.jpg",
+    "alt": "Le site d'AERO Ostéo sur ordinateur et sur téléphone"
+  },
+  "lienLabel": "Voir le site",
+  "seoTitle": "Création du site internet WordPress : AERO Ostéo",
+  "description": "Création du site WordPress d'AERO Ostéo, association d'ostéopathie liée à l'aéronautique : maquette Figma, intégration sur mesure et back-office simple pour l'équipe.",
+  "contexte": [
+    "AERO Ostéo est une association dédiée à l'ostéopathie dans le monde de l'aéronautique. Elle voulait remplacer son ancien site par un site moderne, que l'équipe puisse mettre à jour seule."
+  ],
+  "prestations": [
+    "Maquette UI/UX sur Figma, validée avec l’association",
+    "Intégration WordPress fidèle à la maquette",
+    "Back-office pensé pour une équipe non technique",
+    "Responsive et performances"
+  ],
+  "objectifs": [
+    "Moderniser l’image de l’association",
+    "Reprendre la main sur le contenu sans compétences techniques",
+    "Faciliter la navigation et la prise de contact",
+    "Un site qui peut grandir avec l’association"
+  ],
+  "approche": [
+    "J'ai d'abord traduit les ambitions de l'association en maquette Figma, ajustée avec l'équipe avant la moindre ligne de code. Ça évite les allers-retours coûteux en développement.",
+    "Ensuite, une intégration WordPress où chaque bloc se modifie facilement. Le but : que l'association soit autonome après la livraison."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "ordre": 70,
+  "slug": "worldparc",
+  "titre": "Worldparc",
+  "type": "Template de blog",
+  "cadre": "Projet personnel",
+  "annee": "",
+  "fond": "var(--vert)",
+  "texte": "var(--encre)",
+  "image": "src/assets/labo/worldparc.jpg",
+  "alt": "Vignette violette du template de blog Worldparc, avec des aperçus de pages",
+  "description": "Worldparc, template de blog sur les parcs du monde : wireframes, maquette et vignette.",
+  "recit": [
+    {
+      "titre": "Le process",
+      "texte": "Wireframes, maquette puis vignette de présentation pour un template de blog voyage."
+    }
+  ]
+}

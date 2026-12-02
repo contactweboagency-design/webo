@@ -1,0 +1,23 @@
+{
+  "ordre": 40,
+  "slug": "vallee-de-munster",
+  "titre": "Vallée de Munster",
+  "type": "Charte, contenus",
+  "cadre": "Projet école",
+  "annee": "",
+  "fond": "var(--encre)",
+  "texte": "var(--papier)",
+  "image": "src/assets/labo/munster.jpg",
+  "alt": "Visuel MunsterCard sur fond vert, avec une vache en filigrane",
+  "description": "Vallée de Munster : moodboard, charte graphique, contenus et diaporama pour une carte touristique, la MunsterCard.",
+  "recit": [
+    {
+      "titre": "Le brief",
+      "texte": "Donner envie de découvrir la vallée de Munster avec une carte touristique, la MunsterCard."
+    },
+    {
+      "titre": "Le résultat",
+      "texte": "Un vert profond, des courbes qui rappellent les sentiers, un ton chaleureux. Charte, contenus et diaporama de présentation."
+    }
+  ]
+}

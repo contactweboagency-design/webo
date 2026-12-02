@@ -1,0 +1,35 @@
+{
+  "ordre": 70,
+  "slug": "groupe-cam",
+  "numero": "07",
+  "titre": "Groupe CAM",
+  "client": "Groupe CAM, BTP",
+  "presta": "Reportage photo événementiel",
+  "categories": [
+    "photo-video"
+  ],
+  "lieu": "Conférence",
+  "annee": "2026",
+  "teinte": "#FFE7B8",
+  "image": "src/assets/projets/cam-conference.jpg",
+  "alt": "Intervenant au micro lors d’une conférence du Groupe CAM",
+  "description": "Reportage photo de la conférence du Groupe CAM, entreprise du BTP : intervenants, table ronde et public.",
+  "contexte": [
+    "Le Groupe CAM, acteur du BTP, organisait une conférence avec intervenants et table ronde. Il fallait des images pour la communication interne, le site et LinkedIn."
+  ],
+  "prestations": [
+    "Reportage photo de la conférence",
+    "Portraits des intervenants en situation",
+    "Sélection et retouche, livraison rapide pour LinkedIn"
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/projets/cam-intervenant.jpg",
+      "alt": "Jeune intervenant au pupitre pendant la conférence"
+    },
+    {
+      "src": "src/assets/projets/cam-table-ronde.jpg",
+      "alt": "Table ronde de quatre intervenants face au public"
+    }
+  ]
+}

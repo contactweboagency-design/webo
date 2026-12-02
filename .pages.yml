@@ -1,0 +1,933 @@
+# Éditeur Pages CMS (https://app.pagescms.org) : décrit les contenus modifiables du site.
+settings:
+  content:
+    merge: true
+media:
+- name: images
+  label: Images
+  input: src/assets
+  output: src/assets
+  categories:
+  - image
+content:
+- name: projets
+  label: Projets
+  type: collection
+  path: src/content/projets
+  format: json
+  filename: '{fields.slug}.json'
+  view:
+    fields:
+    - titre
+    - client
+    - annee
+    - ordre
+    primary: titre
+    sort:
+    - ordre
+    - titre
+    default:
+      sort: ordre
+      order: asc
+  fields:
+  - &id001
+    name: ordre
+    label: Ordre d'affichage
+    type: number
+    description: Plus petit = affiché en premier (10, 20, 30…).
+  - &id002
+    name: slug
+    label: Adresse de la page (slug)
+    type: string
+    required: true
+    description: Ex. camping-audinac. Ne pas changer après publication, sinon l'ancien lien casse.
+  - name: numero
+    label: Numéro affiché
+    type: string
+  - name: titre
+    label: Titre
+    type: string
+    required: true
+  - name: client
+    label: Client
+    type: string
+  - name: presta
+    label: Prestation (une ligne)
+    type: string
+  - name: categories
+    label: Catégories
+    type: select
+    options:
+      multiple: true
+      values:
+      - value: web
+        label: Site web
+      - value: seo
+        label: SEO
+      - value: reseaux
+        label: Réseaux et mailing
+      - value: photo-video
+        label: Photo, vidéo, drone
+  - name: lieu
+    label: Lieu
+    type: string
+  - name: annee
+    label: Année
+    type: string
+  - name: teinte
+    label: Couleur de la carte
+    type: string
+    description: 'Code couleur, ex. #E6F5C2, ou var(--vert).'
+  - name: statut
+    label: Statut (ex. En cours)
+    type: string
+  - name: sansPage
+    label: Pas encore de page détaillée
+    type: boolean
+    description: 'Coché : la carte s''affiche mais ne mène nulle part.'
+  - name: image
+    label: Image de couverture
+    type: image
+    options:
+      path: src/assets/projets
+  - name: alt
+    label: Description de la couverture
+    type: string
+  - name: seoTitle
+    label: Titre pour Google
+    type: string
+  - name: description
+    label: Description pour Google et les cartes
+    type: text
+    required: true
+  - name: lien
+    label: Lien vers le site du client
+    type: string
+  - name: lienLabel
+    label: Texte du bouton du lien
+    type: string
+  - name: youtube
+    label: Vidéo YouTube (identifiant, ex. _eoFKhpcFds)
+    type: string
+  - name: chiffre
+    label: Chiffre clé
+    type: object
+    fields:
+    - name: valeur
+      label: Valeur (ex. +25 %)
+      type: string
+    - name: label
+      label: Légende
+      type: string
+  - name: contexte
+    label: Contexte (paragraphes)
+    type: text
+    list: true
+  - name: prestations
+    label: Prestations réalisées
+    type: string
+    list: true
+  - name: objectifs
+    label: Objectifs
+    type: string
+    list: true
+  - name: approche
+    label: Approche (paragraphes)
+    type: text
+    list: true
+  - name: galerie
+    label: Galerie photos
+    type: object
+    fields:
+    - name: src
+      label: Image
+      type: image
+      options:
+        path: src/assets/projets
+    - name: alt
+      label: Description de l'image (accessibilité, SEO)
+      type: string
+    - name: pos
+      label: Cadrage (ex. center 30%)
+      type: string
+      description: 'Optionnel : quelle partie de la photo garder si elle est recadrée.'
+    - name: entier
+      label: Afficher l'image en entier, sans recadrage
+      type: boolean
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.alt}'
+  - name: site
+    label: Capture du site livré
+    type: object
+    fields:
+    - name: src
+      label: Capture
+      type: image
+      options:
+        path: src/assets/sites
+    - name: alt
+      label: Description
+      type: string
+    - name: url
+      label: Adresse affichée (ex. monsite.fr)
+      type: string
+  - name: mockup
+    label: Mockup ordinateur + téléphone
+    type: object
+    fields:
+    - name: land
+      label: Image ordinateur
+      type: image
+      options:
+        path: src/assets/mockups
+    - name: port
+      label: Image téléphone
+      type: image
+      options:
+        path: src/assets/mockups
+    - name: alt
+      label: Description
+      type: string
+  - name: avantApres
+    label: Comparateur avant / après
+    type: object
+    fields:
+    - name: avant
+      label: Avant
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+        options:
+          path: src/assets/projets
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+    - name: apres
+      label: Après
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+        options:
+          path: src/assets/projets
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+    - name: labelApres
+      label: Étiquette « Après »
+      type: string
+    - name: legende
+      label: Légende sous le comparateur
+      type: string
+  - name: resultats
+    label: Résultats chiffrés
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: intro
+      label: Intro
+      type: text
+    - name: chiffres
+      label: Chiffres
+      type: object
+      fields:
+      - name: valeur
+        label: Valeur
+        type: string
+      - name: label
+        label: Légende
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.valeur}'
+    - name: source
+      label: Source
+      type: string
+  - name: instagram
+    label: Contenus Instagram
+    type: object
+    fields:
+    - name: compte
+      label: Compte Instagram (sans @)
+      type: string
+    - name: reels
+      label: Réels
+      type: object
+      fields:
+      - name: label
+        label: Titre
+        type: string
+      - name: id
+        label: Identifiant du réel (dans l'URL)
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.label}'
+    - name: visuels
+      label: Posts et stories
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+        options:
+          path: src/assets/instagram
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.alt}'
+  - name: reels
+    label: Réels en haut de page
+    type: object
+    fields:
+    - name: label
+      label: Titre
+      type: string
+    - name: id
+      label: Identifiant du réel
+      type: string
+    - name: integrable
+      label: Intégrable
+      type: boolean
+    - name: poster
+      label: Image d'aperçu
+      type: image
+      options:
+        path: src/assets/projets
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.label}'
+  - name: posts
+    label: Liens vers des publications
+    type: object
+    fields:
+    - name: label
+      label: Titre
+      type: string
+    - name: url
+      label: Lien
+      type: string
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.label}'
+  - name: ecrans
+    label: Écrans d'app
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    - name: images
+      label: Écrans
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+        options:
+          path: src/assets/projets
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.alt}'
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+- name: labo
+  label: Labo
+  type: collection
+  path: src/content/labo
+  format: json
+  filename: '{fields.slug}.json'
+  view:
+    fields:
+    - titre
+    - type
+    - annee
+    - ordre
+    primary: titre
+    sort:
+    - ordre
+    - titre
+    default:
+      sort: ordre
+      order: asc
+  fields:
+  - *id001
+  - *id002
+  - name: titre
+    label: Titre
+    type: string
+    required: true
+  - name: type
+    label: Type (ex. App mobile, charte)
+    type: string
+  - name: cadre
+    label: Cadre (ex. Challenge ISCOM)
+    type: string
+  - name: annee
+    label: Année
+    type: string
+  - name: fond
+    label: Couleur de fond
+    type: string
+    description: 'Code couleur, ex. #E6F5C2, ou var(--vert).'
+  - name: texte
+    label: Couleur du texte
+    type: string
+    description: 'Ex. var(--encre) ou #FFFFFF.'
+  - name: image
+    label: Image principale
+    type: image
+    options:
+      path: src/assets/labo
+  - name: alt
+    label: Description de l'image
+    type: string
+  - name: contain
+    label: Ne pas recadrer l'image (logo)
+    type: boolean
+  - name: description
+    label: Description pour Google
+    type: text
+    required: true
+  - name: youtube
+    label: Vidéo YouTube (identifiant)
+    type: string
+  - name: recit
+    label: Récit
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+  - name: galerie
+    label: Galerie
+    type: object
+    fields:
+    - name: src
+      label: Image
+      type: image
+      options:
+        path: src/assets/labo
+    - name: alt
+      label: Description de l'image (accessibilité, SEO)
+      type: string
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.alt}'
+- name: offres
+  label: Offres
+  type: collection
+  path: src/content/offres
+  format: json
+  filename: '{fields.slug}.json'
+  view:
+    fields:
+    - titre
+    - pole
+    - ordre
+    primary: titre
+    sort:
+    - ordre
+    - titre
+    default:
+      sort: ordre
+      order: asc
+  fields:
+  - *id001
+  - *id002
+  - name: pole
+    label: Pôle
+    type: string
+  - name: nomCourt
+    label: Nom court
+    type: string
+  - name: seoTitle
+    label: Titre pour Google
+    type: string
+  - name: description
+    label: Description pour Google
+    type: text
+  - name: titre
+    label: Grand titre
+    type: string
+  - name: chapo
+    label: Chapô
+    type: text
+  - name: pourQui
+    label: Pour qui
+    type: text
+  - name: fond
+    label: Couleur de fond
+    type: string
+    description: 'Code couleur, ex. #E6F5C2, ou var(--vert).'
+  - name: visuel
+    label: Visuel d'en-tête
+    type: object
+    fields:
+    - name: type
+      label: Type
+      type: select
+      options:
+        values:
+        - site
+        - seo
+        - reseaux
+        - emailing
+        - images
+        - app
+        - charte
+    - name: fond
+      label: Fond du visuel
+      type: string
+      description: 'Code couleur, ex. #E6F5C2, ou var(--vert).'
+  - name: constats
+    label: Constats (« vous vous reconnaissez si… »)
+    type: text
+    list: true
+  - name: piliers
+    label: Piliers
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+  - name: etapes
+    label: Étapes
+    type: string
+    list: true
+  - name: delai
+    label: Délai indicatif
+    type: string
+  - name: livrables
+    label: Livrables
+    type: string
+    list: true
+  - name: engagements
+    label: Engagements
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+  - name: formules
+    label: Formules
+    type: object
+    fields:
+    - name: nom
+      label: Nom
+      type: string
+    - name: prix
+      label: Prix (HT)
+      type: string
+    - name: periode
+      label: Période (ex. /mois)
+      type: string
+    - name: fixe
+      label: Prix fixe (pas « dès »)
+      type: boolean
+    - name: pour
+      label: Pour qui
+      type: string
+    - name: inclus
+      label: Inclus
+      type: string
+      list: true
+    - name: reco
+      label: Formule recommandée
+      type: boolean
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.nom}'
+  - name: aLaCarte
+    label: À la carte
+    type: object
+    fields:
+    - name: titre
+      label: Prestation
+      type: string
+    - name: prix
+      label: Prix
+      type: string
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+  - name: formulesNote
+    label: Note sous les formules
+    type: text
+  - name: formulesLien
+    label: Lien après la note
+    type: object
+    fields:
+    - name: texte
+      label: Texte
+      type: string
+    - name: href
+      label: Lien
+      type: string
+  - name: forfait
+    label: Forfait mensuel
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: prix
+      label: Prix
+      type: string
+    - name: periode
+      label: Période
+      type: string
+    - name: intro
+      label: Intro
+      type: text
+    - name: inclus
+      label: Inclus
+      type: string
+      list: true
+    - name: horsForfait
+      label: Hors forfait
+      type: text
+  - name: tarifs
+    label: Grille de tarifs
+    type: object
+    fields:
+    - name: intro
+      label: Intro
+      type: text
+    - name: grilles
+      label: Grilles
+      type: object
+      fields:
+      - name: titre
+        label: Titre
+        type: string
+      - name: sousTitre
+        label: Sous-titre
+        type: string
+      - name: lignes
+        label: Lignes
+        type: object
+        fields:
+        - name: duree
+          label: Durée
+          type: string
+        - name: detail
+          label: Détail
+          type: string
+        - name: prix
+          label: Prix
+          type: string
+        - name: reco
+          label: Recommandé
+          type: boolean
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.duree}'
+      - name: inclus
+        label: Inclus
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.titre}'
+    - name: montage
+      label: Montage
+      type: object
+      fields:
+      - name: titre
+        label: Titre
+        type: string
+      - name: prix
+        label: Prix
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.titre}'
+    - name: options
+      label: Options
+      type: object
+      fields:
+      - name: titre
+        label: Titre
+        type: string
+      - name: detail
+        label: Détail
+        type: string
+      - name: prix
+        label: Prix
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.titre}'
+    - name: note
+      label: Note
+      type: text
+  - name: preuve
+    label: Preuve (résultats client)
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    - name: chiffres
+      label: Chiffres
+      type: object
+      fields:
+      - name: valeur
+        label: Valeur
+        type: string
+      - name: label
+        label: Légende
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.valeur}'
+    - name: source
+      label: Source
+      type: string
+    - name: lien
+      label: Lien
+      type: string
+  - name: avis
+    label: Avis mis en avant
+    type: object
+    fields:
+    - name: auteur
+      label: Auteur (identique à la liste des avis)
+      type: string
+    - name: extrait
+      label: Extrait mot pour mot
+      type: text
+  - name: projets
+    label: Projets à montrer (slugs)
+    type: string
+    description: Ex. camping-audinac
+    list: true
+  - name: labo
+    label: Concepts du Labo à montrer (slugs)
+    type: string
+    list: true
+  - name: laboTitre
+    label: Titre de la section Labo
+    type: string
+  - name: laboTexte
+    label: Texte de la section Labo
+    type: text
+  - name: faq
+    label: FAQ
+    type: object
+    fields:
+    - name: q
+      label: Question
+      type: string
+    - name: r
+      label: Réponse
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.q}'
+  - name: logos
+    label: Défilé des logos des réseaux
+    type: boolean
+  - name: outils
+    label: Défilé des outils
+    type: select
+    options:
+      values:
+      - value: non
+        label: Non
+      - value: oui
+        label: Oui
+      - value: seo
+        label: Outils SEO
+  - name: sitesDefile
+    label: Défilé des sites réalisés
+    type: boolean
+- name: journal
+  label: Journal (blog)
+  type: collection
+  path: src/content/journal
+  format: yaml-frontmatter
+  filename: '{primary}.md'
+  view:
+    fields:
+    - title
+    - date
+    - categorie
+    primary: title
+    default:
+      sort: date
+      order: desc
+  fields:
+  - name: title
+    label: Titre
+    type: string
+    required: true
+  - name: seoTitle
+    label: Titre pour Google
+    type: string
+  - name: description
+    label: Description
+    type: text
+    required: true
+  - name: date
+    label: Date
+    type: date
+  - name: categorie
+    label: Catégorie
+    type: string
+  - name: body
+    label: Article
+    type: rich-text
+- name: avis
+  label: Avis Google
+  type: file
+  path: src/content/reglages/avis.json
+  format: json
+  fields:
+  - name: lienGoogle
+    label: Lien de la fiche Google
+    type: string
+  - name: note
+    label: Note Google
+    type: object
+    fields:
+    - name: valeur
+      label: Note (ex. 5,0)
+      type: string
+    - name: total
+      label: Nombre d'avis
+      type: number
+  - name: avis
+    label: Avis
+    type: object
+    fields:
+    - name: auteur
+      label: Auteur
+      type: string
+    - name: contexte
+      label: Contexte
+      type: string
+    - name: date
+      label: Date (ex. Mars 2025)
+      type: string
+    - name: texte
+      label: Paragraphes
+      type: text
+      list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.auteur}'
+- name: reglages
+  label: Réglages du site
+  type: file
+  path: src/content/reglages/site.json
+  format: json
+  fields:
+  - name: reservation
+    label: Lien de réservation (Google Agenda)
+    type: string
+  - name: telephone
+    label: Téléphone
+    type: object
+    fields:
+    - name: affiche
+      label: Affiché (06 …)
+      type: string
+    - name: lien
+      label: Lien (tel:+33…)
+      type: string
+  - name: email
+    label: E-mail de contact
+    type: string
+  - name: reseaux
+    label: Réseaux sociaux
+    type: object
+    fields:
+    - name: nom
+      label: Nom
+      type: string
+    - name: url
+      label: Lien
+      type: string
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.nom}'
+  - name: services
+    label: Cartes « métiers » de l'accueil
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    - name: href
+      label: Lien
+      type: string
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+  - name: projetsALaUne
+    label: Projets à la une sur l'accueil (slugs)
+    type: string
+    list: true

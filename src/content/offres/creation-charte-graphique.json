@@ -1,0 +1,83 @@
+{
+  "ordre": 70,
+  "slug": "creation-charte-graphique",
+  "pole": "Identité visuelle",
+  "nomCourt": "Charte graphique",
+  "seoTitle": "Création de logo et charte graphique à Strasbourg | Webo",
+  "description": "Création de logo et de charte graphique pour TPE, indépendants, soignants et lieux touristiques : couleurs, typographies, déclinaisons et règles prêtes à l’emploi pour le site, les réseaux et le print.",
+  "titre": "Une image claire, qui vous ressemble.",
+  "chapo": "Logo, couleurs, typographies, photos, ton : une charte simple à appliquer, pensée dès le départ pour votre site, vos réseaux et vos supports.",
+  "pourQui": "Indépendants, soignants, TPE, associations et lieux touristiques qui se lancent, changent de cap ou ont une image qui ne leur ressemble plus.",
+  "piliers": [
+    {
+      "titre": "Comprendre avant de dessiner",
+      "texte": "Votre métier, vos clients, vos valeurs, ce qui vous distingue : la charte part de ce que vous êtes vraiment, pas d'une tendance."
+    },
+    {
+      "titre": "Un logo qui marche partout",
+      "texte": "Version principale, en-tête de site, verticale, symbole seul et favicon : lisible du panneau de cabinet à l’avatar Instagram."
+    },
+    {
+      "titre": "Des règles faciles à suivre",
+      "texte": "Couleurs avec leurs codes, typographies gratuites, contrastes vérifiés, exemples à faire et à éviter : vous et vos prestataires savez quoi faire."
+    }
+  ],
+  "etapes": [
+    "Appel de 30 min pour comprendre votre activité",
+    "Pistes graphiques présentées et discutées ensemble",
+    "Piste choisie affinée, logo et déclinaisons",
+    "Charte complète livrée, avec les fichiers prêts à l’emploi"
+  ],
+  "livrables": [
+    "Logo et ses déclinaisons (couleur, monochrome, négatif, favicon)",
+    "Palette avec codes HEX, RVB et CMJN",
+    "Typographies et hiérarchie des titres",
+    "Pictogrammes et éléments graphiques",
+    "Règles photo et ton des messages",
+    "Exemples appliqués : site, carte de visite, réseaux",
+    "Fichiers sources (PDF, PNG, SVG) et lien Figma"
+  ],
+  "projets": [
+    "anne-lise-collet"
+  ],
+  "labo": [
+    "dehors",
+    "l-escale",
+    "vallee-de-munster"
+  ],
+  "laboTitre": "D’autres chartes, au Labo",
+  "laboTexte": "Des identités créées de A à Z pour des concepts : logo, charte, déclinaisons, supports. Projets fictifs.",
+  "faq": [
+    {
+      "q": "Combien coûte une charte graphique ?",
+      "r": "Ça dépend de ce dont vous avez besoin : un logo seul, un logo et sa charte, ou une identité complète avec supports. Après l'appel de 30 min, vous recevez un devis détaillé."
+    },
+    {
+      "q": "J’ai déjà un logo, vous pouvez le faire évoluer ?",
+      "r": "Oui. Souvent, il suffit de garder ce qui fonctionne et d'affiner le reste : c'est ce qui a été fait pour Anne-Lise Collet, dont la charte v2 garde l'élan de la première version."
+    },
+    {
+      "q": "Combien de pistes vais-je voir ?",
+      "r": "Plusieurs pistes sont présentées au départ. On en choisit une ensemble, puis on l’affine jusqu’à la version finale."
+    },
+    {
+      "q": "Je pourrai l’utiliser moi-même ?",
+      "r": "Oui. La charte explique quoi faire et quoi éviter, avec des polices gratuites (Google Fonts) et des fichiers prêts pour Canva, le site et l’imprimeur."
+    },
+    {
+      "q": "Vous pouvez ensuite faire le site et les réseaux ?",
+      "r": "Oui, c'est tout l'intérêt : la charte est pensée dès le départ pour le site, les réseaux et le print, et c'est la même personne qui les réalise."
+    }
+  ],
+  "visuel": {
+    "type": "charte",
+    "fond": "var(--vert)"
+  },
+  "constats": [
+    "Votre logo date un peu, ou a été fait à la va-vite.",
+    "Site, réseaux et cartes de visite ne se ressemblent pas.",
+    "Votre image ne dit plus ce que vous faites aujourd’hui.",
+    "Chaque prestataire vous redemande vos couleurs et votre logo."
+  ],
+  "fond": "var(--eclat)"
+}

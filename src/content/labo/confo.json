@@ -1,0 +1,19 @@
+{
+  "ordre": 60,
+  "slug": "confo",
+  "titre": "Confo",
+  "type": "Maquette de site",
+  "cadre": "Projet personnel",
+  "annee": "",
+  "fond": "var(--papier-2)",
+  "texte": "var(--encre)",
+  "image": "src/assets/labo/confo.jpg",
+  "alt": "Page d'accueil du site Confo : « Vivre mieux, chez soi », un salon en bois clair",
+  "description": "Confo, maquette de site e-commerce de mobilier : « Vivre mieux, chez soi ».",
+  "recit": [
+    {
+      "titre": "Le parti pris",
+      "texte": "Des photos d’intérieur qui respirent, une typo fine, beaucoup de blanc : une boutique qui vend une ambiance avant un produit."
+    }
+  ]
+}

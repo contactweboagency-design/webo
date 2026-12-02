@@ -1,0 +1,43 @@
+{
+  "ordre": 30,
+  "slug": "cpts-erstein",
+  "numero": "03",
+  "titre": "CPTS Erstein",
+  "client": "CPTS du territoire d’Erstein",
+  "presta": "Vidéo interview, photo",
+  "categories": [
+    "photo-video"
+  ],
+  "lieu": "Erstein",
+  "annee": "2026",
+  "teinte": "#D9DBFA",
+  "image": "src/assets/projets/cpts-couverture.jpg",
+  "alt": "Tournage d’une interview : une professionnelle de santé assise en salle de réunion, filmée par un appareil photo sur trépied au premier plan",
+  "youtube": "ipY0CKBeO8M",
+  "description": "Vidéo interview et reportage photo pour la CPTS Erstein : faire connaître la communauté de santé du territoire par la parole de ses professionnels.",
+  "contexte": [
+    "La CPTS (communauté professionnelle territoriale de santé) d'Erstein réunit médecins, infirmiers, pharmaciens et autres soignants du territoire. Elle voulait faire comprendre son rôle avec des visages et des mots simples."
+  ],
+  "prestations": [
+    "Tournage d’interviews de professionnels de santé",
+    "Montage d’une vidéo diffusée sur YouTube et les réseaux",
+    "Reportage photo d’une soirée de présentation"
+  ],
+  "approche": [
+    "Des soignants qui ne sont pas habitués à la caméra : l'enjeu était de les mettre à l'aise, dans leur cabinet, pour qu'ils parlent comme à un patient. La lumière naturelle et un cadrage sobre font le reste."
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/projets/cpts-interview.jpg",
+      "alt": "Professionnelle de santé interviewée face caméra dans un bureau lumineux"
+    },
+    {
+      "src": "src/assets/projets/cpts-interview-2.jpg",
+      "alt": "Médecin interviewé à son bureau"
+    },
+    {
+      "src": "src/assets/projets/cpts-conference.jpg",
+      "alt": "Public assistant à une présentation de la CPTS dans une salle de réunion"
+    }
+  ]
+}

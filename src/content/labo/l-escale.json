@@ -1,0 +1,31 @@
+{
+  "ordre": 20,
+  "slug": "l-escale",
+  "titre": "L'Escale",
+  "type": "Événement, charte, site",
+  "cadre": "Workshop ISCOM Strasbourg",
+  "annee": "2026",
+  "fond": "var(--vert)",
+  "texte": "var(--encre)",
+  "image": "src/assets/labo/escale-site.jpg",
+  "alt": "Page d'accueil du site de L'Escale : « Cet été, Strasbourg devient l'Europe », avec la mascotte en cœur rose",
+  "description": "L'Escale, concept d'événement estival pour Strasbourg imaginé pendant le workshop ISCOM 2026 : direction artistique, mascotte, charte, Europasseport et site.",
+  "recit": [
+    {
+      "titre": "Le brief",
+      "texte": "Strasbourg brille l'hiver avec son marché de Noël. Et l'été ? Le workshop ISCOM 2026 demandait un événement aussi fédérateur pour la belle saison."
+    },
+    {
+      "titre": "L'idée",
+      "texte": "Six semaines, six quartiers, six pays européens. La Petite France, la Krutenau, l'Orangerie… chaque quartier devient une escale, et chaque visiteur reçoit un Europasseport à tamponner."
+    },
+    {
+      "titre": "La mascotte",
+      "texte": "Mister Strasbourg, déclinée par pays, pensée pour une campagne de teasing sans texte : des stickers partout en ville avant l'annonce."
+    },
+    {
+      "titre": "Le système",
+      "texte": "Charte, passeport, affichage, réseaux, goodies, totems en bois local et traces de pas au sol : chaque point de contact fait partie du même univers."
+    }
+  ]
+}

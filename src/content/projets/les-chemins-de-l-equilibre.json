@@ -1,0 +1,69 @@
+{
+  "ordre": 20,
+  "slug": "les-chemins-de-l-equilibre",
+  "numero": "02",
+  "titre": "Les Chemins de l'Équilibre",
+  "client": "Katia Muller, thérapeute",
+  "presta": "Site, photo, vidéo",
+  "categories": [
+    "web",
+    "photo-video"
+  ],
+  "lieu": "Strasbourg",
+  "annee": "2026",
+  "teinte": "#FFD9C2",
+  "lien": "https://www.les-chemins-de-lequilibre.fr",
+  "site": {
+    "src": "src/assets/sites/chemins-equilibre.png",
+    "alt": "Page d'accueil des Chemins de l'Équilibre : « Photothérapie et soins transgénérationnels à Strasbourg »",
+    "url": "les-chemins-de-lequilibre.fr"
+  },
+  "mockup": {
+    "land": "src/assets/mockups/chemins-land.jpg",
+    "port": "src/assets/mockups/chemins-port.jpg",
+    "alt": "Le site des Chemins de l'Équilibre sur ordinateur et sur téléphone"
+  },
+  "reels": [
+    {
+      "label": "Le Shiatsu, une heure pour soi",
+      "id": "Dfojlo2upHi",
+      "integrable": false
+    },
+    {
+      "label": "La méditation des 7 générations",
+      "id": "DcvGfzKO0sH",
+      "integrable": false,
+      "poster": "src/assets/projets/katia-carte.jpg"
+    },
+    {
+      "label": "Extrait de conférence : le prénom",
+      "id": "DbA-f2ctBOr",
+      "integrable": false,
+      "poster": "src/assets/projets/katia-conference.jpg"
+    }
+  ],
+  "lienLabel": "Voir le site",
+  "description": "Site WordPress et photos pour Les Chemins de l'Équilibre, cabinet de thérapie à Strasbourg : un site qui rassure, présente les accompagnements et pousse à la prise de rendez-vous.",
+  "contexte": [
+    "Katia Muller accompagne ses patients à Strasbourg. Elle avait besoin d'un site qui rassure dès la première visite, explique clairement ses accompagnements et ses offres de saison, et donne envie de prendre rendez-vous."
+  ],
+  "prestations": [
+    "Conception et intégration du site WordPress",
+    "Mise en avant des avis Google et des offres saisonnières",
+    "Reportage photo de sa conférence de mars 2026",
+    "Réalisation et montage de vidéos pour Instagram : offres, ateliers et extraits de conférence"
+  ],
+  "approche": [
+    "Dans le bien-être, la confiance passe avant tout. Le site met en avant la personne, sa méthode et les retours de ses patients, avec un ton doux et des appels à l'action simples."
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/projets/katia-conference.jpg",
+      "alt": "Pendant la conférence de Katia Muller, en mars 2026"
+    },
+    {
+      "src": "src/assets/projets/katia-carte.jpg",
+      "alt": "Une participante tient une carte de méditation pendant la conférence"
+    }
+  ]
+}

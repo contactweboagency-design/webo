@@ -1,0 +1,136 @@
+{
+  "ordre": 90,
+  "slug": "outsider",
+  "numero": "09",
+  "titre": "Outsider",
+  "client": "Projet maison",
+  "presta": "App mobile : concept, design, développement, lancement",
+  "categories": [
+    "web"
+  ],
+  "lieu": "iPhone et Android",
+  "annee": "2025 → 2026",
+  "teinte": "#E4E4E4",
+  "statut": "En bêta",
+  "image": "src/assets/projets/outsider-cover.jpg",
+  "alt": "Trois écrans de l’app Outsider : les rôles, le bouton BUZZ et le podium",
+  "lien": "https://outsider-app.com",
+  "lienLabel": "Voir le site de l’app",
+  "seoTitle": "Outsider, la règle d’or : jeu de société sur mobile conçu par Webo",
+  "description": "Outsider, un jeu de société sur téléphone de 3 à 20 joueurs : concept, charte, maquettes Figma, app Flutter, site et lancement, réalisés par Webo.",
+  "contexte": [
+    "Outsider : la règle d'or est un jeu de société sur téléphone, de 3 à 20 joueurs, où il faut deviner la règle que tout le monde connaît… sauf toi.",
+    "À chaque manche, l'app désigne au hasard les outsiders (un ou plusieurs) et les initiés. Les initiés découvrent en secret la règle d'or du moment, par exemple « claquer des doigts chaque fois qu'on te parle ». Les outsiders ne la connaissent pas : ils observent, discutent, testent et proposent autant d'idées qu'ils veulent pour la trouver avant la fin du temps.",
+    "Une manche dure 5 minutes, avec un indice automatique à 01:40. Les rôles sont tirés au sort à chaque fois, donc personne n'a deux fois la même situation. Seuls les outsiders marquent, ce qui évite la triche des initiés : si la règle est trouvée, tous les outsiders marquent, sinon personne. L'app garde le score de chaque joueur, des profils locaux, les amis déjà rencontrés en jeu et des statistiques."
+  ],
+  "prestations": [
+    "Concept et règles du jeu",
+    "Direction artistique et charte graphique",
+    "Maquettes Figma",
+    "Application Flutter iOS et Android",
+    "Publication TestFlight et Google Play",
+    "Site web",
+    "E-mailing Brevo",
+    "Lancement des réseaux : LinkedIn, Instagram, TikTok, Facebook, YouTube"
+  ],
+  "approche": [
+    "Un seul téléphone suffit : le jeu est pensé pour les soirées chill entre amis et en famille. Le ton est convivial et fun, avec deux mascottes, l'outsider et l'initié, aux expressions variées.",
+    "J'ai créé une charte complète : logo, typographie Josefin Sans, palette, icônes, composants et écrans. 81 règles d'or sont prévues au lancement, sans alcool et pour tous les publics. Des packs de règles et de nouveaux modes, comme des rôles spéciaux pour les initiés, suivront."
+  ],
+  "resultats": {
+    "titre": "Le jeu en bref",
+    "intro": "Outsider est en bêta. Pas de limite de manches : on joue jusqu'à ce que le groupe s'arrête.",
+    "chiffres": [
+      {
+        "valeur": "3 à 20",
+        "label": "joueurs autour d’un seul téléphone"
+      },
+      {
+        "valeur": "5 min",
+        "label": "par manche, avec un indice automatique à 01:40"
+      },
+      {
+        "valeur": "81",
+        "label": "règles d’or au lancement, pour tous les publics"
+      }
+    ],
+    "source": "Maquettes et contenus de la version bêta."
+  },
+  "ecrans": [
+    {
+      "titre": "Le tutoriel",
+      "texte": "Quatre écrans pour comprendre le jeu, chacun dans une couleur de la charte.",
+      "images": [
+        {
+          "src": "src/assets/projets/outsider-bienvenue.png",
+          "alt": "Écran Bienvenue du tutoriel d'Outsider"
+        },
+        {
+          "src": "src/assets/projets/outsider-roles.png",
+          "alt": "Écran Les rôles : initié contre outsider"
+        },
+        {
+          "src": "src/assets/projets/outsider-regle-or.png",
+          "alt": "Écran La règle d'or"
+        },
+        {
+          "src": "src/assets/projets/outsider-fin.png",
+          "alt": "Écran Fin de partie avec le bouton BUZZ"
+        }
+      ]
+    },
+    {
+      "titre": "Une manche",
+      "texte": "Du tirage au sort au résultat : l’app guide le groupe à chaque étape.",
+      "images": [
+        {
+          "src": "src/assets/projets/outsider-tirage.png",
+          "alt": "Tirage de l'outsider de la manche"
+        },
+        {
+          "src": "src/assets/projets/outsider-yeux.png",
+          "alt": "Outsiders, fermez les yeux"
+        },
+        {
+          "src": "src/assets/projets/outsider-revelation.png",
+          "alt": "Révélation de la règle d'or aux initiés"
+        },
+        {
+          "src": "src/assets/projets/outsider-revenez.png",
+          "alt": "Outsiders, revenez : compte à rebours"
+        },
+        {
+          "src": "src/assets/projets/outsider-buzz.png",
+          "alt": "Partie en cours avec le chrono et le bouton BUZZ"
+        },
+        {
+          "src": "src/assets/projets/outsider-proposition.png",
+          "alt": "Pop-up : l'outsider propose une règle"
+        },
+        {
+          "src": "src/assets/projets/outsider-victoire.png",
+          "alt": "Les outsiders gagnent la manche"
+        }
+      ]
+    },
+    {
+      "titre": "Scores et fin de partie",
+      "images": [
+        {
+          "src": "src/assets/projets/outsider-scores.png",
+          "alt": "Tableau des scores de la manche"
+        },
+        {
+          "src": "src/assets/projets/outsider-podium.png",
+          "alt": "Podium de fin de partie"
+        }
+      ]
+    }
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/projets/outsider-ecrans.jpg",
+      "alt": "Cinq écrans d’une manche d’Outsider, du tirage aux scores"
+    }
+  ]
+}

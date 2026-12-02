@@ -1,0 +1,103 @@
+{
+  "ordre": 50,
+  "slug": "iscom-strasbourg",
+  "numero": "05",
+  "titre": "ISCOM Strasbourg",
+  "client": "ISCOM Strasbourg",
+  "presta": "Ambassadeur : photo, vidéo, réseaux",
+  "categories": [
+    "photo-video",
+    "reseaux"
+  ],
+  "lieu": "Strasbourg",
+  "annee": "2025 → 2026",
+  "teinte": "#E4E0F5",
+  "image": "src/assets/projets/iscom-couverture.jpg",
+  "alt": "Brochures « Start ISCOM. » aux couleurs vives posées sur une table du salon étudiant de l'ISCOM Strasbourg",
+  "seoTitle": "ISCOM Strasbourg : photo, vidéo et réseaux pour une école",
+  "description": "Ambassadeur de l'ISCOM Strasbourg : salon étudiant, 24h Créa, gala, conférence et photos de classe, en photo, en vidéo et pour les réseaux de l'école.",
+  "chiffre": {
+    "valeur": "5",
+    "label": "temps forts de l'école couverts en photo et en vidéo"
+  },
+  "contexte": [
+    "Étudiant à l'ISCOM Strasbourg, je suis aussi l'ambassadeur de l'école. Concrètement, je couvre ses temps forts en photo et en vidéo, et je produis des contenus que l'école et le BDE publient sur leurs réseaux.",
+    "Une école de communication vit de ses images : salon, événements, soirées, promotions. Il faut des photos qui donnent envie d'y entrer, et des réels qui donnent envie d'y être."
+  ],
+  "prestations": [
+    "Salon étudiant du 11 octobre 2025 : le stand ISCOM × YOU et les échanges avec les futurs étudiants",
+    "24h Créa : 24 heures de reportage sur un défi créatif en équipe, publié en collaboration avec l'ISCOM",
+    "Gala ISCOM Strasbourg 2025 avec le BDE : réel et galerie photo de la soirée",
+    "Conférence au Grand Forum 2025, que j'ai animée",
+    "Photos de classe retouchées des promotions de 1re et de 5e année"
+  ],
+  "approche": [
+    "Je connais les lieux et les gens, alors on oublie vite l'appareil. Les photos restent naturelles, et les réels sont montés pour être partagés : les étudiants se taguent, l'école reprend les publications."
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/projets/iscom-conference.jpg",
+      "alt": "Conférence au Grand Forum, sous des voûtes gothiques éclairées en violet"
+    },
+    {
+      "src": "src/assets/projets/iscom-conference-2.jpg",
+      "alt": "Deux intervenants sur scène face au public pendant la conférence"
+    },
+    {
+      "src": "src/assets/projets/iscom-salon.jpg",
+      "alt": "Deux étudiantes en t-shirt violet sur le stand ISCOM × YOU du salon étudiant"
+    },
+    {
+      "src": "src/assets/projets/iscom-salon-2.jpg",
+      "alt": "Accueil des visiteurs sur le stand ISCOM au salon étudiant"
+    },
+    {
+      "src": "src/assets/projets/iscom-24h-ecran.jpg",
+      "alt": "Pendant les 24h Créa, un ours dessiné sur un ordinateur portable"
+    },
+    {
+      "src": "src/assets/projets/iscom-24h-cartes.jpg",
+      "alt": "Cartes du jeu imaginé par une équipe pendant les 24h Créa"
+    },
+    {
+      "src": "src/assets/projets/iscom-24h-equipe.jpg",
+      "alt": "Une équipe concentrée sur ses ordinateurs pendant les 24h Créa"
+    },
+    {
+      "src": "src/assets/projets/iscom-24h-atelier.jpg",
+      "alt": "Une intervenante échange avec une étudiante pendant les 24h Créa"
+    },
+    {
+      "src": "src/assets/projets/iscom-24h-presentation.jpg",
+      "alt": "Une intervenante échange avec les étudiants pendant les 24h Créa"
+    },
+    {
+      "src": "src/assets/projets/iscom-classe-eir.jpg",
+      "alt": "Photo de classe en plongée d'une promotion de l'ISCOM, serrée dans un escalier"
+    },
+    {
+      "src": "src/assets/projets/iscom-classe-cmd.jpg",
+      "alt": "Photo de classe d'une promotion de 5e année de l'ISCOM Strasbourg, assise sur fond noir et qui fait des cœurs avec les mains"
+    }
+  ],
+  "reels": [
+    {
+      "label": "Les 24h Créa",
+      "id": "Df9-NYin-eT"
+    },
+    {
+      "label": "Le gala 2025",
+      "id": "DS2DAbPDQ-v"
+    }
+  ],
+  "posts": [
+    {
+      "label": "Les photos du gala 2025",
+      "url": "https://www.instagram.com/p/DSkt46LDYsd/"
+    },
+    {
+      "label": "La vidéo du projet Munstercard",
+      "url": "https://www.instagram.com/p/DXwm79YIZHs/"
+    }
+  ]
+}

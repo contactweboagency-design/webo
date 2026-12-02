@@ -1,0 +1,152 @@
+{
+  "ordre": 30,
+  "slug": "agence-social-media-a-strasbourg",
+  "pole": "Réseaux et mailing",
+  "nomCourt": "Réseaux sociaux",
+  "seoTitle": "Gestion des réseaux sociaux à Strasbourg : stratégie et contenus | Webo",
+  "description": "Stratégie, création de contenus et gestion de vos réseaux sociaux pour TPE, indépendants, campings et thérapeutes, à Strasbourg et partout en France.",
+  "titre": "Des réseaux qui ne sont plus une corvée.",
+  "chapo": "Une ligne éditoriale claire, des contenus faits pour chaque réseau, un calendrier tenu. Vous restez visible sans y passer vos soirées.",
+  "pourQui": "Entreprises locales, indépendants, thérapeutes, restaurants, campings et hébergements qui postent « quand ils ont le temps ».",
+  "piliers": [
+    {
+      "titre": "Stratégie",
+      "texte": "Objectifs, cibles, réseaux qui comptent vraiment pour vous, ton et rubriques récurrentes."
+    },
+    {
+      "titre": "Contenus",
+      "texte": "Photos, vidéos courtes, carrousels, textes et accroches, faits par moi et dans votre identité."
+    },
+    {
+      "titre": "Validation et suivi",
+      "texte": "Un tableau Airtable partagé : vous y validez chaque post, demandez des modifications et suivez la programmation. Puis lecture des chiffres pour ajuster."
+    }
+  ],
+  "etapes": [
+    "Échange sur vos objectifs, vos besoins et le fonctionnement de votre entreprise",
+    "Mise en place de la stratégie",
+    "Présentation de la stratégie de contenu",
+    "Validation des posts et des modifications sur un tableau Airtable partagé",
+    "Programmation, suivi de l’avancement et bilan"
+  ],
+  "livrables": [
+    "Stratégie et ligne éditoriale",
+    "Présentation de la stratégie de contenu",
+    "Tableau Airtable pour valider et suivre vos posts",
+    "Contenus prêts à publier",
+    "Bilan chiffré"
+  ],
+  "projets": [
+    "camping-audinac",
+    "rotary-strasbourg-kleber",
+    "iscom-strasbourg"
+  ],
+  "faq": [
+    {
+      "q": "Combien ça coûte ?",
+      "r": "De 390 à 1 290 € HT par mois selon le nombre de réseaux et de contenus, ou à l'unité dès 40 € HT le post. La stratégie de départ est offerte avec un engagement de 6 mois."
+    },
+    {
+      "q": "Quels réseaux ?",
+      "r": "Instagram, Facebook et LinkedIn le plus souvent. TikTok si votre public y est."
+    },
+    {
+      "q": "Je dois fournir les photos ?",
+      "r": "Non, je viens les faire. C’est l’avantage d’avoir le photographe et le community manager dans la même personne. La formule Complet inclut une séance par mois ; sinon, les tournages photo et vidéo s’ajoutent aux tarifs de la page photo-vidéo."
+    },
+    {
+      "q": "Je valide avant publication ?",
+      "r": "Oui. Tous les posts arrivent dans un tableau Airtable partagé : vous les validez, demandez une modification si besoin, et vous voyez ce qui est programmé et quand. Rien ne part sans votre accord."
+    },
+    {
+      "q": "Vous répondez aux commentaires et aux messages ?",
+      "r": "On le définit ensemble. Souvent, je m'occupe de la modération et je vous transmets les demandes de clients pour que vous gardiez le lien direct."
+    }
+  ],
+  "formules": [
+    {
+      "nom": "Présence",
+      "prix": "390 €",
+      "periode": "HT / mois",
+      "fixe": true,
+      "pour": "Rester visible sur votre réseau principal.",
+      "inclus": [
+        "1 réseau",
+        "8 posts par mois",
+        "Validation sur Airtable",
+        "Bilan mensuel"
+      ]
+    },
+    {
+      "nom": "Régulier",
+      "prix": "690 €",
+      "periode": "HT / mois",
+      "fixe": true,
+      "pour": "Publier toutes les semaines, avec de la vidéo.",
+      "inclus": [
+        "2 réseaux",
+        "12 posts et 4 reels par mois",
+        "Validation sur Airtable",
+        "Bilan mensuel"
+      ],
+      "reco": true
+    },
+    {
+      "nom": "Complet",
+      "prix": "1 290 €",
+      "periode": "HT / mois",
+      "fixe": true,
+      "pour": "Toute votre com réseaux, images comprises.",
+      "inclus": [
+        "3 réseaux",
+        "16 posts, 8 reels et stories",
+        "Une séance photo ou vidéo par mois",
+        "Validation sur Airtable",
+        "Bilan mensuel"
+      ]
+    }
+  ],
+  "aLaCarte": [
+    {
+      "titre": "Post (visuel et texte)",
+      "prix": "40 € HT"
+    },
+    {
+      "titre": "Carrousel",
+      "prix": "70 € HT"
+    },
+    {
+      "titre": "Reel monté",
+      "prix": "60 – 120 € HT"
+    },
+    {
+      "titre": "Stratégie de départ",
+      "prix": "290 € HT"
+    },
+    {
+      "titre": "Tournage photo ou vidéo",
+      "prix": "Dès 90 € HT"
+    }
+  ],
+  "formulesNote": "La stratégie de départ est offerte avec un engagement de 6 mois. Besoin de plus d’images ? Tournages photo et vidéo en supplément, aux tarifs de la page photo-vidéo. Tous les tarifs sont HT.",
+  "formulesLien": {
+    "texte": "Voir les tarifs photo et vidéo →",
+    "href": "/photo-video-drone#tarifs"
+  },
+  "logos": true,
+  "visuel": {
+    "type": "reseaux",
+    "fond": "var(--vert)"
+  },
+  "constats": [
+    "Vous postez par à-coups, quand vous avez un moment.",
+    "Vos photos ne rendent pas justice à votre lieu ou à votre travail.",
+    "Vous ne savez pas quoi dire ni sur quel réseau.",
+    "Vous avez des abonnés, mais peu de messages ou de demandes."
+  ],
+  "avis": {
+    "auteur": "Esteban Brunet",
+    "extrait": "Luc est très organisé, disponible et est un véritable expert dans son domaine."
+  },
+  "fond": "var(--bleu)"
+}

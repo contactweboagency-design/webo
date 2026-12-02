@@ -1,16 +1,13 @@
-export const BOOKING_URL =
-  'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0DFPblfshh7gqHAaPERGXO981hTFxVVsGeQDRC4nIWQqC0IOnffJogmxuChNGDYugbjt6ot3g0';
+// Réglages généraux. Contenu modifiable dans src/content/reglages/site.json.
+import data from '../content/reglages/site.json';
 
-export const TELEPHONE = { affiche: '06 81 25 77 00', lien: 'tel:+33681257700' };
-export const EMAIL = 'contact.weboagency@gmail.com';
+export const BOOKING_URL: string = data.reservation;
+export const TELEPHONE: { affiche: string; lien: string } = data.telephone;
+export const EMAIL: string = data.email;
 
 export const SITE_URL = 'https://www.weboagency.fr';
 
-export const RESEAUX = [
-  { nom: 'Instagram', url: 'https://www.instagram.com/webo.agency/' },
-  { nom: 'LinkedIn', url: 'https://www.linkedin.com/in/luc-allain-webo/' },
-  { nom: 'YouTube', url: 'https://www.youtube.com/channel/UCFJJPrVaq39Rh_xN2ZNuxNw' },
-];
+export const RESEAUX: { nom: string; url: string }[] = data.reseaux;
 
 export const NAV = [
   { label: 'Projets', href: '/projets' },
@@ -21,11 +18,4 @@ export const NAV = [
   { label: 'Contact', href: '/contact' },
 ];
 
-export const services = [
-  { titre: 'Site web', texte: 'Rapide, clair, pensé pour transformer les visites en demandes.', href: '/site-wordpress' },
-  { titre: 'SEO', texte: "L'audit qui dit ce qui bloque sur Google, et quoi corriger d'abord.", href: '/services-audit-seo' },
-  { titre: 'Réseaux et mailing', texte: 'Une présence régulière et des campagnes qui gardent le lien.', href: '/agence-social-media-a-strasbourg' },
-  { titre: 'Photo, vidéo, drone', texte: 'Les images qui font vivre votre site, vos réseaux et votre fiche Google.', href: '/photo-video-drone' },
-  { titre: 'Application mobile', texte: 'Du concept aux stores : votre app pour iPhone et Android, puis son lancement.', href: '/creation-application-mobile' },
-  { titre: 'Charte graphique', texte: 'Logo, couleurs, typos : une image claire, prête pour le site, les réseaux et le print.', href: '/creation-charte-graphique' },
-];
+export const services: { titre: string; texte: string; href: string }[] = data.services;

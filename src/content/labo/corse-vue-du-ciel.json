@@ -1,0 +1,25 @@
+{
+  "ordre": 80,
+  "slug": "corse-vue-du-ciel",
+  "titre": "Corse, vue du ciel",
+  "type": "Photo et drone",
+  "cadre": "Perso",
+  "annee": "",
+  "fond": "var(--papier-2)",
+  "texte": "var(--encre)",
+  "image": "src/assets/labo/labo-corse-montagne.jpg",
+  "alt": "Montagnes corses vues du ciel, un sentier qui serpente dans le maquis",
+  "description": "Photos et prises de vue drone en Corse : la mer, le maquis et la montagne.",
+  "recit": [
+    {
+      "titre": "Pourquoi",
+      "texte": "Quand je ne shoote pas pour un client, je shoote pour moi. C'est là que je teste des lumières et des cadrages que je réutilise ensuite."
+    }
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/labo/labo-corse-mer.jpg",
+      "alt": "Scooter vert d’eau garé face à la mer, sur la côte corse"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "ordre": 60,
+  "slug": "creation-application-mobile",
+  "pole": "Application",
+  "nomCourt": "Application mobile",
+  "seoTitle": "Création d’application mobile iOS et Android à Strasbourg | Webo",
+  "description": "Création d’application mobile pour iPhone et Android : concept, maquettes Figma, design, développement Flutter, publication sur les stores et lancement.",
+  "titre": "Votre idée, dans la poche de vos clients.",
+  "chapo": "Du concept à la publication sur les stores : maquettes, design, développement pour iPhone et Android, puis lancement. Un seul interlocuteur du début à la fin.",
+  "pourQui": "Entrepreneurs, associations, TPE et créateurs qui ont une idée d'app (jeu, outil, réservation, fidélité) et veulent la voir aboutir sans multiplier les prestataires.",
+  "piliers": [
+    {
+      "titre": "Concept et maquettes",
+      "texte": "Les règles, les parcours et tous les écrans dessinés dans Figma : vous voyez l'app et la validez avant la première ligne de code."
+    },
+    {
+      "titre": "Design et développement",
+      "texte": "Une charte complète et une seule base de code Flutter pour iPhone et Android : pas besoin de payer deux applications."
+    },
+    {
+      "titre": "Publication et lancement",
+      "texte": "Tests en bêta avec TestFlight et Google Play, publication sur les stores, puis site, emailing et réseaux pour la faire connaître."
+    }
+  ],
+  "etapes": [
+    "Appel de 30 min pour cadrer l'idée",
+    "Concept, parcours et maquettes Figma validés ensemble",
+    "Développement et tests en bêta (TestFlight, Google Play)",
+    "Publication sur les stores et lancement"
+  ],
+  "livrables": [
+    "Maquettes Figma de tous les écrans",
+    "Charte graphique de l'app",
+    "Application iPhone et Android",
+    "Publication sur l’App Store et Google Play",
+    "Accompagnement au lancement : site, emailing, réseaux"
+  ],
+  "projets": [
+    "outsider"
+  ],
+  "labo": [
+    "dehors",
+    "volte"
+  ],
+  "faq": [
+    {
+      "q": "iPhone ou Android ?",
+      "r": "Les deux. Je développe avec Flutter, qui permet une seule base de code pour iOS et Android."
+    },
+    {
+      "q": "Combien coûte une application ?",
+      "r": "Ça dépend du nombre d'écrans et des fonctions (comptes, paiement, notifications…). Après l'appel de 30 min, vous recevez un devis détaillé."
+    },
+    {
+      "q": "Je pourrai tester l’app avant sa sortie ?",
+      "r": "Oui. Une version bêta est partagée via TestFlight sur iPhone et un test Google Play sur Android, pour la tester en conditions réelles avec vos proches ou vos clients."
+    },
+    {
+      "q": "Vous m’aidez à la faire connaître ?",
+      "r": "Oui, c'est l'avantage d'un seul interlocuteur : site de présentation, emailing et réseaux sociaux peuvent accompagner la sortie."
+    },
+    {
+      "q": "Vous avez déjà créé une app ?",
+      "r": "Oui : Outsider, un jeu de société sur téléphone de 3 à 20 joueurs. Concept, charte, maquettes, développement Flutter, bêta et lancement, tout a été fait par Webo."
+    }
+  ],
+  "visuel": {
+    "type": "app",
+    "fond": "var(--encre)"
+  },
+  "constats": [
+    "Vous avez une idée d'app, sans savoir par où commencer.",
+    "On vous a parlé de budgets énormes et de mois de développement.",
+    "Vous voulez une app sur iPhone et sur Android, sans payer deux fois.",
+    "Une fois l'app faite, il faudra encore la faire connaître."
+  ],
+  "fond": "var(--grad)"
+}

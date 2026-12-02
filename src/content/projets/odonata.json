@@ -1,0 +1,86 @@
+{
+  "ordre": 60,
+  "slug": "odonata",
+  "numero": "06",
+  "titre": "Odonata",
+  "client": "Odonata, spectacles de drones lumineux",
+  "presta": "Photo, vidéo trailer",
+  "categories": [
+    "photo-video"
+  ],
+  "lieu": "Toulouse",
+  "annee": "2025",
+  "teinte": "#D7F7D0",
+  "image": "src/assets/projets/odonata-couverture.jpg",
+  "alt": "Un membre de l’équipe Odonata en gilet jaune tient un drone lumineux vert, de nuit, au milieu de la piste de test",
+  "youtube": "3qvEoh0qgfk",
+  "lien": "https://odonata.show",
+  "lienLabel": "Voir le site d’Odonata",
+  "seoTitle": "Odonata : photo et vidéo d'une start-up qui illumine le ciel",
+  "description": "Photo des bancs d’essais et trailer vidéo pour Odonata, start-up toulousaine qui fabrique ses drones et conçoit des spectacles lumineux sur mesure.",
+  "contexte": [
+    "Fondée en 2022 à Toulouse par deux ingénieurs en aéronautique, Odonata fait partie des rares entreprises françaises qui fabriquent leurs propres drones et conçoivent leurs spectacles de A à Z, de la trajectoire de vol à la synchronisation des LED."
+  ],
+  "prestations": [
+    "Photos des sessions sur banc d’essais de vol, au plus près des prototypes",
+    "Tournage, direction artistique et montage du trailer officiel"
+  ],
+  "objectifs": [
+    "Valoriser une technologie maison avec des visuels professionnels",
+    "Produire des contenus prêts pour le site, les réseaux et les présentations",
+    "Rendre spectaculaire un processus très technique",
+    "Rassurer prospects et partenaires événementiels"
+  ],
+  "approche": [
+    "Avant de déclencher, j'ai pris le temps de comprendre comment fonctionne un drone show : la programmation des trajectoires, la logique des formations, les contraintes des tests. Ça permet d'anticiper le bon moment et le bon angle, et de raconter la vision d'Odonata plutôt que de simplement la filmer."
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/projets/odonata-tournage.jpg",
+      "alt": "Flotte de drones allumés en vert dans un champ, à la tombée de la nuit"
+    },
+    {
+      "src": "src/assets/projets/odonata-drone.jpg",
+      "alt": "Drone lumineux vert posé sur la piste avant un test de vol de nuit"
+    },
+    {
+      "src": "src/assets/projets/odonata-pilote-flotte.jpg",
+      "alt": "Un pilote Odonata en gilet jaune, à côté d’une pile de drones empilés",
+      "pos": "center 20%"
+    },
+    {
+      "src": "src/assets/projets/odonata-antenne-gnss.jpg",
+      "alt": "Installation de l’antenne GNSS sur son mât avant le vol",
+      "pos": "center 30%"
+    },
+    {
+      "src": "src/assets/projets/odonata-preparation-drone.jpg",
+      "alt": "Préparation d’un drone posé sur son tapis, dans un champ",
+      "pos": "center 55%"
+    },
+    {
+      "src": "src/assets/projets/odonata-plan-de-vol.jpg",
+      "alt": "Plan de vol des drones affiché sur un ordinateur portable",
+      "pos": "center 40%"
+    },
+    {
+      "src": "src/assets/projets/odonata-coucher-soleil.jpg",
+      "alt": "Silhouette d’un membre de l’équipe face au coucher de soleil"
+    },
+    {
+      "src": "src/assets/projets/odonata-drones-ciel.jpg",
+      "alt": "Drones en formation dans le ciel bleu du crépuscule",
+      "pos": "center 45%"
+    },
+    {
+      "src": "src/assets/projets/odonata-decollage-nuit.jpg",
+      "alt": "Drones lumineux alignés au sol, de nuit, avant le décollage",
+      "pos": "center 70%"
+    },
+    {
+      "src": "src/assets/projets/odonata-nuit-violet.jpg",
+      "alt": "Drones éclairés en violet au sol, de nuit",
+      "pos": "center 60%"
+    }
+  ]
+}

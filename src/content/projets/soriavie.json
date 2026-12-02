@@ -1,0 +1,18 @@
+{
+  "ordre": 120,
+  "slug": "soriavie",
+  "numero": "12",
+  "titre": "Soriavie",
+  "client": "Soriavie, phytothérapie",
+  "presta": "Maquette e-commerce, charte, vidéo",
+  "categories": [
+    "web",
+    "photo-video"
+  ],
+  "lieu": "France",
+  "annee": "2026",
+  "teinte": "#DDF2E3",
+  "statut": "Étude de cas à venir",
+  "sansPage": true,
+  "description": "Maquettes e-commerce, charte graphique et vidéo grand public pour Soriavie, distributeur de phytothérapie."
+}

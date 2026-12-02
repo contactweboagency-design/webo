@@ -1,0 +1,29 @@
+{
+  "ordre": 30,
+  "slug": "volte",
+  "titre": "Volte",
+  "type": "App, design system",
+  "cadre": "Projet personnel",
+  "annee": "",
+  "fond": "#0E0D0C",
+  "texte": "var(--papier)",
+  "image": "src/assets/labo/volte-cover.jpg",
+  "alt": "Trois écrans de l'app Volte (carte, accueil, messages) sur fond noir et lueur orange",
+  "galerie": [
+    {
+      "src": "src/assets/labo/volte.jpg",
+      "alt": "Planche complète des écrans de l'app Volte"
+    }
+  ],
+  "description": "Volte, concept d'app autour de la voiture : moodboard, arborescence, logo, design system et maquette.",
+  "recit": [
+    {
+      "titre": "Le process",
+      "texte": "Moodboard, arborescence, logo, design system, puis maquette complète. Un exercice pour poser une méthode de bout en bout."
+    },
+    {
+      "titre": "Le parti pris",
+      "texte": "Une interface sombre, des accents orange, des cartes lisibles d'un coup d'œil sur la route."
+    }
+  ]
+}

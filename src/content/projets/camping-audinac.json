@@ -1,0 +1,198 @@
+{
+  "ordre": 10,
+  "slug": "camping-audinac",
+  "numero": "01",
+  "titre": "Camping Parc d'Audinac les Bains",
+  "client": "Camping Parc d'Audinac les Bains",
+  "presta": "Toute la com : site, photo, vidéo, drone, réseaux, mailing",
+  "categories": [
+    "web",
+    "seo",
+    "reseaux",
+    "photo-video"
+  ],
+  "lieu": "Ariège",
+  "annee": "2024 → 2026",
+  "teinte": "#E6F5C2",
+  "youtube": "_eoFKhpcFds",
+  "lien": "https://camping-audinaclesbains.com",
+  "site": {
+    "src": "src/assets/sites/camping-audinac.png",
+    "alt": "Page d'accueil du site du camping : « Camping Ariège, Parc d'Audinac les Bains », note 4,6/5",
+    "url": "camping-audinaclesbains.com"
+  },
+  "mockup": {
+    "land": "src/assets/mockups/audinac-land.jpg",
+    "port": "src/assets/mockups/audinac-port.jpg",
+    "alt": "Le site du camping d'Audinac sur ordinateur et sur téléphone"
+  },
+  "lienLabel": "Voir le site du camping",
+  "seoTitle": "Création de site internet pour camping : Camping Parc d'Audinac les Bains",
+  "description": "Création de site internet pour camping en Ariège : refonte du site du Camping Parc d'Audinac les Bains, réservation en ligne, SEO, photo, vidéo, drone, réseaux et newsletters.",
+  "chiffre": {
+    "valeur": "+25 %",
+    "label": "de chiffre d'affaires, porté par les réservations en direct (source : CRM du camping)"
+  },
+  "contexte": [
+    "Camping 4 étoiles au cœur des Pyrénées ariégeoises, le Parc d'Audinac les Bains voulait une présence en ligne à la hauteur de son ambiance et de son cadre.",
+    "Depuis 2024, je gère toute sa communication : le site, les photos, la vidéo, le drone, les réseaux sociaux et les newsletters. Un seul interlocuteur, une seule ligne visuelle sur tous les supports."
+  ],
+  "prestations": [
+    "Refonte complète du site, responsive, avec réservation en ligne intégrée",
+    "Campagnes photo des hébergements, des emplacements, de la piscine et des paysages",
+    "Prises de vue drone et vidéos pour le site et les réseaux",
+    "Gestion des comptes Instagram et Facebook : réels, posts et stories",
+    "Newsletters pour fidéliser les clients et pousser les offres de saison",
+    "SEO et articles de blog pour remonter sur les recherches des campeurs"
+  ],
+  "objectifs": [
+    "Moderniser l’image du camping avec un site clair et immersif",
+    "Simplifier la réservation pour faire monter les ventes en direct",
+    "Valoriser les hébergements, les services et les activités",
+    "Gagner en visibilité sur Google et sur les réseaux"
+  ],
+  "approche": [
+    "Tout a commencé en 2024 par les photos : des séances à différents moments de la journée pour avoir la meilleure lumière, avec de vrais campeurs et l'équipe. Ces images ont ensuite nourri tous les supports.",
+    "En 2025, j'ai refait le site de A à Z après une analyse des besoins et de la clientèle. Navigation simple, réservation accessible depuis chaque page, SEO pensé dès la conception."
+  ],
+  "resultats": {
+    "titre": "Les résultats sur Google",
+    "intro": "Le nouveau site est en ligne depuis septembre 2025. Bilan SEO de janvier à septembre 2026, comparé à 2025.",
+    "chiffres": [
+      {
+        "valeur": "18 400",
+        "label": "clics depuis Google de janvier à septembre 2026"
+      },
+      {
+        "valeur": "+58 %",
+        "label": "de clics sur l'été 2026 par rapport à l'été 2025, à période égale"
+      },
+      {
+        "valeur": "522 000",
+        "label": "apparitions dans les résultats Google sur la même période"
+      },
+      {
+        "valeur": "9,7",
+        "label": "de position moyenne, contre 16 en 2025"
+      },
+      {
+        "valeur": "× 2,5",
+        "label": "de trafic SEO estimé entre septembre 2025 et novembre 2026"
+      },
+      {
+        "valeur": "204",
+        "label": "mots-clés dans le top 10 de Google"
+      }
+    ],
+    "source": "Sources : Google Search Console (janv.–sept. 2026) et Ranxplorer (novembre 2026)."
+  },
+  "instagram": {
+    "compte": "campingaudinac",
+    "reels": [
+      {
+        "label": "Le meilleur emplacement en Ariège",
+        "id": "Da8Hd6yB0ke"
+      },
+      {
+        "label": "Piscine, sauna, pêche, montagne",
+        "id": "DbbDPs3uCTh"
+      },
+      {
+        "label": "Une piscine avec cette vue",
+        "id": "DgIj4QEjEnn"
+      }
+    ],
+    "visuels": [
+      {
+        "src": "src/assets/instagram/audinac-post-chalet-premium.jpg",
+        "alt": "Post Instagram : « Le chalet qui change tout pour vos vacances »"
+      },
+      {
+        "src": "src/assets/instagram/audinac-post-mobil-home-premium.jpg",
+        "alt": "Post Instagram : Mobil-Home Premium, 40 m² de pur confort"
+      },
+      {
+        "src": "src/assets/instagram/audinac-post-3-chambres.jpg",
+        "alt": "Post Instagram : Mobil-Home 3 chambres climatisé"
+      },
+      {
+        "src": "src/assets/instagram/audinac-post-bulle.jpg",
+        "alt": "Post Instagram : la Bulle Géopod, dormir sous les étoiles"
+      },
+      {
+        "src": "src/assets/instagram/audinac-post-concerts.jpg",
+        "alt": "Post Instagram : planning des concerts de l’été 2026"
+      },
+      {
+        "src": "src/assets/instagram/audinac-story-piscine.jpg",
+        "alt": "Story : la piscine chauffée, ouverte de 10 h à 20 h"
+      },
+      {
+        "src": "src/assets/instagram/audinac-story-chevaux.jpg",
+        "alt": "Story : balades avec les chevaux"
+      },
+      {
+        "src": "src/assets/instagram/audinac-story-velo.jpg",
+        "alt": "Story : le camping labellisé Accueil Vélo"
+      },
+      {
+        "src": "src/assets/instagram/audinac-story-produits-locaux.jpg",
+        "alt": "Story : les producteurs locaux au camping"
+      },
+      {
+        "src": "src/assets/instagram/audinac-story-peche.jpg",
+        "alt": "Story : animation pêche pour les enfants"
+      },
+      {
+        "src": "src/assets/instagram/audinac-story-concert.jpg",
+        "alt": "Story : soirée concert au camping"
+      }
+    ]
+  },
+  "galerie": [
+    {
+      "src": "src/assets/projets/a26-piscine-vue-pyrenees.jpg",
+      "alt": "La piscine du camping avec vue sur les montagnes des Pyrénées"
+    },
+    {
+      "src": "src/assets/projets/a26-piscine-ambiance.jpg",
+      "alt": "Familles dans la piscine du camping en plein été"
+    },
+    {
+      "src": "src/assets/projets/a26-balade-cheval.jpg",
+      "alt": "Balade à cheval dans une allée ombragée du camping"
+    },
+    {
+      "src": "src/assets/projets/a26-chalet-terrasse.jpg",
+      "alt": "Chalet en bois avec sa terrasse couverte, sous les arbres"
+    },
+    {
+      "src": "src/assets/projets/a26-emplacement-tente.jpg",
+      "alt": "Grande tente sur un emplacement ombragé"
+    },
+    {
+      "src": "src/assets/projets/a26-bar-la-marmotte.jpg",
+      "alt": "Service en terrasse au bar La Marmotte"
+    },
+    {
+      "src": "src/assets/projets/a26-etang-peche.jpg",
+      "alt": "Pêcheurs installés au bord de l'étang du camping"
+    },
+    {
+      "src": "src/assets/projets/a26-nature-velo.jpg",
+      "alt": "Enfants à vélo sur les chemins du camping"
+    },
+    {
+      "src": "src/assets/projets/a26-thermes-colonnade.jpg",
+      "alt": "Campeurs devant la colonnade de l'ancienne station thermale"
+    },
+    {
+      "src": "src/assets/projets/a26-petit-dejeuner.jpg",
+      "alt": "Petit-déjeuner servi en terrasse : jus d’orange et viennoiseries"
+    },
+    {
+      "src": "src/assets/projets/a26-ludotheque.jpg",
+      "alt": "Une enfant joue aux Lego dans la ludothèque du camping"
+    }
+  ]
+}

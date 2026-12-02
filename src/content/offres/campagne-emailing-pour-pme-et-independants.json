@@ -1,0 +1,76 @@
+{
+  "ordre": 40,
+  "slug": "campagne-emailing-pour-pme-et-independants",
+  "pole": "Réseaux et mailing",
+  "nomCourt": "Emailing",
+  "seoTitle": "Campagne emailing pour PME et indépendants | Webo",
+  "description": "Campagnes emailing clé en main : stratégie, rédaction, design et envoi pour relancer vos contacts et fidéliser vos clients. Analyse des résultats incluse.",
+  "titre": "Votre fichier clients, enfin utile.",
+  "chapo": "Anciens clients, prospects, inscrits à la newsletter : des emails courts et clairs qui ramènent des rendez-vous, des ventes et des réservations.",
+  "pourQui": "Entreprises et indépendants qui ont une base de contacts mais n'en font rien, ou presque.",
+  "piliers": [
+    {
+      "titre": "Stratégie et ciblage",
+      "texte": "Un objectif par campagne, la bonne cible, la bonne place dans le parcours client : envoi ponctuel, séquence ou automatisation."
+    },
+    {
+      "titre": "Design et rédaction",
+      "texte": "Objet, pré-header, texte, visuels et bouton : un email lisible sur mobile, dans votre charte."
+    },
+    {
+      "titre": "Envoi et analyse",
+      "texte": "Programmation, puis ouvertures, clics, désabonnements et conversions pour améliorer le prochain envoi."
+    }
+  ],
+  "etapes": [
+    "Objectif et cible de la campagne",
+    "Nettoyage et segmentation de la liste",
+    "Rédaction et design",
+    "Envoi et bilan"
+  ],
+  "livrables": [
+    "Modèle d’email réutilisable",
+    "Campagne rédigée et programmée",
+    "Bilan des résultats"
+  ],
+  "projets": [
+    "camping-audinac"
+  ],
+  "faq": [
+    {
+      "q": "Quel outil ?",
+      "r": "Celui que vous avez déjà si possible (Brevo, Mailchimp…). Sinon je vous conseille le plus simple pour vous."
+    },
+    {
+      "q": "Et le RGPD ?",
+      "r": "On n’écrit qu’aux contacts qui l’ont accepté, avec un lien de désinscription dans chaque email."
+    },
+    {
+      "q": "À quelle fréquence envoyer ?",
+      "r": "Mieux vaut un email utile par mois qu'un email vide par semaine. On cale le rythme sur votre actualité : saisons, nouveautés, événements."
+    },
+    {
+      "q": "Je n'ai presque pas de contacts, ça vaut le coup ?",
+      "r": "On peut commencer par construire la liste : formulaire sur votre site, inscription en boutique ou après une réservation. Les premiers envois suivent."
+    },
+    {
+      "q": "Vous pouvez automatiser des emails ?",
+      "r": "Oui : bienvenue après une inscription, rappel avant un séjour, demande d'avis après une prestation. Une fois en place, ils partent tout seuls."
+    }
+  ],
+  "visuel": {
+    "type": "emailing",
+    "fond": "var(--encre)"
+  },
+  "constats": [
+    "Vous avez des centaines de contacts clients qui dorment dans un fichier.",
+    "Votre newsletter part une fois par an, quand elle part.",
+    "Vos emails finissent en spam ou ne sont pas ouverts.",
+    "Vous aimeriez relancer vos anciens clients sans passer pour un vendeur."
+  ],
+  "avis": {
+    "auteur": "Esteban Brunet",
+    "extrait": "Je recommande à 100% l'agence Webo pour vos projets de communication !"
+  },
+  "fond": "var(--eclat)"
+}

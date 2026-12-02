@@ -1,0 +1,36 @@
+{
+  "ordre": 40,
+  "slug": "rotary-strasbourg-kleber",
+  "numero": "04",
+  "titre": "Rotary Club Strasbourg Kléber",
+  "client": "Rotary Club Strasbourg Kléber",
+  "presta": "Communication, photo, vidéo",
+  "categories": [
+    "photo-video",
+    "reseaux"
+  ],
+  "lieu": "Strasbourg",
+  "annee": "2026",
+  "teinte": "#EFE3CF",
+  "image": "src/assets/projets/rotary-groupe.jpg",
+  "alt": "Photo de groupe des membres du Rotary devant un hôtel particulier pour les 40 ans du club",
+  "description": "Communication, photo et vidéo pour le Rotary Club Strasbourg Kléber, dont la soirée de gala des 40 ans du club.",
+  "contexte": [
+    "Pour ses 40 ans, le Rotary Club Strasbourg Kléber a organisé une soirée de gala. Je couvre la communication du club, en photo et en vidéo, pour garder une trace de ces moments et les partager avec les membres et le public."
+  ],
+  "prestations": [
+    "Reportage photo du gala des 40 ans",
+    "Photo de groupe des membres et des invités",
+    "Contenus pour la communication du club"
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/projets/rotary-gala.jpg",
+      "alt": "Remise d’insigne entre deux membres du Rotary pendant le gala"
+    },
+    {
+      "src": "src/assets/projets/rotary-fanion.jpg",
+      "alt": "Fanion du Rotary Club Strasbourg Kléber sur une table de gala"
+    }
+  ]
+}

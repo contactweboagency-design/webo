@@ -1,0 +1,93 @@
+{
+  "ordre": 80,
+  "slug": "wheres-my-hip-hop",
+  "numero": "08",
+  "titre": "Where's My Hip Hop",
+  "client": "Soundworkerz",
+  "presta": "Photo et vidéo événementielles",
+  "categories": [
+    "photo-video"
+  ],
+  "lieu": "Toulouse, 2 éditions",
+  "annee": "2024 → 2025",
+  "teinte": "#FFD0C4",
+  "image": "src/assets/projets/hh2-battle.jpg",
+  "alt": "Battle de breakdance sur le damier, le public assis tout autour",
+  "lien": "https://whereismyhiphop.fr",
+  "lienLabel": "Voir le site de l’événement",
+  "reels": [
+    {
+      "label": "L'aftermovie de la 2e édition",
+      "id": "DKFUGOUJ50H"
+    }
+  ],
+  "posts": [
+    {
+      "label": "Le carrousel photo de la 2e édition",
+      "url": "https://www.instagram.com/p/DJ61cdcIcNT/"
+    }
+  ],
+  "seoTitle": "Where's My Hip Hop : photo et vidéo d'un festival hip-hop à Toulouse",
+  "description": "Reportage photo et aftermovie de Where's My Hip Hop, festival hip-hop de Soundworkerz à Toulouse : battles, open mic, DJ, graff et conférences.",
+  "contexte": [
+    "Where's My Hip Hop est un événement dédié à la culture hip-hop, organisé à Toulouse par l'association Soundworkerz. Pour la première édition, en 2024, l'organisation voulait un reportage photo du deuxième jour : l'ambiance, les artistes et le public.",
+    "Pour la deuxième édition, en mai 2025 sur le campus Ynov Toulouse, j'ai couvert les deux jours en photo et en vidéo : ateliers, battles de danse, open mic, DJ, graff et conférences. L'organisation a publié l'aftermovie et un carrousel de photos, et a mis toute la galerie à disposition des participants. Webo faisait aussi partie des partenaires de l'événement."
+  ],
+  "prestations": [
+    "Reportage photo sur deux jours : scène, battles, ateliers, public",
+    "Tournage et montage de l’aftermovie",
+    "Sélection et retouche de plus de 900 photos",
+    "Visuels prêts pour les réseaux et la communication"
+  ],
+  "objectifs": [
+    "Garder l'énergie de l'événement d'une édition à l'autre",
+    "Fournir des visuels et une vidéo pour les réseaux",
+    "Permettre à chaque participant de retrouver son passage"
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/projets/hh2-mc.jpg",
+      "alt": "MC en chemise violette et casquette, micro en main, devant le public"
+    },
+    {
+      "src": "src/assets/projets/hh2-break.jpg",
+      "alt": "Deux danseurs en plein mouvement au sol pendant un atelier breakdance"
+    },
+    {
+      "src": "src/assets/projets/hh2-cagoule.jpg",
+      "alt": "Rappeur cagoulé au micro pendant l’open mic"
+    },
+    {
+      "src": "src/assets/projets/hh2-platine.jpg",
+      "alt": "Mains sur une platine vinyle pendant l’atelier DJ"
+    },
+    {
+      "src": "src/assets/projets/hh2-public.jpg",
+      "alt": "Le public assis autour du cercle de danse"
+    },
+    {
+      "src": "src/assets/projets/hh2-danseur.jpg",
+      "alt": "Danseur en veste noire qui harangue le public"
+    },
+    {
+      "src": "src/assets/projets/hh2-applaudit.jpg",
+      "alt": "Une spectatrice applaudit, de profil"
+    },
+    {
+      "src": "src/assets/projets/hh2-freeze.jpg",
+      "alt": "Danseur en freeze, le jury debout derrière lui"
+    },
+    {
+      "src": "src/assets/projets/hh2-portrait.jpg",
+      "alt": "Portrait peint exposé sur un chevalet pendant le festival"
+    },
+    {
+      "src": "src/assets/projets/hiphop-graff.jpg",
+      "alt": "Graffeuse en train de peindre une fresque bleue et orange, 1re édition"
+    },
+    {
+      "src": "src/assets/projets/hiphop-danse.jpg",
+      "alt": "Danseur en sweat clair au milieu du cercle, 1re édition"
+    }
+  ]
+}

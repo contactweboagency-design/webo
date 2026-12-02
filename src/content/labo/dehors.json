@@ -1,0 +1,53 @@
+{
+  "ordre": 10,
+  "slug": "dehors",
+  "titre": "DEHORS",
+  "type": "App mobile, charte, réseaux",
+  "cadre": "Challenge ISCOM, 5e année",
+  "annee": "2026",
+  "fond": "#6499EF",
+  "texte": "var(--encre)",
+  "image": "src/assets/labo/dehors-cover.jpg",
+  "alt": "Trois écrans de l'app DEHORS (onboarding, sortie du soir, passeport) sur fond bleu, avec le logo",
+  "description": "DEHORS, concept d'app qui donne envie de sortir : charte graphique, logo, écrans d'app et campagne Instagram pour un jeu concours.",
+  "recit": [
+    {
+      "titre": "Le brief",
+      "texte": "Challenge de 5e année à l'ISCOM : imaginer une marque qui pousse les gens à sortir de chez eux et à découvrir ce qui se passe près d'eux."
+    },
+    {
+      "titre": "La recherche",
+      "texte": "Un ton direct et joueur, un rouge franc, une typo condensée qui crie un peu. Le logo a été décliné en quatre variantes avant de garder le marcheur."
+    },
+    {
+      "titre": "L'app",
+      "texte": "Sept écrans : onboarding, swipe des sorties, passeport à tamponner, notifications push et Live Activity. Le passeport transforme chaque sortie en petite victoire."
+    },
+    {
+      "titre": "Les réseaux",
+      "texte": "Posts et stories Instagram pour lancer un jeu concours : « Gagne ta place derrière la porte »."
+    }
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/labo/dehors-logo.png",
+      "alt": "Logo DEHORS en lettres rouges, avec un personnage qui marche"
+    },
+    {
+      "src": "src/assets/labo/dehors-onboarding.png",
+      "alt": "Écran d'onboarding de l'app DEHORS : choix d'un avatar et des centres d'intérêt"
+    },
+    {
+      "src": "src/assets/labo/dehors-swipe.png",
+      "alt": "Écran de swipe d'une sortie : courses de Noël"
+    },
+    {
+      "src": "src/assets/labo/dehors-passeport.png",
+      "alt": "Écran du passeport DEHORS avec les sorties tamponnées"
+    },
+    {
+      "src": "src/assets/labo/dehors-post.png",
+      "alt": "Post Instagram du jeu concours, une porte orange sur fond bleu"
+    }
+  ]
+}
