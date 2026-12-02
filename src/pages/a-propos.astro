@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Image from '../components/Img.astro';
 import Base from '../layouts/Base.astro';
 import { BOOKING_URL, SITE_URL, RESEAUX } from '../data/site';
 import coulisses from '../assets/projets/coulisses-luc.jpg';
@@ -51,7 +51,7 @@ const jsonld = {
 
   <section class="wrap duo">
     <figure class="photo">
-      <Image src={coulisses} alt="Luc Allain en train de photographier, vu d'en haut par le drone, l'appareil devant le visage" widths={[600, 1000, 1400]} sizes="(max-width: 860px) 92vw, 50vw" loading="eager" />
+      <Image src={coulisses} alt="Luc Allain en train de photographier, vu d'en haut par le drone, l'appareil devant le visage" widths={[600, 1000, 1400]} sizes="(max-width: 860px) 92vw, 50vw" cadre={4 / 5} loading="eager" />
       <figcaption>En repérage au camping d'Audinac. Oui, c'est le drone qui me photographie.</figcaption>
     </figure>
     <div class="prose">
@@ -81,7 +81,7 @@ const jsonld = {
     <div class="bande">
       {coulissesPhotos.map((c) => (
         <figure>
-          <Image src={c.src} alt={c.alt} widths={[400, 700]} sizes="(max-width: 560px) 92vw, (max-width: 980px) 46vw, 25vw" />
+          <Image src={c.src} alt={c.alt} widths={[400, 700]} sizes="(max-width: 560px) 92vw, (max-width: 980px) 46vw, 25vw" cadre={3 / 4} />
           <figcaption>{c.legende}</figcaption>
         </figure>
       ))}
@@ -135,7 +135,7 @@ const jsonld = {
   </section>
 
   <section class="wrap fin">
-    <Image src={drone} alt="Vue aérienne du camping d'Audinac et des montagnes ariégeoises" widths={[800, 1400, 1900]} sizes="100vw" class="large" />
+    <Image src={drone} alt="Vue aérienne du camping d'Audinac et des montagnes ariégeoises" widths={[800, 1400, 1900]} sizes="100vw" cadre={4 / 3} class="large" />
     <div class="appel">
       <p class="disp">On se parle ?</p>
       <a class="btn btn--sig" href={BOOKING_URL}>Réserver un appel de 30 min →</a>

@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Image from './Img.astro';
 import { projets } from '../data/projets';
 
 // Projets qui ont un mockup ordinateur, plus l'app Outsider.
@@ -17,7 +17,7 @@ const items = projets
       {[0, 1].map((copie) => items.map((it) => (
         <li aria-hidden={copie === 1 ? 'true' : undefined}>
           <a href={`/projets/${it.slug}`} tabindex={copie === 1 ? -1 : undefined}>
-            <Image src={it.img} alt={copie === 1 ? '' : it.alt} widths={[480, 800]} sizes="(max-width: 560px) 300px, 460px" />
+            <Image src={it.img} alt={copie === 1 ? '' : it.alt} widths={[480, 800]} sizes="(max-width: 560px) 300px, 460px" cadre={16 / 10} />
             <span class="nom disp">{it.titre}</span>
             <span class="presta">{it.presta}</span>
           </a>

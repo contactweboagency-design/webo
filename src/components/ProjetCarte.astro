@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Image from './Img.astro';
 import type { Projet } from '../data/projets';
 interface Props { p: Projet; ratio?: string; sizes?: string; style?: string; titre?: 'h2' | 'h3'; }
 const { p, ratio = '4 / 3', sizes = '(max-width: 760px) 92vw, 50vw', style = '', titre = 'h3' } = Astro.props;
@@ -12,9 +12,9 @@ const Tag = href ? 'a' : 'div';
 <Tag class:list={['carte', { inactive: !href }]} href={href} style={`--ar:${ratio};--teinte:${p.teinte};${style}`} data-cat={p.categories.join(' ')}>
   <div class="visuel">
     {p.image
-      ? <Image src={p.image} alt={p.alt ?? ''} widths={[600, 900, 1300]} sizes={sizes} />
+      ? <Image src={p.image} alt={p.alt ?? ''} sizes={sizes} cadre={rw / rh} />
       : p.mockup
-      ? <Image class="mockup" src={portrait ? p.mockup.port : p.mockup.land} alt={p.mockup.alt} widths={[600, 900, 1300, 1800]} sizes={sizes} />
+      ? <Image class="mockup" src={portrait ? p.mockup.port : p.mockup.land} alt={p.mockup.alt} sizes={sizes} cadre={rw / rh} />
       : p.site
       ? <div class="ecran"><span class="barre" aria-hidden="true"><i></i><i></i><i></i></span><Image src={p.site.src} alt={p.site.alt} widths={[400, 800]} sizes={sizes} /></div>
       : <div class="vide"><span class="disp">{p.titre}</span><span class="eyebrow">{p.statut ?? 'Capture du site à venir'}</span></div>}

@@ -1,0 +1,31 @@
+---
+// Image nette partout : génère des largeurs jusqu'à la taille d'origine (écrans Retina compris)
+// et, pour une image recadrée (object-fit: cover) dans un cadre plus étroit qu'elle,
+// agrandit `sizes` pour que le navigateur choisisse une version assez grande.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes?: string;
+  /** Proportions du cadre (largeur / hauteur) quand l'image est recadrée en cover. */
+  cadre?: number;
+  widths?: number[];
+  [key: string]: unknown;
+}
+const { src, alt, sizes = '100vw', cadre, widths: _w, ...rest } = Astro.props;
+const PALIERS = [360, 480, 640, 800, 960, 1200, 1440, 1600, 1920, 2400, 2880, 3200];
+const widths = [...PALIERS.filter((w) => w < src.width), src.width];
+const ratioImg = src.width / src.height;
+const facteur = cadre && ratioImg > cadre ? Math.round((ratioImg / cadre) * 100) / 100 : 1;
+const tailles = facteur === 1
+  ? sizes
+  : sizes.split(',').map((part) => {
+      const t = part.trim();
+      const i = t.lastIndexOf(' ');
+      const [cond, val] = i > 0 && t.startsWith('(') ? [t.slice(0, i), t.slice(i + 1)] : ['', t];
+      return `${cond ? cond + ' ' : ''}calc(${val} * ${facteur})`;
+    }).join(', ');
+---
+<Image src={src} alt={alt} widths={widths} sizes={tailles} quality={82} {...rest} />

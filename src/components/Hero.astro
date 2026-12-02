@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Image from './Img.astro';
 import Monogramme from './Monogramme.astro';
 import { BOOKING_URL } from '../data/site';
 import velo from '../assets/projets/audinac-velo.jpg';
@@ -29,15 +29,15 @@ import fanion from '../assets/projets/rotary-fanion.jpg';
   <div class="collage" aria-label="Aperçu de projets réalisés">
     <Monogramme height="100%" class="filigrane" />
     <figure class="carte c1">
-      <Image src={velo} alt="Vélos de randonneurs chargés devant une tente, sur un emplacement ombragé du camping d'Audinac" widths={[480, 800, 1100]} sizes="(max-width: 900px) 70vw, 34vw" loading="eager" fetchpriority="high" />
+      <Image src={velo} alt="Vélos de randonneurs chargés devant une tente, sur un emplacement ombragé du camping d'Audinac" widths={[480, 800, 1100]} sizes="(max-width: 900px) 70vw, 34vw" cadre={4 / 3} loading="eager" fetchpriority="high" />
       <figcaption><span>Photo · drone</span>Camping d'Audinac</figcaption>
     </figure>
     <figure class="carte c2">
-      <Image src={interview} alt="Médecin interviewé à son bureau pour la vidéo de la CPTS Erstein" widths={[360, 600]} sizes="(max-width: 900px) 45vw, 20vw" loading="eager" />
+      <Image src={interview} alt="Médecin interviewé à son bureau pour la vidéo de la CPTS Erstein" widths={[360, 600]} sizes="(max-width: 900px) 45vw, 20vw" cadre={4 / 5} loading="eager" />
       <figcaption><span>Vidéo</span>CPTS Erstein</figcaption>
     </figure>
     <figure class="carte c3">
-      <Image src={fanion} alt="Fanion du Rotary Club Strasbourg Kléber sur une table de gala" widths={[300, 500]} sizes="(max-width: 900px) 38vw, 15vw" loading="eager" />
+      <Image src={fanion} alt="Fanion du Rotary Club Strasbourg Kléber sur une table de gala" widths={[300, 500]} sizes="(max-width: 900px) 38vw, 15vw" cadre={3 / 4} loading="eager" />
       <figcaption><span>Photo</span>Rotary Kléber</figcaption>
     </figure>
     <div class="badge disp" aria-hidden="true"><span>Dispo<br />2027</span></div>

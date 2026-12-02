@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Image from '../../components/Img.astro';
 import Base from '../../layouts/Base.astro';
 import { labo, type Experience } from '../../data/labo';
 import { BOOKING_URL } from '../../data/site';
@@ -20,7 +20,7 @@ const suivant = labo[(i + 1) % labo.length];
       <p class="chapo">{l.description}</p>
     </header>
     <figure class="wrap couverture" style={`--fond:${l.fond}`}>
-      <Image src={l.image} alt={l.alt} widths={[800, 1300, 1900]} sizes="(max-width: 1360px) 100vw, 1360px" loading="eager" />
+      <Image src={l.image} alt={l.alt} widths={[800, 1300, 1900]} sizes="(max-width: 1360px) 100vw, 1360px" cadre={16 / 9} loading="eager" />
     </figure>
     {l.youtube && (
       <div class="wrap video">

@@ -59,6 +59,7 @@ import outScores from '../assets/projets/outsider-scores.png';
 import outPodium from '../assets/projets/outsider-podium.png';
 import outsiderApp from '../assets/projets/outsider-ecrans.jpg';
 import iscomClasseCmd from '../assets/projets/iscom-classe-cmd.jpg';
+import iscomCouverture from '../assets/projets/iscom-couverture.jpg';
 import iscomClasseEir from '../assets/projets/iscom-classe-eir.jpg';
 import iscomConference from '../assets/projets/iscom-conference.jpg';
 import iscomConference2 from '../assets/projets/iscom-conference-2.jpg';
@@ -352,8 +353,8 @@ export const projets: Projet[] = [
     lieu: 'Strasbourg',
     annee: '2025 → 2026',
     teinte: '#E4E0F5',
-    image: iscomClasseCmd,
-    alt: "Photo de classe d'une promotion de 5e année de l'ISCOM Strasbourg, assise sur fond noir et qui fait des cœurs avec les mains",
+    image: iscomCouverture,
+    alt: "Brochures « Start ISCOM. » aux couleurs vives posées sur une table du salon étudiant de l'ISCOM Strasbourg",
     seoTitle: "ISCOM Strasbourg : photo, vidéo et réseaux pour une école",
     description:
       "Ambassadeur de l'ISCOM Strasbourg : salon étudiant, 24h Créa, gala, conférence et photos de classe, en photo, en vidéo et pour les réseaux de l'école.",
@@ -383,6 +384,7 @@ export const projets: Projet[] = [
       { src: iscom24hAtelier, alt: "Une intervenante échange avec une étudiante pendant les 24h Créa" },
       { src: iscom24hPresentation, alt: 'Une intervenante échange avec les étudiants pendant les 24h Créa' },
       { src: iscomClasseEir, alt: "Photo de classe en plongée d'une promotion de l'ISCOM, serrée dans un escalier" },
+      { src: iscomClasseCmd, alt: "Photo de classe d'une promotion de 5e année de l'ISCOM Strasbourg, assise sur fond noir et qui fait des cœurs avec les mains" },
     ],
     reels: [
       { label: 'Les 24h Créa', id: 'Df9-NYin-eT' },

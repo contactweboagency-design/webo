@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Image from './Img.astro';
 import mkAudinac from '../assets/mockups/audinac-land.jpg';
 import post1 from '../assets/instagram/audinac-post-concerts.jpg';
 import post2 from '../assets/instagram/audinac-post-chalet-premium.jpg';
@@ -20,7 +20,7 @@ const loading = eager ? 'eager' : 'lazy';
 ---
 {type === 'site' && (
   <div class="sv v-site" style={style}>
-    <Image src={mkAudinac} alt="Le site du camping d'Audinac sur ordinateur et téléphone" widths={[500, 900, 1300]} sizes={sizes} loading={loading} />
+    <Image src={mkAudinac} alt="Le site du camping d'Audinac sur ordinateur et téléphone" sizes={sizes} cadre={1.2} loading={loading} />
   </div>
 )}
 {type === 'seo' && (
@@ -61,7 +61,7 @@ const loading = eager ? 'eager' : 'lazy';
 )}
 {type === 'images' && (
   <div class="sv v-images" style={style}>
-    <Image class="grand" src={drone} alt="Vue aérienne au drone du camping d'Audinac" widths={[500, 900, 1300]} sizes={sizes} loading={loading} />
+    <Image class="grand" src={drone} alt="Vue aérienne au drone du camping d'Audinac" sizes={sizes} cadre={1.2} loading={loading} />
     <Image class="petit" src={mc} alt="MC au micro, reportage à Where's My Hip Hop" widths={[300, 500]} sizes="200px" loading={loading} />
   </div>
 )}

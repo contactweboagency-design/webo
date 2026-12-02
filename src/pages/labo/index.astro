@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Image from '../../components/Img.astro';
 import Base from '../../layouts/Base.astro';
 import { labo } from '../../data/labo';
 ---
@@ -15,7 +15,7 @@ import { labo } from '../../data/labo';
     <section class="wrap grille" aria-label="Projets du Labo">
       {labo.map((l, i) => (
         <a class="carte" href={`/labo/${l.slug}`} style={`--fond:${l.fond};--texte:${l.texte}`}>
-          <div class="visuel"><Image class:list={[{ contain: l.contain }]} src={l.image} alt={l.alt} widths={[500, 900]} sizes="(max-width: 760px) 92vw, 33vw" /></div>
+          <div class="visuel"><Image class:list={[{ contain: l.contain }]} src={l.image} alt={l.alt} widths={[500, 900]} sizes="(max-width: 760px) 92vw, 33vw" cadre={4 / 3} /></div>
           <div class="bas">
             <span class="eyebrow">{l.type} · fictif</span>
             <h2 class="disp">{l.titre}</h2>
