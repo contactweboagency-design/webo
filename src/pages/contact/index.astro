@@ -33,9 +33,9 @@ import { offres } from '../../data/offres';
   </section>
 
   <section class="wrap bloc">
-    <form id="form-contact" data-email={EMAIL} name="contact" method="POST" action="/contact/merci" data-netlify="true" netlify-honeypot="site-web-bis" class="formulaire">
-      <input type="hidden" name="form-name" value="contact" />
-      <p class="cache"><label>Ne pas remplir <input name="site-web-bis" tabindex="-1" autocomplete="off" /></label></p>
+    <form id="form-contact" data-email={EMAIL} name="contact" method="POST" action="https://formspree.io/f/meagylll" class="formulaire">
+      <input type="hidden" name="_subject" value="Nouveau message depuis weboagency.fr" />
+      <p class="cache"><label>Ne pas remplir <input name="_gotcha" tabindex="-1" autocomplete="off" /></label></p>
 
       <fieldset>
         <legend>Vous avez besoin de…</legend>
@@ -75,7 +75,9 @@ import { offres } from '../../data/offres';
       <label class="champ">Parlez-moi du projet<textarea name="message" rows="6" required placeholder="Ce que vous faites, ce que vous voulez changer, ce qui vous bloque aujourd'hui."></textarea></label>
 
       <p class="rgpd">Vos réponses servent uniquement à vous recontacter. Voir les <a href="/mentions-legales">mentions légales</a>.</p>
+      <p class="statut" id="statut-form" role="status" aria-live="polite" hidden></p>
       <button class="btn btn--encre" type="submit">Envoyer →</button>
+      <a id="lien-merci" href="/contact/merci" hidden>Merci</a>
     </form>
     <aside class="cote">
       <div class="case">
@@ -103,19 +105,33 @@ import { offres } from '../../data/offres';
   </section>
 </Base>
 <script>
-  // Hors Netlify (GitHub Pages, aperçu), le formulaire ouvre la messagerie avec le message prêt à envoyer.
+  // Envoi par Formspree sans quitter la page, puis redirection vers la page de remerciement.
+  // Si l'envoi échoue (réseau, blocage), on ouvre la messagerie avec le message prêt à envoyer.
   const f = document.getElementById('form-contact') as HTMLFormElement | null;
-  if (f && !/netlify\.app$|weboagency\.fr$/.test(location.hostname)) {
-    f.addEventListener('submit', (e) => {
+  const statut = document.getElementById('statut-form');
+  const merci = document.getElementById('lien-merci') as HTMLAnchorElement | null;
+  if (f) {
+    f.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = f.querySelector('button[type=submit]') as HTMLButtonElement;
+      btn.disabled = true;
       const d = new FormData(f);
       const l = (k: string) => d.getAll(k).filter(Boolean).join(', ') || '—';
-      const corps = [`Nom : ${l('nom')}`, `Email : ${l('email')}`, `Activité : ${l('activite')}`, `Site : ${l('site')}`, `Besoin : ${l('besoin')}`, `Budget : ${l('budget')}`, `Délai : ${l('delai')}`, '', l('message')].join('\n');
-      location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Projet : ' + l('nom'))}&body=${encodeURIComponent(corps)}`;
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error('envoi refusé');
+        location.href = merci ? merci.href : '/contact/merci';
+      } catch {
+        const corps = [`Nom : ${l('nom')}`, `Email : ${l('email')}`, `Activité : ${l('activite')}`, `Site : ${l('site')}`, `Besoin : ${l('besoin')}`, `Budget : ${l('budget')}`, `Délai : ${l('delai')}`, '', l('message')].join('\n');
+        if (statut) { statut.hidden = false; statut.textContent = "L'envoi n'a pas abouti. Votre messagerie va s'ouvrir avec le message prêt à envoyer."; }
+        btn.disabled = false;
+        location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Projet : ' + l('nom'))}&body=${encodeURIComponent(corps)}`;
+      }
     });
   }
 </script>
 <style>
+  .statut { margin: 0; font-weight: 600; }
   .moyens { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; padding-bottom: 56px; }
   .moyen { border: 3px solid var(--encre); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; min-width: 0; transition: transform .2s; }
   .moyen:hover { transform: translateY(-3px); }
