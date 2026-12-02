@@ -47,6 +47,18 @@
     "Je suis parti de l'existant pour garder les repères des clients : le vert Soriavie, le logo, la navigation. Les pages produit mettent en avant les ingrédients, les avis et les produits associés.",
     "Pour l'espace client, chaque écran répond à une question simple : où en est ma commande, combien de points j'ai, comment parrainer un proche. Les professionnels retrouvent en plus leurs prescriptions et leurs versements."
   ],
+  "avantApres": {
+    "avant": {
+      "src": "src/assets/projets/soriavie-avant-points.jpg",
+      "alt": "Avant : la page « Mes points » de l'espace client actuel, une liste de liens et des blocs de chiffres en anglais"
+    },
+    "apres": {
+      "src": "src/assets/projets/soriavie-apres-points.jpg",
+      "alt": "Après : la maquette « Points & récompenses », solde mis en avant, bons de réduction et dernières activités"
+    },
+    "labelApres": "Après (maquette)",
+    "legende": "L'espace client, page « Points & récompenses » : la version en ligne aujourd'hui, et la refonte proposée. Glissez pour comparer."
+  },
   "galerie": [
     {
       "src": "src/assets/projets/soriavie-espace-accueil.jpg",
