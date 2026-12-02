@@ -13,6 +13,15 @@ import Monogramme from '../components/Monogramme.astro';
       <a class="btn btn--ghost" href="/blog">Journal</a>
     </div>
   </section>
+  <script is:inline>
+    // Anciennes URLs Webflow sans équivalent exact : on renvoie vers la bonne rubrique.
+    (function () {
+      var p = location.pathname.replace(/^\/webo/, '');
+      var base = location.pathname.indexOf('/webo/') === 0 ? '/webo' : '';
+      if (/^\/work\//.test(p)) location.replace(base + '/projets');
+      else if (/^\/blog-categories\//.test(p)) location.replace(base + '/blog');
+    })();
+  </script>
 </Base>
 <style>
   .perdu { padding-top: 64px; padding-bottom: 160px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }

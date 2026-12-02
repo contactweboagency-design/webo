@@ -34,6 +34,7 @@ for rel in pages:
   if REMPLACER_VIDEOS: s=re.sub(r'<iframe[^>]*\ssrc="([^"]+)"[^>]*>\s*</iframe>',vid,s)
   def fix(u): return pre+target(u)
   s=re.sub(r'(\s(?:href|src|action|poster|content)=")(/(?!/)[^"]*)"',lambda m:m.group(1)+fix(m.group(2))+'"',s)
+  s=re.sub(r'(content="\d+;url=)(/(?!/)[^"]*)"',lambda m:m.group(1)+fix(m.group(2))+'"',s)
   s=re.sub(r'(\ssrcset=")([^"]+)"',lambda m:m.group(1)+', '.join(((pre+x.strip()[1:]) if x.strip().startswith('/') and not x.strip().startswith('//') else x.strip()) for x in m.group(2).split(','))+'"',s)
   s=re.sub(r'url\((["\']?)/(?!/)',lambda m:'url('+m.group(1)+pre,s)
   open(fp,'w',encoding='utf-8').write(s)

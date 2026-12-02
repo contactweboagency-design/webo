@@ -153,7 +153,7 @@ export const projets: Projet[] = [
     seoTitle: "Création de site internet pour camping : Camping Parc d'Audinac les Bains",
     description:
       "Création de site internet pour camping en Ariège : refonte du site du Camping Parc d'Audinac les Bains, réservation en ligne, SEO, photo, vidéo, drone, réseaux et newsletters.",
-    chiffre: { valeur: '+25 %', label: "de chiffre d'affaires, porté par les réservations en direct sur le site" },
+    chiffre: { valeur: '+25 %', label: "de chiffre d'affaires, porté par les réservations en direct (source : CRM du camping)" },
     contexte: [
       "Camping 4 étoiles au cœur des Pyrénées ariégeoises, le Parc d'Audinac les Bains voulait une présence en ligne à la hauteur de son ambiance et de son cadre.",
       "Depuis 2024, je gère toute sa communication : le site, les photos, la vidéo, le drone, les réseaux sociaux et les newsletters. Un seul interlocuteur, une seule ligne visuelle sur tous les supports.",
