@@ -4,7 +4,7 @@
   "numero": "12",
   "titre": "Soriavie",
   "client": "Soriavie, phytothérapie",
-  "presta": "Maquette e-commerce, charte, vidéo",
+  "presta": "Refonte de l'interface du site e-commerce et de l'espace client",
   "categories": [
     "web",
     "photo-video"
@@ -12,7 +12,61 @@
   "lieu": "France",
   "annee": "2026",
   "teinte": "#DDF2E3",
-  "statut": "Étude de cas à venir",
-  "sansPage": true,
-  "description": "Maquettes e-commerce, charte graphique et vidéo grand public pour Soriavie, distributeur de phytothérapie."
+  "statut": "En cours",
+  "description": "Refonte de l'interface du site e-commerce Soriavie, distributeur de phytothérapie Soria Natural en France : maquettes Figma du site, des pages produit et d'un nouvel espace client.",
+  "lien": "https://soriavie.fr",
+  "lienLabel": "Voir le site",
+  "site": {
+    "src": "src/assets/sites/soriavie.jpg",
+    "alt": "Page d'accueil du site Soriavie : « L'hiver arrive, vos défenses aussi »",
+    "url": "soriavie.fr"
+  },
+  "mockup": {
+    "land": "src/assets/mockups/soriavie-land.jpg",
+    "port": "src/assets/mockups/soriavie-port.jpg",
+    "alt": "Le site Soriavie sur ordinateur et sur téléphone"
+  },
+  "seoTitle": "Refonte UI d'un site e-commerce de phytothérapie : Soriavie",
+  "contexte": [
+    "Soriavie est le distributeur officiel en France du laboratoire espagnol Soria Natural : compléments alimentaires et phytothérapie, vendus en ligne aux particuliers et aux professionnels de santé.",
+    "La boutique en ligne avait besoin d'une interface plus claire et plus rassurante, et l'espace client d'une vraie refonte : commandes, points de fidélité, parrainage et outils pour les praticiens."
+  ],
+  "prestations": [
+    "Maquettes Figma de la page d'accueil et des pages produit, sur ordinateur et sur mobile",
+    "Page du Club Soriavie : programme de fidélité et parrainage",
+    "Refonte de l'espace client : 14 écrans desktop, parcours particulier et professionnel",
+    "États et composants : confirmations, bons de réduction, factures, prescriptions"
+  ],
+  "objectifs": [
+    "Rendre la boutique plus claire et plus rassurante",
+    "Mettre en avant les produits et les offres du moment",
+    "Faire de l'espace client un vrai outil de fidélisation",
+    "Donner aux praticiens un espace pour leurs prescriptions"
+  ],
+  "approche": [
+    "Je suis parti de l'existant pour garder les repères des clients : le vert Soriavie, le logo, la navigation. Les pages produit mettent en avant les ingrédients, les avis et les produits associés.",
+    "Pour l'espace client, chaque écran répond à une question simple : où en est ma commande, combien de points j'ai, comment parrainer un proche. Les professionnels retrouvent en plus leurs prescriptions et leurs versements."
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/projets/soriavie-espace-accueil.jpg",
+      "alt": "Maquette de l'espace client : vue d'ensemble avec la dernière commande et les points disponibles",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-espace-commandes.jpg",
+      "alt": "Maquette de l'espace client : la liste des commandes avec filtres et statuts",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-espace-points.jpg",
+      "alt": "Maquette de l'espace client : points et récompenses, bons de réduction et dernières activités",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-espace-prescriptions.jpg",
+      "alt": "Maquette de l'espace professionnel : les prescriptions envoyées aux clients",
+      "entier": true
+    }
+  ]
 }
