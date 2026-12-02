@@ -2,12 +2,12 @@
 import { services } from '../data/site';
 import ServiceVisuel from './ServiceVisuel.astro';
 
-const [site, seo, reseaux, images] = services;
+const [site, seo, reseaux, images, app] = services;
 ---
 <section id="offres" class="wrap offres" aria-labelledby="offres-titre">
   <div class="tete">
     <h2 id="offres-titre" class="disp">Ce que je fais</h2>
-    <p>Quatre métiers, un seul interlocuteur. Vous pouvez me confier l'un ou l'autre, ou tout, et tout se tient.</p>
+    <p>Cinq métiers, un seul interlocuteur. Vous pouvez me confier l'un ou l'autre, ou tout, et tout se tient.</p>
   </div>
 
   <div class="grille">
@@ -50,6 +50,16 @@ const [site, seo, reseaux, images] = services;
         <span class="go">Voir l'offre et les tarifs →</span>
       </div>
     </a>
+
+    <a class="carte large" href={app.href}>
+      <div class="visuel"><ServiceVisuel type="app" fond="var(--grad)" /></div>
+      <div class="txt">
+        <span class="num">05</span>
+        <h3 class="disp">{app.titre}</h3>
+        <p>{app.texte}</p>
+        <span class="go">Voir l'offre →</span>
+      </div>
+    </a>
   </div>
 </section>
 <style>
@@ -69,6 +79,10 @@ const [site, seo, reseaux, images] = services;
   .txt p { color: var(--encre-2); font-size: 17px; }
   .go { font-weight: 700; margin-top: 8px; transition: color .2s; }
 
+  .carte.large { grid-column: 1 / -1; flex-direction: row; }
+  .carte.large .visuel { flex: 1 1 55%; aspect-ratio: auto; min-height: 340px; border-bottom: 0; border-right: 3px solid var(--encre); }
+  .carte.large .txt { flex: 1 1 45%; align-content: center; }
+  @media (max-width: 860px) { .carte.large { flex-direction: column; } .carte.large .visuel { aspect-ratio: 16 / 10; min-height: 0; border-right: 0; border-bottom: 3px solid var(--encre); } }
   @media (max-width: 860px) { .grille { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .txt { padding: 20px; } .visuel { aspect-ratio: 4 / 3.4; } }
 </style>

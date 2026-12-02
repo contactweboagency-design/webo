@@ -15,7 +15,7 @@ const nbProjets = projets.filter((p) => !p.sansPage).length;
 const reperes = [
   { valeur: String(nbProjets), label: 'projets clients à voir sur le site' },
   { valeur: note.valeur, label: `sur Google, ${note.total} avis sur ${note.total} à 5 étoiles` },
-  { valeur: '4', label: 'métiers réunis : site, SEO, réseaux, images' },
+  { valeur: '5', label: 'métiers réunis : site, SEO, réseaux, images, applications' },
   { valeur: '0', label: 'intermédiaire entre vous et moi' },
 ];
 const coulissesPhotos = [
@@ -122,12 +122,13 @@ const jsonld = {
 
   <section class="metiers" aria-labelledby="m-t">
     <div class="wrap interieur">
-      <h2 id="m-t" class="disp">4 métiers, 1 interlocuteur</h2>
+      <h2 id="m-t" class="disp">5 métiers, 1 interlocuteur</h2>
       <ul>
         <li><a href="/site-wordpress"><span class="disp">Site web</span></a></li>
         <li><a href="/services-audit-seo"><span class="disp">SEO</span></a></li>
         <li><a href="/agence-social-media-a-strasbourg"><span class="disp">Réseaux et mailing</span></a></li>
         <li><a href="/photo-video-drone"><span class="disp">Photo, vidéo, drone</span></a></li>
+        <li><a href="/creation-application-mobile"><span class="disp">Application mobile</span></a></li>
       </ul>
     </div>
   </section>
