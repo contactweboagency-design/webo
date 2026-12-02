@@ -11,6 +11,15 @@ import rotaryFanion from '../assets/projets/rotary-fanion.jpg';
 import camConference from '../assets/projets/cam-conference.jpg';
 import camIntervenant from '../assets/projets/cam-intervenant.jpg';
 import camTableRonde from '../assets/projets/cam-table-ronde.jpg';
+import odoCouverture from '../assets/projets/odonata-couverture.jpg';
+import odoPilote from '../assets/projets/odonata-pilote-flotte.jpg';
+import odoAntenne from '../assets/projets/odonata-antenne-gnss.jpg';
+import odoPreparation from '../assets/projets/odonata-preparation-drone.jpg';
+import odoPlan from '../assets/projets/odonata-plan-de-vol.jpg';
+import odoSoleil from '../assets/projets/odonata-coucher-soleil.jpg';
+import odoCiel from '../assets/projets/odonata-drones-ciel.jpg';
+import odoDecollage from '../assets/projets/odonata-decollage-nuit.jpg';
+import odoViolet from '../assets/projets/odonata-nuit-violet.jpg';
 import odonataDrone from '../assets/projets/odonata-drone.jpg';
 import odonataTournage from '../assets/projets/odonata-tournage.jpg';
 import hiphopGraff from '../assets/projets/hiphop-graff.jpg';
@@ -383,8 +392,8 @@ export const projets: Projet[] = [
     lieu: 'Toulouse',
     annee: '2025',
     teinte: '#D7F7D0',
-    image: odonataDrone,
-    alt: 'Drone lumineux vert posé sur la piste avant un test de vol de nuit',
+    image: odoCouverture,
+    alt: 'Un membre de l’équipe Odonata en gilet jaune tient un drone lumineux vert, de nuit, au milieu de la piste de test',
     youtube: '3qvEoh0qgfk',
     lien: 'https://odonata.show',
     lienLabel: 'Voir le site d’Odonata',
@@ -407,7 +416,18 @@ export const projets: Projet[] = [
     approche: [
       "Avant de déclencher, j'ai pris le temps de comprendre comment fonctionne un drone show : la programmation des trajectoires, la logique des formations, les contraintes des tests. Ça permet d'anticiper le bon moment et le bon angle, et de raconter la vision d'Odonata plutôt que de simplement la filmer.",
     ],
-    galerie: [{ src: odonataTournage, alt: 'Flotte de drones allumés en vert dans un champ, à la tombée de la nuit' }],
+    galerie: [
+      { src: odonataTournage, alt: 'Flotte de drones allumés en vert dans un champ, à la tombée de la nuit' },
+      { src: odonataDrone, alt: 'Drone lumineux vert posé sur la piste avant un test de vol de nuit' },
+      { src: odoPilote, alt: 'Un pilote Odonata en gilet jaune, à côté d’une pile de drones empilés', pos: 'center 20%' },
+      { src: odoAntenne, alt: 'Installation de l’antenne GNSS sur son mât avant le vol', pos: 'center 30%' },
+      { src: odoPreparation, alt: 'Préparation d’un drone posé sur son tapis, dans un champ', pos: 'center 55%' },
+      { src: odoPlan, alt: 'Plan de vol des drones affiché sur un ordinateur portable', pos: 'center 40%' },
+      { src: odoSoleil, alt: 'Silhouette d’un membre de l’équipe face au coucher de soleil' },
+      { src: odoCiel, alt: 'Drones en formation dans le ciel bleu du crépuscule', pos: 'center 45%' },
+      { src: odoDecollage, alt: 'Drones lumineux alignés au sol, de nuit, avant le décollage', pos: 'center 70%' },
+      { src: odoViolet, alt: 'Drones éclairés en violet au sol, de nuit', pos: 'center 60%' },
+    ],
   },
   {
     slug: 'groupe-cam',

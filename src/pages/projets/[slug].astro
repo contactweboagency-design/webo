@@ -179,7 +179,7 @@ const jsonld = [
       <section class="wrap galerie" aria-label="Galerie">
         {p.galerie.map((g, i) => (
           <figure class:list={[{ large: i === 0 && p.galerie!.length % 2 === 1 }]}>
-            <Image src={g.src} alt={g.alt} widths={[600, 1000, 1500]} sizes="(max-width: 760px) 92vw, 50vw" />
+            <Image src={g.src} alt={g.alt} widths={[600, 1000, 1500]} sizes="(max-width: 760px) 92vw, 50vw" style={g.pos ? `object-position: ${g.pos}` : undefined} />
           </figure>
         ))}
       </section>
