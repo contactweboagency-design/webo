@@ -163,6 +163,18 @@ const jsonld = [
       </section>
     )}
 
+    {p.ecrans && p.ecrans.map((e, k) => (
+      <section class="wrap ecrans" aria-labelledby={`titre-ecrans-${k}`}>
+        <div class="ecrans-tete">
+          <h2 class="disp" id={`titre-ecrans-${k}`}>{e.titre}</h2>
+          {e.texte && <p>{e.texte}</p>}
+        </div>
+        <ul class="ecrans-piste">
+          {e.images.map((im) => <li><Image src={im.src} alt={im.alt} widths={[393]} sizes="240px" /></li>)}
+        </ul>
+      </section>
+    ))}
+
     {p.galerie && p.galerie.length > 0 && (
       <section class="wrap galerie" aria-label="Galerie">
         {p.galerie.map((g, i) => (
@@ -244,6 +256,13 @@ const jsonld = [
   .chiffre strong { font-size: clamp(64px, 7vw, 104px); }
   .chiffre span { font-weight: 600; }
   .prose h2:first-child { margin-top: 0; }
+  .ecrans { padding-top: 56px; display: flex; flex-direction: column; gap: 20px; }
+  .ecrans-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; }
+  .ecrans-tete h2 { margin: 0; font-size: clamp(36px, 4.4vw, 60px); }
+  .ecrans-tete p { margin: 0; max-width: 52ch; color: var(--encre-2); }
+  .ecrans-piste { list-style: none; margin: 0; padding: 0 0 16px; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; min-width: 0; }
+  .ecrans-piste li { flex: 0 0 auto; width: clamp(180px, 22vw, 240px); scroll-snap-align: start; }
+  .ecrans-piste img { width: 100%; height: auto; display: block; border: 3px solid var(--encre); border-radius: 28px; box-shadow: 6px 6px 0 var(--encre); }
   .galerie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .galerie figure { margin: 0; }
   .galerie .large { grid-column: span 2; }

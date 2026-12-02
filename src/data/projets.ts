@@ -25,6 +25,19 @@ import hh2Break from '../assets/projets/hh2-break.jpg';
 import hh2Cagoule from '../assets/projets/hh2-cagoule.jpg';
 import hh2Portrait from '../assets/projets/hh2-portrait.jpg';
 import outsiderMockup from '../assets/projets/outsider-mockup.jpg';
+import outBienvenue from '../assets/projets/outsider-bienvenue.png';
+import outRoles from '../assets/projets/outsider-roles.png';
+import outRegleOr from '../assets/projets/outsider-regle-or.png';
+import outFin from '../assets/projets/outsider-fin.png';
+import outTirage from '../assets/projets/outsider-tirage.png';
+import outYeux from '../assets/projets/outsider-yeux.png';
+import outRevelation from '../assets/projets/outsider-revelation.png';
+import outRevenez from '../assets/projets/outsider-revenez.png';
+import outBuzz from '../assets/projets/outsider-buzz.png';
+import outProposition from '../assets/projets/outsider-proposition.png';
+import outVictoire from '../assets/projets/outsider-victoire.png';
+import outScores from '../assets/projets/outsider-scores.png';
+import outPodium from '../assets/projets/outsider-podium.png';
 import outsiderApp from '../assets/projets/outsider-app.jpg';
 import iscomClasseCmd from '../assets/projets/iscom-classe-cmd.jpg';
 import iscomClasseEir from '../assets/projets/iscom-classe-eir.jpg';
@@ -117,6 +130,8 @@ export interface Projet {
   resultats?: { titre: string; intro: string; chiffres: { valeur: string; label: string }[]; source: string };
   /** Contenus créés pour Instagram : réels intégrés et visuels (posts, stories). */
   instagram?: { compte: string; reels: { label: string; id: string }[]; visuels: Visuel[] };
+  /** Écrans d'app, affichés en rangées de téléphones. */
+  ecrans?: { titre: string; texte?: string; images: Visuel[] }[];
 }
 
 export const projets: Projet[] = [
@@ -457,20 +472,68 @@ export const projets: Projet[] = [
     numero: '09',
     titre: 'Outsider',
     client: 'Projet maison',
-    presta: 'App mobile : design et développement',
+    presta: 'App mobile : concept, design, développement, lancement',
     categories: ['web'],
     lieu: 'iPhone et Android',
-    annee: '2025',
+    annee: '2025 → 2026',
     teinte: '#E4E4E4',
+    statut: 'En bêta',
     image: outsiderMockup,
     alt: 'iPhone posé sur un socle en béton, logo Outsider à l’écran',
     lien: 'https://outsider-app.com',
     lienLabel: 'Voir le site de l’app',
-    description: 'Outsider, jeu de soirée pour iPhone et Android, conçu, développé et lancé par Webo.',
+    seoTitle: 'Outsider, la règle d’or : jeu de société sur mobile conçu par Webo',
+    description: 'Outsider, un jeu de société sur téléphone de 3 à 20 joueurs : concept, charte, maquettes Figma, app Flutter, site et lancement, réalisés par Webo.',
     contexte: [
-      "Outsider est un jeu de soirée pour iPhone et Android, que j'ai conçu, développé et publié. Un projet produit de bout en bout : idée, design, développement, publication sur les stores.",
+      "Outsider : la règle d'or est un jeu de société sur téléphone, de 3 à 20 joueurs, où il faut deviner la règle que tout le monde connaît… sauf toi.",
+      "À chaque manche, l'app désigne au hasard les outsiders (un ou plusieurs) et les initiés. Les initiés découvrent en secret la règle d'or du moment, par exemple « claquer des doigts chaque fois qu'on te parle ». Les outsiders ne la connaissent pas : ils observent, discutent, testent et proposent autant d'idées qu'ils veulent pour la trouver avant la fin du temps.",
+      "Une manche dure 5 minutes, avec un indice automatique à 01:40. Les rôles sont tirés au sort à chaque fois, donc personne n'a deux fois la même situation. Seuls les outsiders marquent, ce qui évite la triche des initiés : si la règle est trouvée, tous les outsiders marquent, sinon personne. L'app garde le score de chaque joueur, des profils locaux, les amis déjà rencontrés en jeu et des statistiques.",
     ],
-    prestations: ['Design de l’interface', 'Développement de l’app', 'Publication sur l’App Store et Google Play'],
+    prestations: [
+      'Concept et règles du jeu',
+      'Direction artistique et charte graphique',
+      'Maquettes Figma',
+      'Application Flutter iOS et Android',
+      'Publication TestFlight et Google Play',
+      'Site web',
+      'E-mailing Brevo',
+      'Lancement des réseaux : LinkedIn, Instagram, TikTok, Facebook, YouTube',
+    ],
+    approche: [
+      "Un seul téléphone suffit : le jeu est pensé pour les soirées chill entre amis et en famille. Le ton est convivial et fun, avec deux mascottes, l'outsider et l'initié, aux expressions variées.",
+      "J'ai créé une charte complète : logo, typographie Josefin Sans, palette, icônes, composants et écrans. 81 règles d'or sont prévues au lancement, sans alcool et pour tous les publics. Des packs de règles et de nouveaux modes, comme des rôles spéciaux pour les initiés, suivront.",
+    ],
+    resultats: {
+      titre: 'Le jeu en bref',
+      intro: "Outsider est en bêta. Pas de limite de manches : on joue jusqu'à ce que le groupe s'arrête.",
+      chiffres: [
+        { valeur: '3 à 20', label: 'joueurs autour d’un seul téléphone' },
+        { valeur: '5 min', label: 'par manche, avec un indice automatique à 01:40' },
+        { valeur: '81', label: 'règles d’or au lancement, pour tous les publics' },
+      ],
+      source: 'Maquettes et contenus de la version bêta.',
+    },
+    ecrans: [
+      { titre: 'Le tutoriel', texte: 'Quatre écrans pour comprendre le jeu, chacun dans une couleur de la charte.', images: [
+        { src: outBienvenue, alt: "Écran Bienvenue du tutoriel d'Outsider" },
+        { src: outRoles, alt: 'Écran Les rôles : initié contre outsider' },
+        { src: outRegleOr, alt: "Écran La règle d'or" },
+        { src: outFin, alt: 'Écran Fin de partie avec le bouton BUZZ' }
+      ] },
+      { titre: 'Une manche', texte: 'Du tirage au sort au résultat : l’app guide le groupe à chaque étape.', images: [
+        { src: outTirage, alt: "Tirage de l'outsider de la manche" },
+        { src: outYeux, alt: 'Outsiders, fermez les yeux' },
+        { src: outRevelation, alt: "Révélation de la règle d'or aux initiés" },
+        { src: outRevenez, alt: 'Outsiders, revenez : compte à rebours' },
+        { src: outBuzz, alt: 'Partie en cours avec le chrono et le bouton BUZZ' },
+        { src: outProposition, alt: "Pop-up : l'outsider propose une règle" },
+        { src: outVictoire, alt: 'Les outsiders gagnent la manche' }
+      ] },
+      { titre: 'Scores et fin de partie', images: [
+        { src: outScores, alt: 'Tableau des scores de la manche' },
+        { src: outPodium, alt: 'Podium de fin de partie' }
+      ] },
+    ],
     galerie: [{ src: outsiderApp, alt: 'Main tenant un téléphone affichant une partie d’Outsider' }],
   },
   {
