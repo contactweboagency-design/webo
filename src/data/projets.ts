@@ -24,7 +24,7 @@ import hh2Platine from '../assets/projets/hh2-platine.jpg';
 import hh2Break from '../assets/projets/hh2-break.jpg';
 import hh2Cagoule from '../assets/projets/hh2-cagoule.jpg';
 import hh2Portrait from '../assets/projets/hh2-portrait.jpg';
-import outsiderMockup from '../assets/projets/outsider-mockup.jpg';
+import outsiderMockup from '../assets/projets/outsider-cover.jpg';
 import outBienvenue from '../assets/projets/outsider-bienvenue.png';
 import outRoles from '../assets/projets/outsider-roles.png';
 import outRegleOr from '../assets/projets/outsider-regle-or.png';
@@ -38,7 +38,7 @@ import outProposition from '../assets/projets/outsider-proposition.png';
 import outVictoire from '../assets/projets/outsider-victoire.png';
 import outScores from '../assets/projets/outsider-scores.png';
 import outPodium from '../assets/projets/outsider-podium.png';
-import outsiderApp from '../assets/projets/outsider-app.jpg';
+import outsiderApp from '../assets/projets/outsider-ecrans.jpg';
 import iscomClasseCmd from '../assets/projets/iscom-classe-cmd.jpg';
 import iscomClasseEir from '../assets/projets/iscom-classe-eir.jpg';
 import iscomConference from '../assets/projets/iscom-conference.jpg';
@@ -479,7 +479,7 @@ export const projets: Projet[] = [
     teinte: '#E4E4E4',
     statut: 'En bêta',
     image: outsiderMockup,
-    alt: 'iPhone posé sur un socle en béton, logo Outsider à l’écran',
+    alt: 'Trois écrans de l’app Outsider : les rôles, le bouton BUZZ et le podium',
     lien: 'https://outsider-app.com',
     lienLabel: 'Voir le site de l’app',
     seoTitle: 'Outsider, la règle d’or : jeu de société sur mobile conçu par Webo',
@@ -534,7 +534,7 @@ export const projets: Projet[] = [
         { src: outPodium, alt: 'Podium de fin de partie' }
       ] },
     ],
-    galerie: [{ src: outsiderApp, alt: 'Main tenant un téléphone affichant une partie d’Outsider' }],
+    galerie: [{ src: outsiderApp, alt: 'Cinq écrans d’une manche d’Outsider, du tirage aux scores' }],
   },
   {
     slug: 'aero-osteo',

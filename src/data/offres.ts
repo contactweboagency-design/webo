@@ -30,6 +30,8 @@ export interface Offre {
   engagements?: { titre: string; texte: string }[];
   /** Défilé des sites réalisés sous l'en-tête (remplace la section Exemples). */
   sitesDefile?: boolean;
+  /** Concepts du Labo à montrer en plus des exemples (slugs de data/labo.ts). */
+  labo?: string[];
   /** Délai indicatif, affiché sous les étapes. */
   delai?: string;
   /** Formules à prix de départ (HT). */
@@ -368,6 +370,7 @@ export const offres: Offre[] = [
     ],
     livrables: ['Maquettes Figma de tous les écrans', "Charte graphique de l'app", 'Application iPhone et Android', 'Publication sur l’App Store et Google Play', 'Accompagnement au lancement : site, emailing, réseaux'],
     projets: ['outsider'],
+    labo: ['dehors', 'volte'],
     faq: [
       { q: 'iPhone ou Android ?', r: 'Les deux. Je développe avec Flutter, qui permet une seule base de code pour iOS et Android.' },
       { q: 'Combien coûte une application ?', r: "Ça dépend du nombre d'écrans et des fonctions (comptes, paiement, notifications…). Après l'appel de 30 min, vous recevez un devis détaillé." },
