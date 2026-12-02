@@ -27,4 +27,5 @@ export const services = [
   { titre: 'Réseaux et mailing', texte: 'Une présence régulière et des campagnes qui gardent le lien.', href: '/agence-social-media-a-strasbourg' },
   { titre: 'Photo, vidéo, drone', texte: 'Les images qui font vivre votre site, vos réseaux et votre fiche Google.', href: '/photo-video-drone' },
   { titre: 'Application mobile', texte: 'Du concept aux stores : votre app pour iPhone et Android, puis son lancement.', href: '/creation-application-mobile' },
+  { titre: 'Charte graphique', texte: 'Logo, couleurs, typos : une image claire, prête pour le site, les réseaux et le print.', href: '/creation-charte-graphique' },
 ];

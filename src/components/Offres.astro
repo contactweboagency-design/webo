@@ -2,12 +2,12 @@
 import { services } from '../data/site';
 import ServiceVisuel from './ServiceVisuel.astro';
 
-const [site, seo, reseaux, images, app] = services;
+const [site, seo, reseaux, images, app, charte] = services;
 ---
 <section id="offres" class="wrap offres" aria-labelledby="offres-titre">
   <div class="tete">
     <h2 id="offres-titre" class="disp">Ce que je fais</h2>
-    <p>Cinq métiers, un seul interlocuteur. Vous pouvez me confier l'un ou l'autre, ou tout, et tout se tient.</p>
+    <p>Six métiers, un seul interlocuteur. Vous pouvez me confier l'un ou l'autre, ou tout, et tout se tient.</p>
   </div>
 
   <div class="grille">
@@ -51,12 +51,22 @@ const [site, seo, reseaux, images, app] = services;
       </div>
     </a>
 
-    <a class="carte large" href={app.href}>
+    <a class="carte" href={app.href}>
       <div class="visuel"><ServiceVisuel type="app" fond="var(--grad)" /></div>
       <div class="txt">
         <span class="num">05</span>
         <h3 class="disp">{app.titre}</h3>
         <p>{app.texte}</p>
+        <span class="go">Voir l'offre →</span>
+      </div>
+    </a>
+
+    <a class="carte" href={charte.href}>
+      <div class="visuel"><ServiceVisuel type="charte" /></div>
+      <div class="txt">
+        <span class="num">06</span>
+        <h3 class="disp">{charte.titre}</h3>
+        <p>{charte.texte}</p>
         <span class="go">Voir l'offre →</span>
       </div>
     </a>

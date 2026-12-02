@@ -1,6 +1,14 @@
 import type { ImageMetadata } from 'astro';
 import katiaConference from '../assets/projets/katia-conference.jpg';
 import katiaCarte from '../assets/projets/katia-carte.jpg';
+import alAvant from '../assets/projets/anne-lise-avant.jpg';
+import alApres from '../assets/projets/anne-lise-apres.jpg';
+import alConfiance from '../assets/projets/anne-lise-confiance.jpg';
+import alConsult from '../assets/projets/anne-lise-consultations.jpg';
+import alLivre from '../assets/projets/anne-lise-livre.jpg';
+import alCharte from '../assets/projets/anne-lise-charte-couverture.jpg';
+import alResume from '../assets/projets/anne-lise-charte-resume.jpg';
+import alLogos from '../assets/projets/anne-lise-charte-logos.jpg';
 import cptsCouverture from '../assets/projets/cpts-couverture.jpg';
 import cptsInterview from '../assets/projets/cpts-interview.jpg';
 import cptsInterview2 from '../assets/projets/cpts-interview-2.jpg';
@@ -140,6 +148,8 @@ export interface Projet {
   resultats?: { titre: string; intro: string; chiffres: { valeur: string; label: string }[]; source: string };
   /** Contenus créés pour Instagram : réels intégrés et visuels (posts, stories). */
   instagram?: { compte: string; reels: { label: string; id: string }[]; visuels: Visuel[] };
+  /** Comparateur avant / après du site. */
+  avantApres?: { avant: Visuel; apres: Visuel; labelApres?: string; legende?: string };
   /** Écrans d'app, affichés en rangées de téléphones. */
   ecrans?: { titre: string; texte?: string; images: Visuel[] }[];
 }
@@ -599,15 +609,44 @@ export const projets: Projet[] = [
     slug: 'anne-lise-collet',
     numero: '11',
     titre: 'Anne-Lise Collet',
-    client: 'Anne-Lise Collet, diététicienne',
-    presta: 'Refonte du site WordPress',
+    client: 'Anne-Lise Collet, diététicienne-nutritionniste',
+    presta: 'Charte graphique, refonte du site WordPress',
     categories: ['web', 'seo'],
-    lieu: 'Diététique',
+    lieu: 'Ottrott, près d’Obernai',
     annee: '2026',
-    teinte: '#F0E6FF',
+    teinte: '#FBF5EC',
     statut: 'En cours',
-    sansPage: true,
-    description: 'Refonte du site WordPress d’une diététicienne. Avant / après à venir à la mise en ligne.',
+    image: alCharte,
+    alt: 'Couverture de la nouvelle charte graphique : logo Anne-Lise Collet à l’orange et photo d’Anne-Lise en trail dans les vignes',
+    seoTitle: 'Anne-Lise Collet : nouvelle identité et refonte du site d’une diététicienne',
+    description:
+      'Nouvelle identité visuelle et refonte du site WordPress d’Anne-Lise Collet, diététicienne-nutritionniste à Ottrott et en visio. Projet en cours : charte validée, maquette de l’accueil prête.',
+    avantApres: {
+      avant: { src: alAvant, alt: 'Ancienne page d’accueil : logo « Choisir naturopathie », photo encadrée de violet et long texte de présentation' },
+      apres: { src: alApres, alt: 'Nouvelle page d’accueil en maquette : bandeau Doctolib, logo Anne-Lise Collet et accroche « Bien manger, simplement. »' },
+      labelApres: 'Après (maquette)',
+      legende: 'Faites glisser pour comparer le site actuel et la maquette de la nouvelle page d’accueil. Le nouveau site n’est pas encore en ligne.',
+    },
+    contexte: [
+      "Anne-Lise est diététicienne-nutritionniste à Ottrott, près d'Obernai, et consulte aussi en visio. Sportive, traileuse et autrice d'un livre sur la nutrition du sportif, elle avait un site encore marqué par la naturopathie : un logo « Choisir naturopathie », un menu chargé et un message peu lisible pour un patient qui cherche une diététicienne.",
+    ],
+    prestations: [
+      'Nouvelle identité : logo à l’orange et sa feuille, quatre déclinaisons, palette, typographies et pictogrammes',
+      'Charte graphique complète, du ton des textes aux règles photo',
+      'Maquette de la page d’accueil et des sections clés dans Figma',
+      'Refonte du site WordPress, avec prise de rendez-vous Doctolib mise en avant',
+    ],
+    approche: [
+      "Partir de ce qu'elle est vraiment : une soignante diplômée, sportive, bienveillante. D'où l'accroche « Bien manger, simplement. », des couleurs prises sur le terrain (abricot, vert vigne, framboise) et ses vraies photos, en lumière naturelle, plutôt que des images de balance ou de régime.",
+      "Sur le site, le chemin vers le rendez-vous est court : un bandeau Doctolib, un bouton orange toujours visible, et les consultations présentées en quatre cartes simples.",
+    ],
+    galerie: [
+      { src: alLogos, alt: 'Les quatre déclinaisons du logo : principale, en-tête de site, verticale et symbole seul', entier: true },
+      { src: alResume, alt: 'La charte en une page : logo, cinq couleurs, typographies, accroche, valeurs et ce qu’il faut éviter', entier: true },
+      { src: alConfiance, alt: 'Maquette de la section « Une alimentation simple, plaisir et durable », avec Anne-Lise à son bureau', entier: true },
+      { src: alConsult, alt: 'Maquette de la section consultations : rééquilibrage, confort digestif, nutrition du sportif, santé de la femme', entier: true },
+      { src: alLivre, alt: 'Maquette de la section consacrée à son livre « Naturellement bien dans mes baskets »', entier: true },
+    ],
   },
   {
     slug: 'soriavie',

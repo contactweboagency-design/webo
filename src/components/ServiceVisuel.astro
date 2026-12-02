@@ -9,8 +9,11 @@ import mc from '../assets/projets/hh2-mc.jpg';
 import app1 from '../assets/projets/outsider-roles.png';
 import app2 from '../assets/projets/outsider-buzz.png';
 import app3 from '../assets/projets/outsider-podium.png';
+import charteLogos from '../assets/projets/anne-lise-charte-logos.jpg';
+import charteResume from '../assets/projets/anne-lise-charte-resume.jpg';
+import dehorsLogo from '../assets/labo/dehors-logo.png';
 
-interface Props { type: 'site' | 'seo' | 'reseaux' | 'emailing' | 'images' | 'app'; eager?: boolean; sizes?: string; fond?: string }
+interface Props { type: 'site' | 'seo' | 'reseaux' | 'emailing' | 'images' | 'app' | 'charte'; eager?: boolean; sizes?: string; fond?: string }
 const { type, eager = false, sizes = '(max-width: 860px) 92vw, 46vw', fond } = Astro.props;
 const style = fond ? `--sv-fond:${fond}` : undefined;
 const loading = eager ? 'eager' : 'lazy';
@@ -69,7 +72,20 @@ const loading = eager ? 'eager' : 'lazy';
     <Image class="e e3" src={app3} alt="" widths={[393]} sizes="200px" loading={loading} />
   </div>
 )}
+{type === 'charte' && (
+  <div class="sv v-charte" style={style}>
+    <Image class="pl pl1" src={charteResume} alt="" widths={[600, 1056]} sizes="(max-width: 860px) 60vw, 30vw" loading={loading} />
+    <Image class="pl pl2" src={charteLogos} alt="Planche de la charte d'Anne-Lise Collet : les quatre déclinaisons de son logo" widths={[600, 1056]} sizes="(max-width: 860px) 70vw, 34vw" loading={loading} />
+    <Image class="pl pl3" src={dehorsLogo} alt="" widths={[400]} sizes="160px" loading={loading} />
+  </div>
+)}
 <style>
+  .v-charte { background: var(--sv-fond, var(--vert)); }
+  .v-charte .pl { position: absolute; border: 3px solid var(--encre); border-radius: 16px; box-shadow: 0 18px 40px rgba(20,18,16,.25); transition: transform .5s; }
+  .v-charte .pl1 { width: 62%; height: auto; left: 6%; top: 10%; transform: rotate(-4deg); }
+  .v-charte .pl2 { width: 66%; height: auto; right: 5%; bottom: 9%; transform: rotate(3deg); }
+  .v-charte .pl3 { width: 24%; height: auto; left: 8%; bottom: 8%; background: #FFFBE8; padding: 10px; transform: rotate(-7deg); }
+  .v-charte:hover .pl2 { transform: rotate(1deg) translateY(-6px); }
   .sv { position: relative; width: 100%; height: 100%; overflow: hidden; }
   .v-site { background: var(--sv-fond, var(--bleu)); display: grid; place-items: center; }
   .v-site img { width: 92%; height: auto; transition: transform .5s; }

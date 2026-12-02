@@ -221,8 +221,8 @@ const jsonld = [
   {concepts.length > 0 && (
     <section class="wrap concepts" aria-labelledby="labo-t">
       <div class="concepts-tete">
-        <h2 id="labo-t" class="disp">D'autres apps, au Labo</h2>
-        <p>Des concepts d'applications conçus de A à Z pour explorer de nouvelles idées : logo, charte, parcours et écrans. Projets fictifs. <a href="/labo">Tout le Labo →</a></p>
+        <h2 id="labo-t" class="disp">{o.laboTitre ?? "D'autres apps, au Labo"}</h2>
+        <p>{o.laboTexte ?? "Des concepts d'applications conçus de A à Z pour explorer de nouvelles idées : logo, charte, parcours et écrans. Projets fictifs."} <a href="/labo">Tout le Labo →</a></p>
       </div>
       <div class="concepts-grille">
         {concepts.map((l) => (

@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  avant: { src: ImageMetadata; alt: string };
+  apres: { src: ImageMetadata; alt: string };
+  labelAvant?: string;
+  labelApres?: string;
+  legende?: string;
+}
+const { avant, apres, labelAvant = 'Avant', labelApres = 'Après', legende } = Astro.props;
+---
+<figure class="aa">
+  <div class="aa-cadre" style="--pos:50%">
+    <Image class="aa-img" src={avant.src} alt={avant.alt} widths={[700, 1100, 1600]} sizes="(max-width: 1240px) 94vw, 1240px" />
+    <div class="aa-apres">
+      <Image class="aa-img" src={apres.src} alt={apres.alt} widths={[700, 1008]} sizes="(max-width: 1240px) 94vw, 1240px" />
+    </div>
+    <span class="aa-tag aa-tag--avant">{labelAvant}</span>
+    <span class="aa-tag aa-tag--apres">{labelApres}</span>
+    <span class="aa-ligne" aria-hidden="true"><span class="aa-poignee">⟷</span></span>
+    <input class="aa-range" type="range" min="0" max="100" value="50" aria-label={`Comparer ${labelAvant.toLowerCase()} et ${labelApres.toLowerCase()}`} />
+  </div>
+  {legende && <figcaption>{legende}</figcaption>}
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.aa-cadre').forEach((c) => {
+    const r = c.querySelector<HTMLInputElement>('.aa-range');
+    r?.addEventListener('input', () => c.style.setProperty('--pos', `${r.value}%`));
+  });
+</script>
+
+<style>
+  .aa { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .aa-cadre { position: relative; aspect-ratio: 1600 / 998; border: 3px solid var(--encre); border-radius: 28px; overflow: hidden; background: var(--papier); }
+  .aa-cadre :global(.aa-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .aa-apres { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos)); }
+  .aa-ligne { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: var(--encre); pointer-events: none; }
+  .aa-poignee { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: var(--sig); color: var(--encre); border: 3px solid var(--encre); display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+  .aa-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .aa-cadre:has(.aa-range:focus-visible) { outline: 3px solid var(--bleu); outline-offset: 4px; }
+  .aa-tag { position: absolute; top: 16px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; border: 2px solid var(--encre); pointer-events: none; }
+  .aa-tag--avant { left: 16px; background: var(--papier); color: var(--encre); }
+  .aa-tag--apres { right: 16px; background: var(--vert); color: var(--encre); }
+  figcaption { font-size: 14px; color: var(--encre-2); }
+  @media (max-width: 560px) { .aa-cadre { border-radius: 18px; } .aa-tag { top: 8px; font-size: 11px; padding: 3px 8px; } .aa-tag--avant { left: 8px; } .aa-tag--apres { right: 8px; } .aa-poignee { width: 38px; height: 38px; font-size: 16px; } }
+</style>
