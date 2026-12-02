@@ -1,16 +1,19 @@
 ---
 import { avis, note, AVIS_URL } from '../data/avis';
+import { accueil } from '../data/pages';
+import { md } from '../data/contenu';
+const t = accueil.avis ?? {};
 ---
 <section class="wrap temoignage" aria-labelledby="avis-t">
   <div class="tete">
-    <p class="eyebrow" id="avis-t">Avis clients</p>
+    <p class="eyebrow" id="avis-t">{t.surtitre}</p>
     <a class="note" href={AVIS_URL} target="_blank" rel="noopener">
       <strong class="disp">{note.valeur}</strong>
       <span class="etoiles" aria-hidden="true">★★★★★</span>
       <span>{note.total} avis sur Google ↗</span>
     </a>
   </div>
-  <blockquote class="disp">« Seul à la tête de son entreprise, il a su faire preuve d'une <mark>grande disponibilité</mark> et d'un réel professionnalisme. »</blockquote>
+  <blockquote class="disp" set:html={md(t.citation)} />
   <ul class="cartes">
     {avis.map((a) => (
       <li>
@@ -30,7 +33,7 @@ import { avis, note, AVIS_URL } from '../data/avis';
   .note:hover { background: var(--encre); color: var(--papier); }
   .etoiles { color: var(--sig); letter-spacing: 2px; }
   blockquote { margin: 0; font-weight: 600; font-stretch: 85%; line-height: 1.08; font-size: clamp(34px, 4.6vw, 68px); max-width: 1150px; }
-  mark { background: var(--vert); color: var(--encre); padding: 0 6px; }
+  blockquote :global(mark) { background: var(--vert); color: var(--encre); padding: 0 6px; }
   .cartes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; align-items: start; }
   .cartes li { border: 3px solid var(--encre); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .cartes p { margin: 0; color: var(--encre-2); }

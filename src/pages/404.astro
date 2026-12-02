@@ -1,12 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Monogramme from '../components/Monogramme.astro';
+import { pied } from '../data/pages';
+import { md } from '../data/contenu';
+const t = pied.introuvable ?? {};
 ---
 <Base title="Page introuvable | Webo" description="Cette page n'existe pas ou a déménagé." noindex>
   <section class="wrap perdu">
     <Monogramme height="clamp(160px, 30vw, 360px)" class="w" />
-    <h1 class="disp">404. Cette page a pris la clé des champs.</h1>
-    <p class="chapo">Elle a peut-être déménagé avec la refonte du site. Le reste est par ici :</p>
+    <h1 class="disp" set:html={md(t.titre)} />
+    <p class="chapo" set:html={md(t.chapo)} />
     <div class="actions">
       <a class="btn btn--sig" href="/">Accueil</a>
       <a class="btn btn--ghost" href="/projets">Projets</a>

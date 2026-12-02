@@ -2,29 +2,18 @@
 import Image from '../components/Img.astro';
 import Base from '../layouts/Base.astro';
 import { BOOKING_URL, SITE_URL, RESEAUX } from '../data/site';
-import coulisses from '../assets/projets/coulisses-luc.jpg';
-import drone from '../assets/projets/audinac-drone.jpg';
-import tournage from '../assets/projets/odonata-tournage.jpg';
-import conference from '../assets/projets/iscom-conference.jpg';
-import interview from '../assets/projets/cpts-interview.jpg';
-import battle from '../assets/projets/hh2-battle.jpg';
 import { projets } from '../data/projets';
 import { avis, note, AVIS_URL } from '../data/avis';
+import { aPropos as t } from '../data/pages';
+import { md, paragraphes } from '../data/contenu';
 
 const nbProjets = projets.filter((p) => !p.sansPage).length;
-const reperes = [
-  { valeur: String(nbProjets), label: 'projets clients à voir sur le site' },
-  { valeur: note.valeur, label: `sur Google, ${note.total} avis sur ${note.total} à 5 étoiles` },
-  { valeur: '5', label: 'métiers réunis : site, SEO, réseaux, images, applications' },
-  { valeur: '0', label: 'intermédiaire entre vous et moi' },
-];
-const coulissesPhotos = [
-  { src: tournage, alt: 'Tournage pour Odonata', legende: 'En tournage pour Odonata.' },
-  { src: interview, alt: 'Interview filmée pour la CPTS d’Erstein', legende: 'Interview pour la CPTS d’Erstein.' },
-  { src: conference, alt: 'Conférence au Grand Forum de l’ISCOM Strasbourg', legende: 'Conférence au Grand Forum de l’ISCOM, 2025.' },
-  { src: battle, alt: 'Battle de breakdance à Where’s My Hip Hop', legende: 'Deux jours de reportage à Where’s My Hip Hop, Toulouse.' },
-];
-const citations = [avis[1], avis[2]];
+// Dans l'éditeur, {projets}, {note} et {avis} sont remplacés par les chiffres à jour.
+const auto = (v?: string) => (v ?? '').replace(/\{projets\}/g, String(nbProjets)).replace(/\{note\}/g, note.valeur).replace(/\{avis\}/g, String(note.total));
+const reperes = (t.reperes ?? []).map((r) => ({ valeur: auto(r.valeur), label: auto(r.label) }));
+const terrain = t.terrain ?? {};
+const citations = (t.paroles?.auteurs ?? []).map((n: string) => avis.find((a) => a.auteur === n)).filter(Boolean);
+const fin = t.fin ?? {};
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -40,33 +29,26 @@ const jsonld = {
 };
 ---
 <Base
-  title="À propos : Luc Allain, freelance en com digitale à Strasbourg | Webo"
-  description="Je suis Luc Allain, fondateur de Webo à Strasbourg : sites web, SEO, réseaux, photo, vidéo et drone. Un seul interlocuteur, du site à l'image."
+  title={t.seo?.titre}
+  description={t.seo?.description}
   jsonld={jsonld}
 >
   <section class="wrap page-tete">
-    <h1 class="disp">Salut, moi c'est <mark>Luc.</mark></h1>
-    <p class="chapo">Freelance à Strasbourg. Je fais des sites, du SEO, des réseaux, et je fais moi-même les photos, les vidéos et le drone. Un seul interlocuteur, du premier appel à la mise en ligne.</p>
+    <h1 class="disp" set:html={md(t.titre)} />
+    <p class="chapo" set:html={md(t.chapo)} />
   </section>
 
   <section class="wrap duo">
     <figure class="photo">
-      <Image src={coulisses} alt="Luc Allain en train de photographier, vu d'en haut par le drone, l'appareil devant le visage" widths={[600, 1000, 1400]} sizes="(max-width: 860px) 92vw, 50vw" cadre={4 / 5} loading="eager" />
-      <figcaption>En repérage au camping d'Audinac. Oui, c'est le drone qui me photographie.</figcaption>
+      <Image src={t.photo?.src} alt={t.photo?.alt ?? ''} widths={[600, 1000, 1400]} sizes="(max-width: 860px) 92vw, 50vw" cadre={4 / 5} loading="eager" />
+      <figcaption>{t.photo?.legende}</figcaption>
     </figure>
     <div class="prose">
-      <h2>Comment j'en suis arrivé là</h2>
-      <p>J'ai appris le web en autodidacte, par passion, en construisant des sites et en faisant des photos pour des gens autour de moi. Pour structurer tout ça, j'ai suivi la formation de chef de projet digital à Digital Campus, avec une spécialisation en marketing digital.</p>
-      <p>J'ai créé Webo pour une raison simple : les petites structures n'ont pas le temps de coordonner un webdesigner, un photographe, un vidéaste et quelqu'un pour les réseaux. Alors je fais les quatre, et tout se tient.</p>
-      <h2>Pour qui je travaille</h2>
-      <p>Des TPE et des indépendants, des campings et des hébergements touristiques, des thérapeutes et des pros du bien-être. Je suis basé en Alsace, mais mes clients sont partout en France : le camping d'Audinac est en Ariège.</p>
-      <h2>Ce qui compte pour moi</h2>
-      <ul>
-        <li><strong>Des résultats qu'on peut mesurer</strong> : des appels, des réservations, des demandes de devis.</li>
-        <li><strong>De vraies images</strong> : vos lieux, votre équipe, pas des photos de banque d'images.</li>
-        <li><strong>Votre autonomie</strong> : un site que vous savez mettre à jour sans moi.</li>
-        <li><strong>Un seul contact</strong> : vous m'appelez, c'est moi qui réponds.</li>
-      </ul>
+      {(t.sections ?? []).map((x) => (<>
+        {x.titre && <h2>{x.titre}</h2>}
+        {paragraphes(x.texte).map((para) => <p set:html={md(para)} />)}
+        {x.liste && <ul>{x.liste.map((li) => <li set:html={md(li)} />)}</ul>}
+      </>))}
     </div>
   </section>
 
@@ -76,12 +58,12 @@ const jsonld = {
   </section>
 
   <section class="wrap coulisses" aria-labelledby="c-t">
-    <h2 id="c-t" class="disp">Sur le terrain</h2>
-    <p class="intro">Je ne délègue pas les prises de vue. Les photos, les vidéos et les vols de drone de mes projets, c'est moi derrière l'appareil.</p>
+    <h2 id="c-t" class="disp">{terrain.titre}</h2>
+    <p class="intro" set:html={md(terrain.intro)} />
     <div class="bande">
-      {coulissesPhotos.map((c) => (
+      {(terrain.photos ?? []).map((c) => (
         <figure>
-          <Image src={c.src} alt={c.alt} widths={[400, 700]} sizes="(max-width: 560px) 92vw, (max-width: 980px) 46vw, 25vw" cadre={3 / 4} />
+          <Image src={c.src} alt={c.alt ?? ''} widths={[400, 700]} sizes="(max-width: 560px) 92vw, (max-width: 980px) 46vw, 25vw" cadre={3 / 4} />
           <figcaption>{c.legende}</figcaption>
         </figure>
       ))}
@@ -89,26 +71,17 @@ const jsonld = {
   </section>
 
   <section class="wrap trio">
-    <div class="case">
-      <h2 class="disp">Mon matériel</h2>
-      <ul>
-        <li>Hybride Sony A7 III pour la photo et la vidéo</li>
-        <li>Drone pour les vues aériennes, vols vérifiés zone par zone</li>
-        <li>Montage en interne, formats verticaux et horizontaux</li>
-      </ul>
-    </div>
-    <div class="case">
-      <h2 class="disp">J'aime transmettre</h2>
-      <p>Ambassadeur de l'ISCOM Strasbourg, j'ai animé une conférence au Grand Forum 2025 et je couvre en photo les temps forts de l'école, comme les 24h Créa ou le salon étudiant. J'écris aussi dans le <a href="/blog">journal</a> sur le SEO local et les réseaux.</p>
-    </div>
-    <div class="case">
-      <h2 class="disp">Où je travaille</h2>
-      <p>Basé en Alsace, près de Strasbourg. Je me déplace partout en France pour les prises de vue, et tout le reste se fait très bien en visio.</p>
-    </div>
+    {(t.encadres ?? []).map((c) => (
+      <div class="case">
+        <h2 class="disp">{c.titre}</h2>
+        {c.liste && <ul>{c.liste.map((li) => <li set:html={md(li)} />)}</ul>}
+        {paragraphes(c.texte).map((para) => <p set:html={md(para)} />)}
+      </div>
+    ))}
   </section>
 
   <section class="wrap paroles" aria-labelledby="p-t">
-    <h2 id="p-t" class="disp">Ce qu'ils en disent</h2>
+    <h2 id="p-t" class="disp">{t.paroles?.titre}</h2>
     <div class="deux">
       {citations.map((a) => (
         <blockquote>
@@ -117,36 +90,31 @@ const jsonld = {
         </blockquote>
       ))}
     </div>
-    <a class="lien" href={AVIS_URL} target="_blank" rel="noopener">Tous les avis sur Google ↗</a>
+    <a class="lien" href={AVIS_URL} target="_blank" rel="noopener">{t.paroles?.lien}</a>
   </section>
 
   <section class="metiers" aria-labelledby="m-t">
     <div class="wrap interieur">
-      <h2 id="m-t" class="disp">6 métiers, 1 interlocuteur</h2>
+      <h2 id="m-t" class="disp">{t.metiers?.titre}</h2>
       <ul>
-        <li><a href="/site-wordpress"><span class="disp">Site web</span></a></li>
-        <li><a href="/services-audit-seo"><span class="disp">SEO</span></a></li>
-        <li><a href="/agence-social-media-a-strasbourg"><span class="disp">Réseaux et mailing</span></a></li>
-        <li><a href="/photo-video-drone"><span class="disp">Photo, vidéo, drone</span></a></li>
-        <li><a href="/creation-application-mobile"><span class="disp">Application mobile</span></a></li>
-        <li><a href="/creation-charte-graphique"><span class="disp">Charte graphique</span></a></li>
+        {(t.metiers?.liens ?? []).map((l) => <li><a href={l.href}><span class="disp">{l.texte}</span></a></li>)}
       </ul>
     </div>
   </section>
 
   <section class="wrap fin">
-    <Image src={drone} alt="Vue aérienne du camping d'Audinac et des montagnes ariégeoises" widths={[800, 1400, 1900]} sizes="100vw" cadre={4 / 3} class="large" />
+    {fin.src && <Image src={fin.src} alt={fin.alt ?? ''} widths={[800, 1400, 1900]} sizes="100vw" cadre={4 / 3} class="large" />}
     <div class="appel">
-      <p class="disp">On se parle ?</p>
-      <a class="btn btn--sig" href={BOOKING_URL}>Réserver un appel de 30 min →</a>
-      <a class="btn btn--ghost" href="/contact">Écrire un message</a>
+      <p class="disp">{fin.titre}</p>
+      <a class="btn btn--sig" href={BOOKING_URL}>{fin.bouton}</a>
+      <a class="btn btn--ghost" href="/contact">{fin.boutonMessage}</a>
     </div>
   </section>
 </Base>
 <style>
-  h1 mark { background: linear-gradient(transparent 0.26em, var(--vert) 0.26em); color: inherit; padding: 0 .06em; }
+  h1 :global(mark) { background: linear-gradient(transparent 0.26em, var(--vert) 0.26em); color: inherit; padding: 0 .06em; }
   .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; padding-bottom: 96px; align-items: start; }
-  .photo { margin: 0; position: sticky; top: 24px; }
+  .photo { margin: 0; position: sticky; top: 112px; }
   .photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; border: 3px solid var(--encre); transform: rotate(-1.5deg); }
   figcaption { margin-top: 16px; font-size: 14px; font-weight: 600; }
   .prose h2:first-child { margin-top: 0; }

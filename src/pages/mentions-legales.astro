@@ -1,22 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import { mentions as t } from '../data/pages';
+import { md, paragraphes } from '../data/contenu';
 ---
-<Base title="Mentions légales | Webo" description="Mentions légales du site weboagency.fr : éditeur, hébergeur, propriété intellectuelle et données personnelles.">
-  <section class="wrap page-tete"><h1 class="disp">Mentions légales</h1></section>
+<Base title={t.seo?.titre} description={t.seo?.description}>
+  <section class="wrap page-tete"><h1 class="disp">{t.titre}</h1></section>
   <div class="wrap bas">
     <div class="prose">
-      <h2>Éditeur du site</h2>
-      <p>Le site weboagency.fr est édité par Webo, SASU au capital de 50 €, dont le siège est situé au 55 rue du Général de Gaulle, 67230 Huttenheim. Contact : <a href="mailto:contact.weboagency@gmail.com">contact.weboagency@gmail.com</a>.</p>
-      <p>SIRET : 932 495 716 00015<br />RCS Toulouse : 932 495 716<br />RM : 932 495 716 31<br />N° de TVA intracommunautaire : FR79 932 495 716</p>
-      <p>Directeur de la publication : Luc Allain, président.</p>
-      <h2>Hébergement</h2>
-      <p>Le site est hébergé par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (github.com), via le service GitHub Pages.</p>
-      <h2>Propriété intellectuelle</h2>
-      <p>L'ensemble des contenus du site (textes, images, vidéos, logos) est protégé par le droit d'auteur. Toute reproduction sans autorisation écrite préalable est interdite. Les projets présentés dans le Labo sont des projets fictifs ou d'école : les marques citées appartiennent à leurs propriétaires et n'ont pas commandé ces travaux.</p>
-      <h2>Données personnelles</h2>
-      <p>Les informations envoyées via le formulaire de contact servent uniquement à répondre à votre demande et ne sont jamais revendues. Le formulaire est traité par le service Formspree (formspree.io), qui transmet votre message par e-mail. Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données en écrivant à <a href="mailto:contact.weboagency@gmail.com">contact.weboagency@gmail.com</a>.</p>
-      <h2>Cookies</h2>
-      <p>Ce site ne dépose pas de cookie de suivi. Les vidéos YouTube sont intégrées en mode « confidentialité renforcée » (youtube-nocookie.com).</p>
+      {(t.sections ?? []).map((x) => (<>
+        {x.titre && <h2>{x.titre}</h2>}
+        {paragraphes(x.texte).map((para) => <p set:html={md(para)} />)}
+      </>))}
     </div>
   </div>
 </Base>

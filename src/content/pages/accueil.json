@@ -1,0 +1,74 @@
+{
+  "seo": {
+    "titre": "Webo, par Luc Allain · Sites web, SEO, photo et vidéo à Strasbourg",
+    "description": "Luc Allain, freelance à Strasbourg : sites web, SEO, réseaux, photo, vidéo et drone pour les TPE, campings et pros du bien-être, partout en France."
+  },
+  "hero": {
+    "surtitre": "Luc Allain · freelance à Strasbourg",
+    "titre": "Des sites et des images qui font ==venir du monde.==",
+    "chapo": "Site web, SEO, réseaux, photo, vidéo et drone. Un seul interlocuteur pour les TPE, les campings et les pros du bien-être, en Alsace et partout en France.",
+    "bouton": "Réserver un appel de 30 min",
+    "boutonProjets": "Voir les projets",
+    "preuves": [
+      {
+        "chiffre": "20+",
+        "texte": "projets livrés"
+      },
+      {
+        "chiffre": "4",
+        "texte": "métiers, 1 interlocuteur"
+      },
+      {
+        "chiffre": "30 min",
+        "texte": "d'appel offert"
+      }
+    ],
+    "photos": [
+      {
+        "src": "src/assets/projets/audinac-velo.jpg",
+        "alt": "Vélos de randonneurs chargés devant une tente, sur un emplacement ombragé du camping d'Audinac",
+        "categorie": "Photo · drone",
+        "legende": "Camping d'Audinac"
+      },
+      {
+        "src": "src/assets/projets/cpts-interview-2.jpg",
+        "alt": "Médecin interviewé à son bureau pour la vidéo de la CPTS Erstein",
+        "categorie": "Vidéo",
+        "legende": "CPTS Erstein"
+      },
+      {
+        "src": "src/assets/projets/rotary-fanion.jpg",
+        "alt": "Fanion du Rotary Club Strasbourg Kléber sur une table de gala",
+        "categorie": "Photo",
+        "legende": "Rotary Kléber"
+      }
+    ],
+    "badge": "Dispo\n2027"
+  },
+  "bandeau": [
+    "Sites web",
+    "SEO",
+    "Réseaux sociaux",
+    "Mailing",
+    "Photo",
+    "Vidéo",
+    "Drone"
+  ],
+  "projets": {
+    "titre": "Projets",
+    "intro": "Des campings, des thérapeutes, des associations, des festivals. Des vrais clients, des vrais résultats.",
+    "bouton": "Tous les projets →"
+  },
+  "offres": {
+    "titre": "Ce que je fais",
+    "intro": "Six métiers, un seul interlocuteur. Vous pouvez me confier l'un ou l'autre, ou tout, et tout se tient."
+  },
+  "labo": {
+    "intro": "Apps, identités et sites imaginés pour le plaisir de chercher. Des projets fictifs, clairement présentés comme tels.",
+    "bouton": "Tout le Labo →"
+  },
+  "avis": {
+    "surtitre": "Avis clients",
+    "citation": "« Seul à la tête de son entreprise, il a su faire preuve d'une ==grande disponibilité== et d'un réel professionnalisme. »"
+  }
+}

@@ -2,11 +2,12 @@
 import Logo from './Logo.astro';
 import { BOOKING_URL, RESEAUX } from '../data/site';
 import { offres } from '../data/offres';
+import { pied } from '../data/pages';
 ---
 <footer id="contact" class="contact">
   <div class="wrap interieur">
-    <p class="intro">30 minutes en visio, gratuites et sans engagement.</p>
-    <a class="disp gros" href={BOOKING_URL}>On en parle&nbsp;→</a>
+    <p class="intro">{pied.intro}</p>
+    <a class="disp gros" href={BOOKING_URL}>{(pied.bouton ?? '').replace(/ →/, '\u00a0→')}</a>
     <div class="colonnes">
       <div>
         <p class="eyebrow">Offres</p>
@@ -29,7 +30,7 @@ import { offres } from '../data/offres';
     </div>
     <div class="pied">
       <Logo width="96px" w="var(--encre)" ebo="var(--encre)" label="Webo" />
-      <span>Webo, par Luc Allain · Strasbourg, et partout en France</span>
+      <span>{pied.ligne}</span>
       <a href="/mentions-legales">Mentions légales</a>
     </div>
   </div>

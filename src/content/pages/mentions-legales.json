@@ -1,0 +1,29 @@
+{
+  "seo": {
+    "titre": "Mentions légales | Webo",
+    "description": "Mentions légales du site weboagency.fr : éditeur, hébergeur, propriété intellectuelle et données personnelles."
+  },
+  "titre": "Mentions légales",
+  "sections": [
+    {
+      "titre": "Éditeur du site",
+      "texte": "Le site weboagency.fr est édité par Webo, SASU au capital de 50 €, dont le siège est situé au 55 rue du Général de Gaulle, 67230 Huttenheim. Contact : [contact.weboagency@gmail.com](mailto:contact.weboagency@gmail.com).\n\nSIRET : 932 495 716 00015\nRCS Toulouse : 932 495 716\nRM : 932 495 716 31\nN° de TVA intracommunautaire : FR79 932 495 716\n\nDirecteur de la publication : Luc Allain, président."
+    },
+    {
+      "titre": "Hébergement",
+      "texte": "Le site est hébergé par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (github.com), via le service GitHub Pages."
+    },
+    {
+      "titre": "Propriété intellectuelle",
+      "texte": "L'ensemble des contenus du site (textes, images, vidéos, logos) est protégé par le droit d'auteur. Toute reproduction sans autorisation écrite préalable est interdite. Les projets présentés dans le Labo sont des projets fictifs ou d'école : les marques citées appartiennent à leurs propriétaires et n'ont pas commandé ces travaux."
+    },
+    {
+      "titre": "Données personnelles",
+      "texte": "Les informations envoyées via le formulaire de contact servent uniquement à répondre à votre demande et ne sont jamais revendues. Le formulaire est traité par le service Formspree (formspree.io), qui transmet votre message par e-mail. Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données en écrivant à [contact.weboagency@gmail.com](mailto:contact.weboagency@gmail.com)."
+    },
+    {
+      "titre": "Cookies",
+      "texte": "Ce site ne dépose pas de cookie de suivi. Les vidéos YouTube sont intégrées en mode « confidentialité renforcée » (youtube-nocookie.com)."
+    }
+  ]
+}

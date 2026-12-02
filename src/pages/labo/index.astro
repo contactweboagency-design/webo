@@ -2,15 +2,17 @@
 import Image from '../../components/Img.astro';
 import Base from '../../layouts/Base.astro';
 import { labo } from '../../data/labo';
+import { pageLabo as t } from '../../data/pages';
+import { md } from '../../data/contenu';
 ---
 <Base
-  title="Le Labo : projets fictifs, apps et identités | Webo, par Luc Allain"
-  description="Le Labo de Webo : apps, chartes, sites et photos imaginés pour l'école ou pour le plaisir. Des projets fictifs, présentés comme tels."
+  title={t.seo?.titre}
+  description={t.seo?.description}
 >
   <div class="fond">
     <section class="wrap page-tete">
       <h1 class="disp">Le <span>Labo</span></h1>
-      <p class="chapo">Des apps, des identités et des sites imaginés à l'école ou pour le plaisir de chercher. Aucun de ces projets n'est une commande client : c'est là que j'essaie des choses avant de les proposer pour de vrai.</p>
+      <p class="chapo" set:html={md(t.chapo)} />
     </section>
     <section class="wrap grille" aria-label="Projets du Labo">
       {labo.map((l, i) => (

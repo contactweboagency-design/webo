@@ -3,32 +3,34 @@ import Base from '../../layouts/Base.astro';
 import { BOOKING_URL, TELEPHONE, EMAIL, RESEAUX } from '../../data/site';
 import { note, AVIS_URL } from '../../data/avis';
 import { offres } from '../../data/offres';
+import { contact as t } from '../../data/pages';
+import { md } from '../../data/contenu';
 ---
 <Base
-  title="Contact : parlons de votre projet | Webo, par Luc Allain"
-  description="Réservez un appel de 30 minutes ou décrivez votre projet : site web, SEO, réseaux, mailing, photo, vidéo ou drone. Réponse sous 48 h ouvrées."
+  title={t.seo?.titre}
+  description={t.seo?.description}
 >
   <section class="wrap page-tete">
-    <h1 class="disp">On en parle ?</h1>
-    <p class="chapo">Le plus simple : un appel de 30 minutes en visio, gratuit et sans engagement. Vous préférez écrire ou appeler ? Choisissez ce qui vous arrange, je réponds sous 48 h ouvrées.</p>
+    <h1 class="disp">{t.titre}</h1>
+    <p class="chapo" set:html={md(t.chapo)} />
   </section>
 
   <section class="wrap moyens" aria-label="Me joindre">
     <a class="moyen fort" href={BOOKING_URL}>
-      <span class="eyebrow">Le plus rapide</span>
-      <strong class="disp">Appel visio de 30 min</strong>
-      <span>Choisissez un créneau dans mon agenda. Gratuit, sans engagement.</span>
-      <span class="go">Réserver →</span>
+      <span class="eyebrow">{t.visio?.surtitre}</span>
+      <strong class="disp">{t.visio?.titre}</strong>
+      <span>{t.visio?.texte}</span>
+      <span class="go">{t.visio?.bouton}</span>
     </a>
     <a class="moyen" href={TELEPHONE.lien}>
-      <span class="eyebrow">Téléphone</span>
+      <span class="eyebrow">{t.telephone?.surtitre}</span>
       <strong class="disp">{TELEPHONE.affiche}</strong>
-      <span>Si je suis en tournage, laissez un message, je vous rappelle.</span>
+      <span>{t.telephone?.texte}</span>
     </a>
     <a class="moyen" href={`mailto:${EMAIL}`}>
-      <span class="eyebrow">Email</span>
+      <span class="eyebrow">{t.email?.surtitre}</span>
       <strong class="mail">{EMAIL}</strong>
-      <span>Pour envoyer un cahier des charges, des photos ou des liens.</span>
+      <span>{t.email?.texte}</span>
     </a>
   </section>
 
@@ -57,7 +59,7 @@ import { offres } from '../../data/offres';
       <fieldset>
         <legend>Votre budget</legend>
         <div class="choix">
-          {['Moins de 1 500 €', '1 500 à 3 000 €', '3 000 à 6 000 €', 'Plus de 6 000 €', 'À définir ensemble'].map((b) => (
+          {(t.budgets ?? []).map((b) => (
             <label class="puce"><input type="radio" name="budget" value={b} /><span>{b}</span></label>
           ))}
         </div>
@@ -66,7 +68,7 @@ import { offres } from '../../data/offres';
       <fieldset>
         <legend>Pour quand ?</legend>
         <div class="choix">
-          {['Dès que possible', "D'ici 3 mois", 'Plus tard', 'Pas de date'].map((b) => (
+          {(t.delais ?? []).map((b) => (
             <label class="puce"><input type="radio" name="delai" value={b} /><span>{b}</span></label>
           ))}
         </div>
@@ -81,19 +83,13 @@ import { offres } from '../../data/offres';
     </form>
     <aside class="cote">
       <div class="case">
-        <h2 class="disp">Et ensuite ?</h2>
-        <ol>
-          <li><strong>Je lis et je réponds</strong> sous 48 h ouvrées, avec mes questions s'il m'en manque.</li>
-          <li><strong>On s'appelle 30 min</strong> pour comprendre votre activité et vos objectifs.</li>
-          <li><strong>Je vous envoie une proposition</strong> claire : ce que je fais, en combien de temps, pour quel prix.</li>
-          <li><strong>On démarre</strong> quand vous êtes prêt, pas avant.</li>
-        </ol>
+        <h2 class="disp">{t.ensuite?.titre}</h2>
+        <ol>{(t.ensuite?.etapes ?? []).map((e) => <li set:html={md(e)} />)}</ol>
       </div>
       <div class="case">
-        <h2 class="disp">Bon à savoir</h2>
+        <h2 class="disp">{t.bonASavoir?.titre}</h2>
         <ul>
-          <li>Basé en Alsace, près de Strasbourg. Déplacements partout en France.</li>
-          <li>Tarifs photo et vidéo indicatifs sur la page <a href="/photo-video-drone#tarifs">Photo, vidéo, drone</a>.</li>
+          {(t.bonASavoir?.points ?? []).map((e) => <li set:html={md(e)} />)}
           <li><a href={AVIS_URL} target="_blank" rel="noopener">{note.valeur} sur Google, {note.total} avis ↗</a></li>
         </ul>
       </div>
@@ -147,7 +143,7 @@ import { offres } from '../../data/offres';
   .case { border-top: 3px solid var(--encre); padding-top: 20px; }
   .case h2 { margin: 0 0 12px; font-size: 32px; }
   .case ol, .case ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--encre-2); }
-  .case strong { color: var(--encre); }
+  .case :global(strong) { color: var(--encre); }
   .reseaux { list-style: none; padding: 0 !important; flex-direction: row !important; flex-wrap: wrap; }
   .reseaux a { display: inline-block; text-decoration: none; font-weight: 600; padding: 8px 14px; border: 2px solid var(--encre); border-radius: 999px; color: var(--encre); }
   @media (max-width: 980px) { .moyens { grid-template-columns: 1fr; } .bloc { grid-template-columns: 1fr; } .cote { position: static; } }

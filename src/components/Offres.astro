@@ -1,13 +1,16 @@
 ---
 import { services } from '../data/site';
 import ServiceVisuel from './ServiceVisuel.astro';
+import { accueil } from '../data/pages';
+import { md } from '../data/contenu';
+const t = accueil.offres ?? {};
 
 const [site, seo, reseaux, images, app, charte] = services;
 ---
 <section id="offres" class="wrap offres" aria-labelledby="offres-titre">
   <div class="tete">
-    <h2 id="offres-titre" class="disp">Ce que je fais</h2>
-    <p>Six métiers, un seul interlocuteur. Vous pouvez me confier l'un ou l'autre, ou tout, et tout se tient.</p>
+    <h2 id="offres-titre" class="disp">{t.titre}</h2>
+    <p set:html={md(t.intro)} />
   </div>
 
   <div class="grille">

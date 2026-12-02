@@ -1,13 +1,16 @@
 ---
 import Image from './Img.astro';
 import { labo } from '../data/labo';
+import { accueil } from '../data/pages';
+import { md } from '../data/contenu';
+const t = accueil.labo ?? {};
 const apercu = labo.slice(0, 4);
 ---
 <section id="labo" class="labo" aria-labelledby="labo-titre">
   <div class="wrap interieur">
     <div class="tete">
       <h2 id="labo-titre" class="disp">Le <span>Labo</span></h2>
-      <p>Apps, identités et sites imaginés pour le plaisir de chercher. Des projets fictifs, clairement présentés comme tels.</p>
+      <p set:html={md(t.intro)} />
     </div>
     <div class="grille">
       {apercu.map((l) => (
@@ -18,7 +21,7 @@ const apercu = labo.slice(0, 4);
         </a>
       ))}
     </div>
-    <a class="btn btn--vert tout" href="/labo">Tout le Labo →</a>
+    <a class="btn btn--vert tout" href="/labo">{t.bouton}</a>
   </div>
 </section>
 <style>

@@ -8,6 +8,7 @@ import Labo from '../components/Labo.astro';
 import Temoignage from '../components/Temoignage.astro';
 import { SITE_URL, RESEAUX } from '../data/site';
 import { offres } from '../data/offres';
+import { accueil } from '../data/pages';
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -30,8 +31,8 @@ const jsonld = {
 };
 ---
 <Base
-  title="Webo, par Luc Allain · Sites web, SEO, photo et vidéo à Strasbourg"
-  description="Luc Allain, freelance à Strasbourg : sites web, SEO, réseaux, photo, vidéo et drone pour les TPE, campings et pros du bien-être, partout en France."
+  title={accueil.seo?.titre}
+  description={accueil.seo?.description}
   jsonld={jsonld}
 >
   <Hero />

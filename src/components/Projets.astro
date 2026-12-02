@@ -1,14 +1,17 @@
 ---
 import ProjetCarte from './ProjetCarte.astro';
 import { projetsALaUne, projets } from '../data/projets';
+import { accueil } from '../data/pages';
+import { md } from '../data/contenu';
+const t = accueil.projets ?? {};
 const tailles = [7, 5, 5, 7];
 const decalages = ['0', '120px', '0', '80px'];
 const ratios = ['16 / 11', '4 / 5', '4 / 5', '16 / 11'];
 ---
 <section id="projets" class="wrap projets" aria-labelledby="projets-titre">
   <div class="tete">
-    <h2 id="projets-titre" class="disp">Projets<sup>({projets.length})</sup></h2>
-    <p>Des campings, des thérapeutes, des associations, des festivals. Des vrais clients, des vrais résultats.</p>
+    <h2 id="projets-titre" class="disp">{t.titre}<sup>({projets.length})</sup></h2>
+    <p set:html={md(t.intro)} />
   </div>
   <div class="grille">
     {projetsALaUne.map((p, i) => (
@@ -17,7 +20,7 @@ const ratios = ['16 / 11', '4 / 5', '4 / 5', '16 / 11'];
       </div>
     ))}
   </div>
-  <a class="btn btn--ghost tous" href="/projets">Tous les projets →</a>
+  <a class="btn btn--ghost tous" href="/projets">{t.bouton}</a>
 </section>
 <style>
   .projets { padding-top: 128px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 48px; }

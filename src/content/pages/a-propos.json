@@ -1,0 +1,138 @@
+{
+  "seo": {
+    "titre": "À propos : Luc Allain, freelance en com digitale à Strasbourg | Webo",
+    "description": "Je suis Luc Allain, fondateur de Webo à Strasbourg : sites web, SEO, réseaux, photo, vidéo et drone. Un seul interlocuteur, du site à l'image."
+  },
+  "titre": "Salut, moi c'est ==Luc.==",
+  "chapo": "Freelance à Strasbourg. Je fais des sites, du SEO, des réseaux, et je fais moi-même les photos, les vidéos et le drone. Un seul interlocuteur, du premier appel à la mise en ligne.",
+  "photo": {
+    "src": "src/assets/projets/coulisses-luc.jpg",
+    "alt": "Luc Allain en train de photographier, vu d'en haut par le drone, l'appareil devant le visage",
+    "legende": "En repérage au camping d'Audinac. Oui, c'est le drone qui me photographie."
+  },
+  "sections": [
+    {
+      "titre": "Comment j'en suis arrivé là",
+      "texte": "J'ai appris le web en autodidacte, par passion, en construisant des sites et en faisant des photos pour des gens autour de moi. Pour structurer tout ça, j'ai suivi la formation de chef de projet digital à Digital Campus, avec une spécialisation en marketing digital.\n\nJ'ai créé Webo pour une raison simple : les petites structures n'ont pas le temps de coordonner un webdesigner, un photographe, un vidéaste et quelqu'un pour les réseaux. Alors je fais les quatre, et tout se tient."
+    },
+    {
+      "titre": "Pour qui je travaille",
+      "texte": "Des TPE et des indépendants, des campings et des hébergements touristiques, des thérapeutes et des pros du bien-être. Je suis basé en Alsace, mais mes clients sont partout en France : le camping d'Audinac est en Ariège."
+    },
+    {
+      "titre": "Ce qui compte pour moi",
+      "liste": [
+        "**Des résultats qu'on peut mesurer** : des appels, des réservations, des demandes de devis.",
+        "**De vraies images** : vos lieux, votre équipe, pas des photos de banque d'images.",
+        "**Votre autonomie** : un site que vous savez mettre à jour sans moi.",
+        "**Un seul contact** : vous m'appelez, c'est moi qui réponds."
+      ]
+    }
+  ],
+  "reperes": [
+    {
+      "valeur": "{projets}",
+      "label": "projets clients à voir sur le site"
+    },
+    {
+      "valeur": "{note}",
+      "label": "sur Google, {avis} avis sur {avis} à 5 étoiles"
+    },
+    {
+      "valeur": "5",
+      "label": "métiers réunis : site, SEO, réseaux, images, applications"
+    },
+    {
+      "valeur": "0",
+      "label": "intermédiaire entre vous et moi"
+    }
+  ],
+  "terrain": {
+    "titre": "Sur le terrain",
+    "intro": "Je ne délègue pas les prises de vue. Les photos, les vidéos et les vols de drone de mes projets, c'est moi derrière l'appareil.",
+    "photos": [
+      {
+        "src": "src/assets/projets/odonata-tournage.jpg",
+        "alt": "Tournage pour Odonata",
+        "legende": "En tournage pour Odonata."
+      },
+      {
+        "src": "src/assets/projets/cpts-interview.jpg",
+        "alt": "Interview filmée pour la CPTS d’Erstein",
+        "legende": "Interview pour la CPTS d’Erstein."
+      },
+      {
+        "src": "src/assets/projets/iscom-conference.jpg",
+        "alt": "Conférence au Grand Forum de l’ISCOM Strasbourg",
+        "legende": "Conférence au Grand Forum de l’ISCOM, 2025."
+      },
+      {
+        "src": "src/assets/projets/hh2-battle.jpg",
+        "alt": "Battle de breakdance à Where’s My Hip Hop",
+        "legende": "Deux jours de reportage à Where’s My Hip Hop, Toulouse."
+      }
+    ]
+  },
+  "encadres": [
+    {
+      "titre": "Mon matériel",
+      "liste": [
+        "Hybride Sony A7 III pour la photo et la vidéo",
+        "Drone pour les vues aériennes, vols vérifiés zone par zone",
+        "Montage en interne, formats verticaux et horizontaux"
+      ]
+    },
+    {
+      "titre": "J'aime transmettre",
+      "texte": "Ambassadeur de l'ISCOM Strasbourg, j'ai animé une conférence au Grand Forum 2025 et je couvre en photo les temps forts de l'école, comme les 24h Créa ou le salon étudiant. J'écris aussi dans le [journal](/blog) sur le SEO local et les réseaux."
+    },
+    {
+      "titre": "Où je travaille",
+      "texte": "Basé en Alsace, près de Strasbourg. Je me déplace partout en France pour les prises de vue, et tout le reste se fait très bien en visio."
+    }
+  ],
+  "paroles": {
+    "titre": "Ce qu'ils en disent",
+    "auteurs": [
+      "Lucas Perrin",
+      "Esteban Brunet"
+    ],
+    "lien": "Tous les avis sur Google ↗"
+  },
+  "metiers": {
+    "titre": "6 métiers, 1 interlocuteur",
+    "liens": [
+      {
+        "texte": "Site web",
+        "href": "/site-wordpress"
+      },
+      {
+        "texte": "SEO",
+        "href": "/services-audit-seo"
+      },
+      {
+        "texte": "Réseaux et mailing",
+        "href": "/agence-social-media-a-strasbourg"
+      },
+      {
+        "texte": "Photo, vidéo, drone",
+        "href": "/photo-video-drone"
+      },
+      {
+        "texte": "Application mobile",
+        "href": "/creation-application-mobile"
+      },
+      {
+        "texte": "Charte graphique",
+        "href": "/creation-charte-graphique"
+      }
+    ]
+  },
+  "fin": {
+    "src": "src/assets/projets/audinac-drone.jpg",
+    "alt": "Vue aérienne du camping d'Audinac et des montagnes ariégeoises",
+    "titre": "On se parle ?",
+    "bouton": "Réserver un appel de 30 min →",
+    "boutonMessage": "Écrire un message"
+  }
+}

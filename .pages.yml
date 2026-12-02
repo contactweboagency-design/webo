@@ -10,6 +10,491 @@ media:
   categories:
   - image
 content:
+- name: page-accueil
+  label: 'Page : Accueil'
+  type: file
+  path: src/content/pages/accueil.json
+  format: json
+  fields:
+  - &id001
+    name: seo
+    label: Référencement Google
+    type: object
+    fields:
+    - name: titre
+      label: Titre de l'onglet et de Google
+      type: string
+    - name: description
+      label: Description Google
+      type: text
+  - name: hero
+    label: Haut de page
+    type: object
+    fields:
+    - name: surtitre
+      label: Petit texte au-dessus
+      type: string
+    - name: titre
+      label: Grand titre
+      type: text
+      description: Mettre ==entre deux signes égal== la partie surlignée en vert.
+    - name: chapo
+      label: Texte d'introduction
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+    - name: bouton
+      label: Bouton principal (réservation)
+      type: string
+    - name: boutonProjets
+      label: Bouton « projets »
+      type: string
+    - name: preuves
+      label: Chiffres
+      type: object
+      fields:
+      - name: chiffre
+        label: Chiffre
+        type: string
+      - name: texte
+        label: Texte
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.chiffre} {fields.texte}'
+    - name: photos
+      label: 'Les 3 photos (dans l''ordre : grande, gauche, droite)'
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+        options:
+          path: src/assets/projets
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+      - name: categorie
+        label: Petite étiquette
+        type: string
+      - name: legende
+        label: Légende
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.legende}'
+    - name: badge
+      label: Pastille qui tourne
+      type: text
+      description: Un retour à la ligne = deux lignes.
+  - name: bandeau
+    label: Bandeau défilant (un mot par ligne)
+    type: string
+    list: true
+  - name: projets
+    label: Section Projets
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: intro
+      label: Texte
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+    - name: bouton
+      label: Bouton
+      type: string
+  - name: offres
+    label: Section « Ce que je fais »
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: intro
+      label: Texte
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+    description: Les 6 cartes se modifient dans Réglages du site.
+  - name: labo
+    label: Section Labo
+    type: object
+    fields:
+    - name: intro
+      label: Texte
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+    - name: bouton
+      label: Bouton
+      type: string
+  - name: avis
+    label: Section avis
+    type: object
+    fields:
+    - name: surtitre
+      label: Petit titre
+      type: string
+    - name: citation
+      label: Grande citation
+      type: text
+      description: Mettre ==entre deux signes égal== la partie surlignée.
+- name: page-a-propos
+  label: 'Page : À propos'
+  type: file
+  path: src/content/pages/a-propos.json
+  format: json
+  fields:
+  - *id001
+  - name: titre
+    label: Grand titre
+    type: text
+    description: Mettre ==entre deux signes égal== la partie surlignée.
+  - name: chapo
+    label: Introduction
+    type: text
+    description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+  - name: photo
+    label: Grande photo
+    type: object
+    fields:
+    - name: src
+      label: Image
+      type: image
+      options:
+        path: src/assets/projets
+    - name: alt
+      label: Description de l'image (accessibilité, SEO)
+      type: string
+    - name: legende
+      label: Légende
+      type: string
+  - name: sections
+    label: Sections
+    type: object
+    fields:
+    - name: titre
+      label: Intertitre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+    - name: liste
+      label: Liste à puces
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+      list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+  - name: reperes
+    label: Chiffres repères
+    type: object
+    fields:
+    - name: valeur
+      label: Chiffre
+      type: string
+    - name: label
+      label: Texte
+      type: string
+    description: '{projets}, {note} et {avis} sont remplacés automatiquement par les chiffres à jour.'
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.valeur} {fields.label}'
+  - name: terrain
+    label: Sur le terrain
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: intro
+      label: Texte
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+    - name: photos
+      label: Photos
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+        options:
+          path: src/assets/projets
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+      - name: legende
+        label: Légende
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.legende}'
+  - name: encadres
+    label: Les 3 encadrés
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: liste
+      label: Liste à puces
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+      list: true
+    - name: texte
+      label: Texte
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+  - name: paroles
+    label: Avis cités
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: auteurs
+      label: Auteurs des avis à citer
+      type: string
+      description: Nom exact, tel qu'écrit dans Avis Google.
+      list: true
+    - name: lien
+      label: Lien vers Google
+      type: string
+  - name: metiers
+    label: Liste des métiers
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: liens
+      label: Liens
+      type: object
+      fields:
+      - name: texte
+        label: Texte
+        type: string
+      - name: href
+        label: Lien (ex. /site-wordpress)
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.texte}'
+  - name: fin
+    label: Bas de page
+    type: object
+    fields:
+    - name: src
+      label: Photo
+      type: image
+      options:
+        path: src/assets/projets
+    - name: alt
+      label: Description de la photo
+      type: string
+    - name: titre
+      label: Titre
+      type: string
+    - name: bouton
+      label: Bouton réservation
+      type: string
+    - name: boutonMessage
+      label: Bouton message
+      type: string
+- name: page-contact
+  label: 'Page : Contact'
+  type: file
+  path: src/content/pages/contact.json
+  format: json
+  fields:
+  - *id001
+  - name: titre
+    label: Titre
+    type: string
+  - name: chapo
+    label: Introduction
+    type: text
+    description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+  - name: visio
+    label: Carte appel visio
+    type: object
+    fields:
+    - name: surtitre
+      label: Petit titre
+      type: string
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: string
+    - name: bouton
+      label: Bouton
+      type: string
+  - name: telephone
+    label: Carte téléphone
+    type: object
+    fields:
+    - name: surtitre
+      label: Petit titre
+      type: string
+    - name: texte
+      label: Texte
+      type: string
+    description: Le numéro se change dans Réglages du site.
+  - name: email
+    label: Carte e-mail
+    type: object
+    fields:
+    - name: surtitre
+      label: Petit titre
+      type: string
+    - name: texte
+      label: Texte
+      type: string
+  - name: budgets
+    label: Choix de budget du formulaire
+    type: string
+    list: true
+  - name: delais
+    label: Choix de délai du formulaire
+    type: string
+    list: true
+  - name: ensuite
+    label: Encadré « Et ensuite ? »
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: etapes
+      label: Étapes
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+      list: true
+  - name: bonASavoir
+    label: Encadré « Bon à savoir »
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: points
+      label: Points
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+      list: true
+    description: La note Google s'ajoute automatiquement à la fin.
+  - name: merci
+    label: Page « message envoyé »
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: chapo
+      label: Texte
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+- name: page-projets
+  label: 'Page : liste des projets'
+  type: file
+  path: src/content/pages/projets.json
+  format: json
+  fields:
+  - *id001
+  - name: chapo
+    label: Introduction
+    type: text
+    description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+- name: page-labo
+  label: 'Page : Labo'
+  type: file
+  path: src/content/pages/labo.json
+  format: json
+  fields:
+  - *id001
+  - name: chapo
+    label: Introduction
+    type: text
+    description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+- name: page-journal
+  label: 'Page : Journal'
+  type: file
+  path: src/content/pages/journal.json
+  format: json
+  fields:
+  - *id001
+  - name: titre
+    label: Titre
+    type: string
+  - name: chapo
+    label: Introduction
+    type: text
+    description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+- name: page-mentions
+  label: 'Page : Mentions légales'
+  type: file
+  path: src/content/pages/mentions-legales.json
+  format: json
+  fields:
+  - *id001
+  - name: titre
+    label: Titre
+    type: string
+  - name: sections
+    label: Sections
+    type: object
+    fields:
+    - name: titre
+      label: Intertitre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+    description: Un retour à la ligne simple = saut de ligne dans le paragraphe.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+- name: page-pied
+  label: Pied de page et page 404
+  type: file
+  path: src/content/pages/pied-de-page.json
+  format: json
+  fields:
+  - name: intro
+    label: Phrase au-dessus du gros bouton
+    type: string
+  - name: bouton
+    label: Gros bouton (réservation)
+    type: string
+  - name: ligne
+    label: Ligne tout en bas
+    type: string
+  - name: introuvable
+    label: Page 404 (page introuvable)
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: chapo
+      label: Texte
+      type: text
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
 - name: projets
   label: Projets
   type: collection
@@ -30,12 +515,12 @@ content:
       sort: ordre
       order: asc
   fields:
-  - &id001
+  - &id002
     name: ordre
     label: Ordre d'affichage
     type: number
     description: Plus petit = affiché en premier (10, 20, 30…).
-  - &id002
+  - &id003
     name: slug
     label: Adresse de la page (slug)
     type: string
@@ -374,8 +859,8 @@ content:
       sort: ordre
       order: asc
   fields:
-  - *id001
   - *id002
+  - *id003
   - name: titre
     label: Titre
     type: string
@@ -464,8 +949,8 @@ content:
       sort: ordre
       order: asc
   fields:
-  - *id001
   - *id002
+  - *id003
   - name: pole
     label: Pôle
     type: string

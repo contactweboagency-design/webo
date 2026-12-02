@@ -2,45 +2,40 @@
 import Image from './Img.astro';
 import Monogramme from './Monogramme.astro';
 import { BOOKING_URL } from '../data/site';
-import velo from '../assets/projets/audinac-velo.jpg';
-import interview from '../assets/projets/cpts-interview-2.jpg';
-import fanion from '../assets/projets/rotary-fanion.jpg';
+import { accueil } from '../data/pages';
+import { md } from '../data/contenu';
+const h = accueil.hero ?? {};
+const [p1, p2, p3] = h.photos ?? [];
 ---
 <section class="hero wrap" aria-labelledby="hero-titre">
   <div class="texte">
-    <p class="eyebrow kicker"><span class="point" aria-hidden="true"></span>Luc Allain · freelance à Strasbourg</p>
-    <h1 id="hero-titre" class="disp titre">
-      Des sites et des images qui font <mark>venir du monde.</mark>
-    </h1>
-    <p class="chapo">
-      Site web, SEO, réseaux, photo, vidéo et drone. Un seul interlocuteur pour les TPE, les campings et les pros du bien-être, en Alsace et partout en France.
-    </p>
+    <p class="eyebrow kicker"><span class="point" aria-hidden="true"></span>{h.surtitre}</p>
+    <h1 id="hero-titre" class="disp titre" set:html={md(h.titre)} />
+    <p class="chapo" set:html={md(h.chapo)} />
     <div class="actions">
-      <a class="btn btn--sig" href={BOOKING_URL}>Réserver un appel de 30 min <span aria-hidden="true">→</span></a>
-      <a class="btn btn--ghost" href="#projets">Voir les projets</a>
+      <a class="btn btn--sig" href={BOOKING_URL}>{h.bouton} <span aria-hidden="true">→</span></a>
+      <a class="btn btn--ghost" href="#projets">{h.boutonProjets}</a>
     </div>
     <ul class="preuves" aria-label="En bref">
-      <li><strong class="disp">20+</strong> projets livrés</li>
-      <li><strong class="disp">4</strong> métiers, 1 interlocuteur</li>
-      <li><strong class="disp">30 min</strong> d'appel offert</li>
+      {(h.preuves ?? []).map((p) => <li><strong class="disp">{p.chiffre}</strong> {p.texte}</li>)}
     </ul>
   </div>
 
   <div class="collage" aria-label="Aperçu de projets réalisés">
     <Monogramme height="100%" class="filigrane" />
-    <figure class="carte c1">
-      <Image src={velo} alt="Vélos de randonneurs chargés devant une tente, sur un emplacement ombragé du camping d'Audinac" widths={[480, 800, 1100]} sizes="(max-width: 900px) 70vw, 34vw" cadre={4 / 3} loading="eager" fetchpriority="high" />
-      <figcaption><span>Photo · drone</span>Camping d'Audinac</figcaption>
-    </figure>
-    <figure class="carte c2">
-      <Image src={interview} alt="Médecin interviewé à son bureau pour la vidéo de la CPTS Erstein" widths={[360, 600]} sizes="(max-width: 900px) 45vw, 20vw" cadre={4 / 5} loading="eager" />
-      <figcaption><span>Vidéo</span>CPTS Erstein</figcaption>
-    </figure>
-    <figure class="carte c3">
-      <Image src={fanion} alt="Fanion du Rotary Club Strasbourg Kléber sur une table de gala" widths={[300, 500]} sizes="(max-width: 900px) 38vw, 15vw" cadre={3 / 4} loading="eager" />
-      <figcaption><span>Photo</span>Rotary Kléber</figcaption>
-    </figure>
-    <div class="badge disp" aria-hidden="true"><span>Dispo<br />2027</span></div>
+    {p1 && <figure class="carte c1">
+      <Image src={p1.src} alt={p1.alt ?? ''} widths={[480, 800, 1100]} sizes="(max-width: 900px) 70vw, 34vw" cadre={4 / 3} loading="eager" fetchpriority="high" />
+      <figcaption><span>{p1.categorie}</span>{p1.legende}</figcaption>
+    </figure>}
+    {p2 && <figure class="carte c2">
+      <Image src={p2.src} alt={p2.alt ?? ''} widths={[360, 600]} sizes="(max-width: 900px) 45vw, 20vw" cadre={4 / 5} loading="eager" />
+      <figcaption><span>{p2.categorie}</span>{p2.legende}</figcaption>
+    </figure>}
+    {p3 && <figure class="carte c3">
+      <Image src={p3.src} alt={p3.alt ?? ''} widths={[300, 500]} sizes="(max-width: 900px) 38vw, 15vw" cadre={3 / 4} loading="eager" />
+      <figcaption><span>{p3.categorie}</span>{p3.legende}</figcaption>
+    </figure>}
+    <div class="badge disp" aria-hidden="true"><span set:html={md(h.badge)} /></div>
   </div>
 </section>
 
@@ -52,7 +47,7 @@ import fanion from '../assets/projets/rotary-fanion.jpg';
   .kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 24px; }
   .point { width: 10px; height: 10px; border-radius: 50%; background: #2FBF5B; box-shadow: 0 0 0 4px rgba(47,191,91,.18); }
   .titre { margin: 0; font-size: clamp(56px, 7.6vw, 132px); line-height: 0.96; }
-  mark {
+  .titre :global(mark) {
     background: linear-gradient(transparent 0.26em, var(--vert) 0.26em, var(--vert) 0.98em, transparent 0.98em); color: var(--encre); padding: 0 0.1em;
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
   }

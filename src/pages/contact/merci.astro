@@ -1,11 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { BOOKING_URL } from '../../data/site';
+import { contact } from '../../data/pages';
+import { md } from '../../data/contenu';
+const t = contact.merci ?? {};
 ---
 <Base title="Message envoyé | Webo" description="Merci, votre message est bien arrivé." noindex>
   <section class="wrap page-tete merci">
-    <h1 class="disp">Bien reçu, merci&nbsp;!</h1>
-    <p class="chapo">Je lis votre message et je vous réponds sous 48 h ouvrées. Si c'est urgent, le plus rapide reste de réserver un créneau.</p>
+    <h1 class="disp" set:html={md(t.titre).replace(/ !/g, '&nbsp;!')} />
+    <p class="chapo" set:html={md(t.chapo)} />
     <div class="actions"><a class="btn btn--sig" href={BOOKING_URL}>Réserver un appel →</a><a class="btn btn--ghost" href="/projets">Voir les projets</a></div>
   </section>
 </Base>

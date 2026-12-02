@@ -2,14 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import ProjetCarte from '../../components/ProjetCarte.astro';
 import { projets, categories } from '../../data/projets';
+import { pageProjets as t } from '../../data/pages';
+import { md } from '../../data/contenu';
 ---
 <Base
-  title="Projets : sites, SEO, photo, vidéo et drone | Webo, par Luc Allain"
-  description="Les projets de Webo : sites web, SEO, réseaux sociaux, photo, vidéo et drone pour des campings, des thérapeutes, des associations et des événements."
+  title={t.seo?.titre}
+  description={t.seo?.description}
 >
   <section class="wrap page-tete">
     <h1 class="disp">Projets<sup>({projets.length})</sup></h1>
-    <p class="chapo">Des clients réels, du site à la photo. Les projets fictifs et les exercices de style sont rangés à part, dans le <a href="/labo">Labo</a>.</p>
+    <p class="chapo" set:html={md(t.chapo)} />
     <div class="filtres" role="group" aria-label="Filtrer par métier">
       <button type="button" aria-pressed="true" data-filtre="tout">Tout</button>
       {Object.entries(categories).map(([k, v]) => <button type="button" aria-pressed="false" data-filtre={k}>{v}</button>)}

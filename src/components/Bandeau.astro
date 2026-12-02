@@ -1,5 +1,6 @@
 ---
-const items = ['Sites web', 'SEO', 'Réseaux sociaux', 'Mailing', 'Photo', 'Vidéo', 'Drone'];
+import { accueil } from '../data/pages';
+const items: string[] = accueil.bandeau ?? [];
 ---
 <section class="bandeau" aria-label="Prestations">
   <p class="sr-only">{items.join(', ')}</p>

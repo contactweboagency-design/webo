@@ -1,17 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { pageJournal as t } from '../../data/pages';
+import { md } from '../../data/contenu';
 const articles = (await getCollection('journal')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const couleurs: Record<string, string> = { SEO: 'var(--vert)', IA: 'var(--eclat)', 'Réseaux sociaux': 'var(--bleu)' };
 ---
 <Base
-  title="Journal : SEO, réseaux sociaux et web pour les TPE | Webo"
-  description="Le journal de Webo : des articles concrets sur le SEO, la visibilité sur Google et ChatGPT, et les réseaux sociaux pour les TPE et indépendants."
+  title={t.seo?.titre}
+  description={t.seo?.description}
 >
   <section class="wrap page-tete">
-    <h1 class="disp">Journal</h1>
-    <p class="chapo">Ce que j'apprends sur le terrain, en clair : SEO, Google, IA et réseaux sociaux pour les petites structures.</p>
+    <h1 class="disp">{t.titre}</h1>
+    <p class="chapo" set:html={md(t.chapo)} />
   </section>
   <section class="wrap liste" aria-label="Articles">
     {articles.map((a) => (

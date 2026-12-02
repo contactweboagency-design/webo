@@ -1,0 +1,55 @@
+{
+  "seo": {
+    "titre": "Contact : parlons de votre projet | Webo, par Luc Allain",
+    "description": "Réservez un appel de 30 minutes ou décrivez votre projet : site web, SEO, réseaux, mailing, photo, vidéo ou drone. Réponse sous 48 h ouvrées."
+  },
+  "titre": "On en parle ?",
+  "chapo": "Le plus simple : un appel de 30 minutes en visio, gratuit et sans engagement. Vous préférez écrire ou appeler ? Choisissez ce qui vous arrange, je réponds sous 48 h ouvrées.",
+  "visio": {
+    "surtitre": "Le plus rapide",
+    "titre": "Appel visio de 30 min",
+    "texte": "Choisissez un créneau dans mon agenda. Gratuit, sans engagement.",
+    "bouton": "Réserver →"
+  },
+  "telephone": {
+    "surtitre": "Téléphone",
+    "texte": "Si je suis en tournage, laissez un message, je vous rappelle."
+  },
+  "email": {
+    "surtitre": "Email",
+    "texte": "Pour envoyer un cahier des charges, des photos ou des liens."
+  },
+  "budgets": [
+    "Moins de 1 500 €",
+    "1 500 à 3 000 €",
+    "3 000 à 6 000 €",
+    "Plus de 6 000 €",
+    "À définir ensemble"
+  ],
+  "delais": [
+    "Dès que possible",
+    "D'ici 3 mois",
+    "Plus tard",
+    "Pas de date"
+  ],
+  "ensuite": {
+    "titre": "Et ensuite ?",
+    "etapes": [
+      "**Je lis et je réponds** sous 48 h ouvrées, avec mes questions s'il m'en manque.",
+      "**On s'appelle 30 min** pour comprendre votre activité et vos objectifs.",
+      "**Je vous envoie une proposition** claire : ce que je fais, en combien de temps, pour quel prix.",
+      "**On démarre** quand vous êtes prêt, pas avant."
+    ]
+  },
+  "bonASavoir": {
+    "titre": "Bon à savoir",
+    "points": [
+      "Basé en Alsace, près de Strasbourg. Déplacements partout en France.",
+      "Tarifs photo et vidéo indicatifs sur la page [Photo, vidéo, drone](/photo-video-drone#tarifs)."
+    ]
+  },
+  "merci": {
+    "titre": "Bien reçu, merci !",
+    "chapo": "Je lis votre message et je vous réponds sous 48 h ouvrées. Si c'est urgent, le plus rapide reste de réserver un créneau."
+  }
+}

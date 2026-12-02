@@ -36,3 +36,21 @@ export function collection<T>(fichiers: Record<string, unknown>): T[] {
 export function fichier<T>(m: unknown): T {
   return resoudre(m) as T;
 }
+
+const echapper = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/**
+ * Texte saisi dans l'éditeur -> HTML.
+ * **gras**, ==surligné==, [texte du lien](/adresse), retour à la ligne = saut de ligne.
+ */
+export function md(s?: string): string {
+  if (!s) return '';
+  return echapper(s.trim())
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/==(.+?)==/g, '<mark>$1</mark>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u.replace(/"/g, '&quot;')}">${t}</a>`)
+    .replace(/\n/g, '<br>');
+}
+
+/** Découpe un texte en paragraphes (séparés par une ligne vide). */
+export const paragraphes = (s?: string): string[] => (s ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
