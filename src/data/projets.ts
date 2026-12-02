@@ -7,6 +7,7 @@ import alConfiance from '../assets/projets/anne-lise-confiance.jpg';
 import alConsult from '../assets/projets/anne-lise-consultations.jpg';
 import alLivre from '../assets/projets/anne-lise-livre.jpg';
 import alCharte from '../assets/projets/anne-lise-charte-couverture.jpg';
+import alCouv from '../assets/projets/anne-lise-couverture.jpg';
 import alResume from '../assets/projets/anne-lise-charte-resume.jpg';
 import alLogos from '../assets/projets/anne-lise-charte-logos.jpg';
 import cptsCouverture from '../assets/projets/cpts-couverture.jpg';
@@ -616,8 +617,8 @@ export const projets: Projet[] = [
     annee: '2026',
     teinte: '#FBF5EC',
     statut: 'En cours',
-    image: alCharte,
-    alt: 'Couverture de la nouvelle charte graphique : logo Anne-Lise Collet à l’orange et photo d’Anne-Lise en trail dans les vignes',
+    image: alCouv,
+    alt: 'Nouveau logo d’Anne-Lise Collet à l’orange, au-dessus d’une photo d’elle en trail dans les vignes, cadrée en arche',
     seoTitle: 'Anne-Lise Collet : nouvelle identité et refonte du site d’une diététicienne',
     description:
       'Nouvelle identité visuelle et refonte du site WordPress d’Anne-Lise Collet, diététicienne-nutritionniste à Ottrott et en visio. Projet en cours : charte validée, maquette de l’accueil prête.',
@@ -641,6 +642,7 @@ export const projets: Projet[] = [
       "Sur le site, le chemin vers le rendez-vous est court : un bandeau Doctolib, un bouton orange toujours visible, et les consultations présentées en quatre cartes simples.",
     ],
     galerie: [
+      { src: alCharte, alt: 'Couverture de la charte graphique : logo Anne-Lise Collet et photo d’Anne-Lise en trail dans les vignes', entier: true },
       { src: alLogos, alt: 'Les quatre déclinaisons du logo : principale, en-tête de site, verticale et symbole seul', entier: true },
       { src: alResume, alt: 'La charte en une page : logo, cinq couleurs, typographies, accroche, valeurs et ce qu’il faut éviter', entier: true },
       { src: alConfiance, alt: 'Maquette de la section « Une alimentation simple, plaisir et durable », avec Anne-Lise à son bureau', entier: true },
