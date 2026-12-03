@@ -6,9 +6,9 @@
   "titre": "Salut, moi c'est ==Luc.==",
   "chapo": "Freelance à Strasbourg. Je fais des sites, du SEO, des réseaux, et je fais moi-même les photos, les vidéos et le drone. Un seul interlocuteur, du premier appel à la mise en ligne.",
   "photo": {
-    "src": "src/assets/projets/coulisses-luc.jpg",
-    "alt": "Luc Allain en train de photographier, vu d'en haut par le drone, l'appareil devant le visage",
-    "legende": "En repérage au camping d'Audinac. Oui, c'est le drone qui me photographie."
+    "src": "src/assets/luc-allain-studio-video-strasbourg.jpg",
+    "alt": "Luc Allain, fondateur de Webo, dans un studio photo et vidéo à Strasbourg, devant un fond bleu et rose éclairé",
+    "legende": "En studio, entre deux tournages."
   },
   "sections": [
     {
