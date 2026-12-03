@@ -1,6 +1,6 @@
 ---
 title: "ChatGPT et la recherche : comment être visible sur cette nouvelle porte d'entrée"
-seoTitle: "ChatGPT et SEO : comment être référencé sur les IA en 2026"
+seoTitle: "Référencement IA : comment être cité par ChatGPT en 2026"
 description: "ChatGPT s'appuie sur Bing pour trouver ses sources. Indexation, technique, contenu, E-E-A-T : les étapes pour être cité par les IA génératives."
 date: 2026-01-15
 categorie: "IA"

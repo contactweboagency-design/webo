@@ -1,6 +1,6 @@
 ---
 title: "Différence entre SEO et SEA : tout comprendre pour faire le bon choix"
-seoTitle: "SEO vs SEA : quelle différence ? Le guide simple pour choisir"
+seoTitle: "SEO SEA : quelle différence ? Le guide simple pour choisir"
 description: "Référencement naturel ou payant ? Ce qui les distingue, ce que chacun apporte, et pourquoi une stratégie combinée est souvent la plus efficace."
 date: 2026-03-29
 categorie: "SEO"

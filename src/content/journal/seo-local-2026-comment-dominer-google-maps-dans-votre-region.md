@@ -1,6 +1,6 @@
 ---
 title: "SEO local 2026 : comment dominer Google Maps dans votre région"
-seoTitle: "SEO local 2026 : dominer Google Maps dans votre région"
+seoTitle: "SEO local : référencement Google Maps, le guide 2026"
 description: "Fiche Google Business Profile, avis clients, photos, citations NAP, backlinks locaux, données structurées : le guide complet et un plan d'action sur 90 jours."
 date: 2026-01-16
 categorie: "SEO"
