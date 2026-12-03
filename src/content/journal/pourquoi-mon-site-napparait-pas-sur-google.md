@@ -4,6 +4,9 @@ seoTitle: "Pourquoi mon site n'apparaît pas sur Google ? 7 causes et solutions"
 description: "Site trop récent, robots.txt, noindex, contenu, erreurs techniques, popularité, pénalité : les 7 causes qui empêchent un site d'apparaître sur Google, et quoi faire."
 date: 2026-03-29
 categorie: "SEO"
+offre: services-audit-seo
+ancreOffre: "Consultant SEO à Strasbourg : audit et référencement local"
+lireAussi: [seo-local-2026-comment-dominer-google-maps-dans-votre-region, difference-entre-seo-et-sea-tout-comprendre-pour-faire-le-bon-choix]
 ---
 
 ## Première chose à faire : vérifier l'indexation
@@ -46,7 +49,7 @@ Un hébergeur instable, avec des serveurs qui tombent régulièrement, peut éga
 
 Google ne positionne pas uniquement selon la qualité du contenu. Il tient aussi compte de la popularité de votre site, mesurée notamment par le nombre et la qualité des liens externes qui pointent vers vous (les backlinks).
 
-Un site tout neuf, sans aucun lien entrant, sera naturellement moins visible qu'un site bien établi avec des dizaines de sites partenaires qui le mentionnent. Travailler votre stratégie de netlinking, en obtenant des mentions sur des annuaires, des blogs ou des partenaires, est essentiel pour gagner en autorité aux yeux de Google.
+Un site tout neuf, sans aucun lien entrant, sera naturellement moins visible qu'un site bien établi avec des dizaines de sites partenaires qui le mentionnent. Travailler votre stratégie de netlinking, en obtenant des mentions sur des annuaires, des blogs ou des partenaires, est essentiel pour gagner en autorité aux yeux de Google. Si votre activité est locale, commencez par le [référencement local](/blog/seo-local-2026-comment-dominer-google-maps-dans-votre-region) : fiche Google, avis et cohérence des coordonnées font vite la différence.
 
 ## 7. Votre site a reçu une pénalité Google
 
@@ -58,4 +61,4 @@ Pour vérifier si c'est votre cas, rendez-vous dans la Google Search Console, ru
 
 Diagnostiquer la cause exacte d'un problème d'indexation demande de l'expertise et les bons outils. Chaque site est différent, et ce qui bloque le vôtre peut nécessiter une analyse approfondie.
 
-*Réservez un appel : j'identifie précisément les blocages et je vous propose un plan d'action concret pour retrouver de la visibilité sur Google.*
+*Réservez un appel : j'identifie précisément les blocages, avec un [audit SEO](/services-audit-seo) et je vous propose un plan d'action concret pour retrouver de la visibilité sur Google.*

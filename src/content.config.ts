@@ -10,6 +10,9 @@ const journal = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     categorie: z.string(),
+    offre: z.string().optional(),
+    ancreOffre: z.string().optional(),
+    lireAussi: z.array(z.string()).optional(),
   }),
 });
 

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { BOOKING_URL, SITE_URL } from '../../data/site';
+import { offres } from '../../data/offres';
 
 export async function getStaticPaths() {
   const articles = await getCollection('journal');
@@ -9,6 +10,9 @@ export async function getStaticPaths() {
 }
 const { a } = Astro.props;
 const { Content, headings } = await render(a);
+const toutes = await getCollection('journal');
+const offreLiee = offres.find((o) => o.slug === a.data.offre);
+const lireAussi = (a.data.lireAussi ?? []).map((id) => toutes.find((x) => x.id === id)).filter(Boolean);
 const fmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const sommaire = headings.filter((h) => h.depth === 2);
 const url = `${SITE_URL}/blog/${a.id}`;
@@ -52,6 +56,22 @@ const jsonld = [
       )}
       <div class="prose"><Content /></div>
     </div>
+    {(offreLiee || lireAussi.length > 0) && (
+      <aside class="wrap plus" aria-label="Pour aller plus loin">
+        {offreLiee && (
+          <a class="plus-offre" href={`/${offreLiee.slug}`}>
+            <span class="eyebrow">Mon accompagnement</span>
+            <span class="disp">{a.data.ancreOffre ?? offreLiee.nomCourt} →</span>
+          </a>
+        )}
+        {lireAussi.length > 0 && (
+          <div class="plus-articles">
+            <p class="eyebrow">À lire aussi</p>
+            <ul>{lireAussi.map((x) => <li><a href={`/blog/${x!.id}`}>{x!.data.title}</a></li>)}</ul>
+          </div>
+        )}
+      </aside>
+    )}
     <aside class="wrap encart">
       <div>
         <p class="disp">Vous voulez qu'on regarde votre cas ?</p>
@@ -62,6 +82,13 @@ const jsonld = [
   </article>
 </Base>
 <style>
+  .plus { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px; padding-bottom: 56px; }
+  .plus-offre { display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 3px solid var(--encre); border-radius: var(--radius); text-decoration: none; transition: background .2s, color .2s; }
+  .plus-offre:hover { background: var(--encre); color: var(--papier); }
+  .plus-offre .disp { font-size: clamp(24px, 2.6vw, 34px); }
+  .plus-articles p { margin: 0 0 12px; }
+  .plus-articles ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .plus-articles a { font-weight: 600; }
   .page-tete h1 { font-size: clamp(44px, 6.4vw, 96px); max-width: 18ch; }
   .auteur { margin: 0; font-weight: 600; font-size: 15px; }
   .corps { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 64px; padding-bottom: 72px; }
