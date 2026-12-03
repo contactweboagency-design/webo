@@ -1,17 +1,12 @@
 ---
 import Image from './Img.astro';
-import mkAudinac from '../assets/mockups/audinac-land.jpg';
-import post1 from '../assets/instagram/audinac-post-concerts.jpg';
-import post2 from '../assets/instagram/audinac-post-chalet-premium.jpg';
-import story from '../assets/instagram/audinac-story-piscine.jpg';
-import drone from '../assets/projets/camping-parc-aquatique-vue-drone.jpg';
-import mc from '../assets/projets/hh2-mc.jpg';
-import app1 from '../assets/projets/outsider-roles.png';
-import app2 from '../assets/projets/outsider-buzz.png';
-import app3 from '../assets/projets/outsider-podium.png';
-import charteLogos from '../assets/projets/anne-lise-charte-logos.jpg';
-import charteResume from '../assets/projets/anne-lise-charte-resume.jpg';
-import dehorsLogo from '../assets/labo/dehors-logo.png';
+import { fichier } from '../data/contenu';
+import visuelsJson from '../content/reglages/visuels.json';
+
+// Images modifiables dans Pages CMS (Images des cartes « Ce que je fais »).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const V: any = fichier(visuelsJson) ?? {};
+const vs = V.site ?? {}, vr = V.reseaux ?? {}, vi = V.images ?? {}, va = V.app ?? {}, vc = V.charte ?? {};
 
 interface Props { type: 'site' | 'seo' | 'reseaux' | 'emailing' | 'images' | 'app' | 'charte'; eager?: boolean; sizes?: string; fond?: string }
 const { type, eager = false, sizes = '(max-width: 860px) 92vw, 46vw', fond } = Astro.props;
@@ -20,7 +15,7 @@ const loading = eager ? 'eager' : 'lazy';
 ---
 {type === 'site' && (
   <div class="sv v-site" style={style}>
-    <Image src={mkAudinac} alt="Le site du camping d'Audinac sur ordinateur et téléphone" sizes={sizes} cadre={1.2} loading={loading} />
+    <Image src={vs.image?.src} alt={vs.image?.alt ?? ''} sizes={sizes} cadre={1.2} loading={loading} />
   </div>
 )}
 {type === 'seo' && (
@@ -40,9 +35,9 @@ const loading = eager ? 'eager' : 'lazy';
 )}
 {type === 'reseaux' && (
   <div class="sv v-reseaux" style={style}>
-    <Image class="p p1" src={post1} alt="" widths={[300, 500]} sizes="220px" loading={loading} />
-    <Image class="p p2" src={story} alt="Une story Instagram du camping d'Audinac" widths={[300, 500]} sizes="220px" loading={loading} />
-    <Image class="p p3" src={post2} alt="" widths={[300, 500]} sizes="220px" loading={loading} />
+    <Image class="p p1" src={vr.gauche?.src} alt={vr.gauche?.alt ?? ''} widths={[300, 500]} sizes="220px" loading={loading} />
+    <Image class="p p2" src={vr.centre?.src} alt={vr.centre?.alt ?? ''} widths={[300, 500]} sizes="220px" loading={loading} />
+    <Image class="p p3" src={vr.droite?.src} alt={vr.droite?.alt ?? ''} widths={[300, 500]} sizes="220px" loading={loading} />
   </div>
 )}
 {type === 'emailing' && (
@@ -61,22 +56,22 @@ const loading = eager ? 'eager' : 'lazy';
 )}
 {type === 'images' && (
   <div class="sv v-images" style={style}>
-    <Image class="grand" src={drone} alt="Vue aérienne au drone d'un camping avec piscines et toboggans, prise par Webo" sizes={sizes} cadre={1.2} loading={loading} />
-    <Image class="petit" src={mc} alt="MC au micro, reportage à Where's My Hip Hop" widths={[300, 500]} sizes="200px" loading={loading} />
+    <Image class="grand" src={vi.grande?.src} alt={vi.grande?.alt ?? ''} sizes={sizes} cadre={1.2} loading={loading} />
+    <Image class="petit" src={vi.petite?.src} alt={vi.petite?.alt ?? ''} widths={[300, 500]} sizes="200px" loading={loading} />
   </div>
 )}
 {type === 'app' && (
   <div class="sv v-app" style={style}>
-    <Image class="e e1" src={app1} alt="" widths={[393]} sizes="200px" loading={loading} />
-    <Image class="e e2" src={app2} alt="Écran de jeu de l'app Outsider avec le chrono et le bouton BUZZ" widths={[393]} sizes="220px" loading={loading} />
-    <Image class="e e3" src={app3} alt="" widths={[393]} sizes="200px" loading={loading} />
+    <Image class="e e1" src={va.gauche?.src} alt={va.gauche?.alt ?? ''} widths={[393]} sizes="200px" loading={loading} />
+    <Image class="e e2" src={va.centre?.src} alt={va.centre?.alt ?? ''} widths={[393]} sizes="220px" loading={loading} />
+    <Image class="e e3" src={va.droite?.src} alt={va.droite?.alt ?? ''} widths={[393]} sizes="200px" loading={loading} />
   </div>
 )}
 {type === 'charte' && (
   <div class="sv v-charte" style={style}>
-    <Image class="pl pl1" src={charteResume} alt="" widths={[600, 1056]} sizes="(max-width: 860px) 60vw, 30vw" loading={loading} />
-    <Image class="pl pl2" src={charteLogos} alt="Planche de la charte d'Anne-Lise Collet : les quatre déclinaisons de son logo" widths={[600, 1056]} sizes="(max-width: 860px) 70vw, 34vw" loading={loading} />
-    <Image class="pl pl3" src={dehorsLogo} alt="" widths={[400]} sizes="160px" loading={loading} />
+    <Image class="pl pl1" src={vc.resume?.src} alt={vc.resume?.alt ?? ''} widths={[600, 1056]} sizes="(max-width: 860px) 60vw, 30vw" loading={loading} />
+    <Image class="pl pl2" src={vc.logos?.src} alt={vc.logos?.alt ?? ''} widths={[600, 1056]} sizes="(max-width: 860px) 70vw, 34vw" loading={loading} />
+    <Image class="pl pl3" src={vc.logo?.src} alt={vc.logo?.alt ?? ''} widths={[400]} sizes="160px" loading={loading} />
   </div>
 )}
 <style>

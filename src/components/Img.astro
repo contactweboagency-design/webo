@@ -16,8 +16,8 @@ interface Props {
 }
 const { src, alt, sizes = '100vw', cadre, widths: _w, ...rest } = Astro.props;
 const PALIERS = [360, 480, 640, 800, 960, 1200, 1440, 1600, 1920, 2400, 2880, 3200];
-const widths = [...PALIERS.filter((w) => w < src.width), src.width];
-const ratioImg = src.width / src.height;
+const widths = src ? [...PALIERS.filter((w) => w < src.width), src.width] : [];
+const ratioImg = src ? src.width / src.height : 1;
 const facteur = cadre && ratioImg > cadre ? Math.round((ratioImg / cadre) * 100) / 100 : 1;
 const tailles = facteur === 1
   ? sizes
@@ -28,4 +28,4 @@ const tailles = facteur === 1
       return `${cond ? cond + ' ' : ''}calc(${val} * ${facteur})`;
     }).join(', ');
 ---
-<Image src={src} alt={alt} widths={widths} sizes={tailles} quality={82} {...rest} />
+{src && <Image src={src} alt={alt} widths={widths} sizes={tailles} quality={82} {...rest} />}
