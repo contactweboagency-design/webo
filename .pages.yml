@@ -1381,6 +1381,20 @@ content:
   - name: email
     label: E-mail de contact
     type: string
+  - name: ficheGoogle
+    label: Lien de la fiche Google (Google Maps)
+    type: string
+  - name: verification
+    label: Codes de vérification
+    type: object
+    fields:
+    - name: google
+      label: Google Search Console (balise meta, le code seul)
+      type: string
+    - name: meta
+      label: Meta / Facebook (balise meta, le code seul)
+      type: string
+    description: Inutile si la vérification est faite par le DNS IONOS.
   - name: reseaux
     label: Réseaux sociaux
     type: object

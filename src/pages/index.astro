@@ -6,7 +6,7 @@ import Projets from '../components/Projets.astro';
 import Offres from '../components/Offres.astro';
 import Labo from '../components/Labo.astro';
 import Temoignage from '../components/Temoignage.astro';
-import { SITE_URL, RESEAUX } from '../data/site';
+import { SITE_URL, RESEAUX, TELEPHONE, EMAIL, FICHE_GOOGLE } from '../data/site';
 import { offres } from '../data/offres';
 import { accueil } from '../data/pages';
 
@@ -19,10 +19,14 @@ const jsonld = {
   image: `${SITE_URL}/og.jpg`,
   logo: `${SITE_URL}/apple-touch-icon.png`,
   description: 'Sites web, SEO, réseaux sociaux, mailing, photo, vidéo et drone pour les TPE, campings et pros du bien-être.',
-  founder: { '@type': 'Person', name: 'Luc Allain' },
+  telephone: TELEPHONE.lien.replace(/^tel:/, ''),
+  email: EMAIL,
+  priceRange: '€€',
+  ...(FICHE_GOOGLE ? { hasMap: FICHE_GOOGLE } : {}),
+  founder: { '@type': 'Person', name: 'Luc Allain', url: `${SITE_URL}/a-propos` },
   address: { '@type': 'PostalAddress', addressLocality: 'Strasbourg', addressRegion: 'Grand Est', addressCountry: 'FR' },
   areaServed: { '@type': 'Country', name: 'France' },
-  sameAs: RESEAUX.map((r) => r.url),
+  sameAs: [...RESEAUX.map((r) => r.url), ...(FICHE_GOOGLE ? [FICHE_GOOGLE] : [])],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Offres',

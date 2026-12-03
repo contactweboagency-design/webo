@@ -4,6 +4,10 @@ import data from '../content/reglages/site.json';
 export const BOOKING_URL: string = data.reservation;
 export const TELEPHONE: { affiche: string; lien: string } = data.telephone;
 export const EMAIL: string = data.email;
+/** Fiche d'établissement Google (Google Business Profile). */
+export const FICHE_GOOGLE: string = (data as { ficheGoogle?: string }).ficheGoogle ?? '';
+/** Codes de vérification Google Search Console et Meta (balises meta), vides si vérifié par DNS. */
+export const VERIFICATION: { google?: string; meta?: string } = (data as { verification?: { google?: string; meta?: string } }).verification ?? {};
 
 export const SITE_URL = 'https://www.weboagency.fr';
 

@@ -5,6 +5,11 @@
     "lien": "tel:+33681257700"
   },
   "email": "contact.weboagency@gmail.com",
+  "ficheGoogle": "https://www.google.com/maps?cid=16692875885737542956",
+  "verification": {
+    "google": "",
+    "meta": ""
+  },
   "reseaux": [
     {
       "nom": "Instagram",
