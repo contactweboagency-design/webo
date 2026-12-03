@@ -2,7 +2,7 @@
 // et remplace les chemins d'images par les images optimisées d'Astro.
 import type { ImageMetadata } from 'astro';
 
-const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{jpg,jpeg,png,webp,avif,gif}', { eager: true });
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{jpg,jpeg,png,webp,avif,gif,JPG,JPEG,PNG,WEBP,AVIF,GIF}', { eager: true });
 const RE_IMAGE = /\.(jpe?g|png|webp|avif|gif)$/i;
 
 function image(chemin: string): ImageMetadata {
