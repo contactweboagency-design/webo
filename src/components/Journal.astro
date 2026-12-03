@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+const articles = (await getCollection('journal')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+---
+<section class="journal" aria-labelledby="journal-titre">
+  <div class="wrap interieur">
+    <div class="tete">
+      <h2 id="journal-titre" class="disp">Le journal</h2>
+      <a class="tout" href="/blog">Tous les articles →</a>
+    </div>
+    <ul>
+      {articles.map((a) => (
+        <li>
+          <a href={`/blog/${a.id}`}>
+            <span class="eyebrow">{a.data.categorie}</span>
+            <span class="disp">{a.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .interieur { padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 32px; }
+  .tete { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: end; }
+  h2 { margin: 0; font-size: clamp(48px, 7vw, 104px); }
+  .tout { font-weight: 600; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li a { display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-top: 3px solid var(--encre); text-decoration: none; }
+  li:last-child a { border-bottom: 3px solid var(--encre); }
+  li .disp { font-size: clamp(26px, 3vw, 40px); transition: color .2s; }
+  li a:hover .disp { color: var(--sig); }
+</style>

@@ -1316,6 +1316,16 @@ content:
   - name: categorie
     label: Catégorie
     type: string
+  - name: offre
+    label: Page offre liée (adresse, ex. site-wordpress)
+    type: string
+  - name: ancreOffre
+    label: Texte du lien vers l'offre (mot-clé)
+    type: string
+  - name: lireAussi
+    label: À lire aussi (adresses des articles)
+    type: string
+    list: true
   - name: body
     label: Article
     type: rich-text

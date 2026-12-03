@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjetCarte from '../components/ProjetCarte.astro';
 import ServiceVisuel from '../components/ServiceVisuel.astro';
@@ -22,6 +23,7 @@ const avisClient = o.avis && tousAvis.find((a) => a.auteur === o.avis!.auteur);
 const tailleEx = exemples.length === 1 ? '(max-width: 760px) 92vw, 1240px' : exemples.length === 2 ? '(max-width: 760px) 92vw, 620px' : '(max-width: 760px) 92vw, 33vw';
 const concepts = (o.labo ?? []).map((s) => labo.find((l) => l.slug === s)!).filter(Boolean);
 const autres = offres.filter((x) => x.slug !== o.slug);
+const articles = (await getCollection('journal')).filter((x) => x.data.offre === o.slug).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -248,6 +250,13 @@ const jsonld = [
     ))}
   </section>
 
+  {articles.length > 0 && (
+    <section class="wrap journal" aria-labelledby="journal-t">
+      <h2 id="journal-t" class="disp">Dans le journal</h2>
+      <ul>{articles.map((x) => <li><a href={`/blog/${x.id}`}>{x.data.title}</a></li>)}</ul>
+    </section>
+  )}
+
   <nav class="wrap autres" aria-label="Autres offres">
     <p class="eyebrow">Les autres offres</p>
     <ul>{autres.map((a) => <li><a href={`/${a.slug}`}>{a.nomCourt} →</a></li>)}</ul>
@@ -392,6 +401,10 @@ const jsonld = [
   summary::after { content: '+'; font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1; color: var(--sig); }
   details[open] summary::after { content: '–'; }
   details p { margin: 12px 0 0; max-width: 680px; color: var(--encre-2); }
+  .journal { padding-top: 24px; padding-bottom: 24px; max-width: 960px; margin-left: auto; margin-right: auto; }
+  .journal h2 { margin: 0 0 16px; font-size: clamp(32px, 4vw, 52px); }
+  .journal ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .journal a { font-weight: 600; font-size: 18px; }
   .autres { padding-top: 48px; padding-bottom: 112px; }
   .autres ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .autres a { display: inline-block; text-decoration: none; font-weight: 600; padding: 12px 18px; border: 2px solid var(--encre); border-radius: 999px; }
