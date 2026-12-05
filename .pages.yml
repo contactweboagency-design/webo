@@ -643,6 +643,9 @@ content:
       collapsible:
         collapsed: true
         summary: '{fields.alt}'
+  - name: galerieMosaique
+    label: Galerie en mosaïque (photos de formats variés)
+    type: boolean
   - name: site
     label: Capture du site livré
     type: object

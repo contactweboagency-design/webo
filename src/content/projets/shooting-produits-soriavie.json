@@ -1,0 +1,154 @@
+{
+  "ordre": 125,
+  "slug": "shooting-produits-soriavie",
+  "numero": "13",
+  "titre": "Shooting produits Soriavie",
+  "client": "Soriavie, phytothérapie",
+  "presta": "Shooting photo produits et mises en scène",
+  "categories": [
+    "photo-video"
+  ],
+  "lieu": "France",
+  "annee": "2026",
+  "teinte": "#FFE9C2",
+  "image": "src/assets/projets/soriavie-shooting-03469.jpg",
+  "alt": "Une gélule d'oméga-3 lâchée dans un verre d'eau, à côté du pot, sur un plan de travail en marbre",
+  "seoTitle": "Shooting photo de produits de phytothérapie : Soriavie",
+  "description": "Shooting photo pour Soriavie, distributeur de phytothérapie Soria Natural : des photos de produits soignées, mises en scène dans des gestes du quotidien.",
+  "contexte": [
+    "Soriavie vend des compléments alimentaires et des produits de phytothérapie. Un flacon sur fond blanc ne suffit plus : pour donner envie, les produits doivent vivre dans le quotidien de ceux qui les utilisent.",
+    "Ce shooting, réalisé en novembre 2026, produit une bibliothèque de photos pour le site, les réseaux sociaux et les newsletters."
+  ],
+  "objectifs": [
+    "Mettre en avant les produits avec des photos de qualité",
+    "Les mettre en scène dans des moments de vie : le sommeil, le sport, la cuisine, les petits soins",
+    "Fournir des visuels réutilisables sur le site, les réseaux et le mailing"
+  ],
+  "approche": [
+    "Chaque produit a sa scène : un verre d'eau et une gélule pour les oméga-3, un lit défait pour les compléments du sommeil, un plan de travail de cuisine pour le curcuma. Le produit reste net au premier plan, le décor flou raconte l'usage.",
+    "Lumière naturelle et décors réels, avec quelques ambiances plus sombres pour les produits d'hiver. Les gestes (une main qui ouvre un pot, une gélule qu'on prend, une crème qu'on applique) rendent les photos vivantes."
+  ],
+  "galerieMosaique": true,
+  "galerie": [
+    {
+      "src": "src/assets/projets/soriavie-shooting-03843.jpg",
+      "alt": "Portrait chaleureux : une femme présente un tube de Honey Balm à deux mains",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03550.jpg",
+      "alt": "Des mains ouvrent un pot de Glutamine, sur un canapé à carreaux",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03583.jpg",
+      "alt": "Flacon de collagène liquide et verre d'eau posés sur une table en bois",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03591.jpg",
+      "alt": "Une jeune femme sourit en prenant un comprimé, la boîte de Requilib posée devant elle",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03612.jpg",
+      "alt": "Une femme s'étire au réveil, une boîte de compléments posée sur la couette",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03650.jpg",
+      "alt": "Allongée dans son lit, une femme regarde le flacon de Magvitine qu'elle tient",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03669.jpg",
+      "alt": "Portrait de nuit : une femme tient une boîte de pastilles Pectosor",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03689.jpg",
+      "alt": "Gros plan sur une boîte de pastilles Pectosor tenue en main, ambiance sombre",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03717.jpg",
+      "alt": "Boîte et flacons de Fostprint Plus sur une table de chevet, une personne dort au second plan",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03734.jpg",
+      "alt": "Un homme endormi, une boîte de Sedaner posée près de son visage",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03745.jpg",
+      "alt": "Un pot de Gelée royale tenu dans la main, sur fond de drap gris",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03747.jpg",
+      "alt": "Une boîte de Prêle au premier plan, un homme se détend sur un canapé flou",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03762.jpg",
+      "alt": "Flacon d'oméga-3 sur un plan de travail noir, salon flou en arrière-plan",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03769.jpg",
+      "alt": "Pot de Curcumasor au premier plan, un homme cuisine en arrière-plan",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03782.jpg",
+      "alt": "Deux mains encadrent une boîte de Periodol",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03788.jpg",
+      "alt": "Boîte de Spirulina et gélules noires sur une table, une femme en tenue de sport de dos",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03796.jpg",
+      "alt": "Deux mains présentent une boîte de Dologen sur fond sombre",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03810.jpg",
+      "alt": "Une femme boit une dose de collagène liquide derrière le flacon",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03836.jpg",
+      "alt": "Portrait en extérieur : une femme au bandeau rouge tient un pot de Magvitine",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03872.jpg",
+      "alt": "Un sac à main en cuir ouvert, rempli de produits Soria Natural",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03880.jpg",
+      "alt": "Un tube de Honey Balm tenu contre un cardigan noir",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03901.jpg",
+      "alt": "Application du gel Calmogel sur l'avant-bras",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03943.jpg",
+      "alt": "Massage de la crème sur l'avant-bras, boîte de Calmogel posée sur du marbre",
+      "entier": true
+    },
+    {
+      "src": "src/assets/projets/soriavie-shooting-03954.jpg",
+      "alt": "Un tube de Honey Balm pressé sur l'avant-bras",
+      "entier": true
+    }
+  ]
+}

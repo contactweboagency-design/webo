@@ -42,6 +42,8 @@ export interface Projet {
   objectifs?: string[];
   approche?: string[];
   galerie?: Visuel[];
+  /** Galerie en mosaïque (colonnes), pour des photos de formats variés. */
+  galerieMosaique?: boolean;
   /** Publications Instagram liées au projet. */
   posts?: { label: string; url: string }[];
   /** Réels Instagram intégrés en haut de la page (identifiant du post). */
