@@ -1372,6 +1372,157 @@ content:
       collapsible:
         collapsed: true
         summary: '{fields.auteur}'
+- name: visuels
+  label: Images des cartes « Ce que je fais »
+  type: file
+  path: src/content/reglages/visuels.json
+  format: json
+  fields:
+  - name: site
+    label: Site web
+    type: object
+    description: Image de la carte (accueil et page de l'offre).
+    fields:
+    - name: image
+      label: Capture du site
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+  - name: reseaux
+    label: Réseaux sociaux
+    type: object
+    description: 3 visuels : post à gauche, story au centre, post à droite.
+    fields:
+    - name: gauche
+      label: Post de gauche
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+    - name: centre
+      label: Story du centre
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+    - name: droite
+      label: Post de droite
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+  - name: images
+    label: Photo, vidéo, drone
+    type: object
+    description: Grande photo en fond et petite photo en vignette.
+    fields:
+    - name: grande
+      label: Grande photo
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+    - name: petite
+      label: Petite photo
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+  - name: app
+    label: Création d'application
+    type: object
+    description: 3 écrans : gauche, centre, droite.
+    fields:
+    - name: gauche
+      label: Écran de gauche
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+    - name: centre
+      label: Écran du centre
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+    - name: droite
+      label: Écran de droite
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+  - name: charte
+    label: Charte graphique
+    type: object
+    description: 2 planches et un logo.
+    fields:
+    - name: resume
+      label: Planche de résumé
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+    - name: logos
+      label: Planche des logos
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
+    - name: logo
+      label: Petit logo
+      type: object
+      fields:
+      - name: src
+        label: Image
+        type: image
+      - name: alt
+        label: Description de l'image (accessibilité, SEO)
+        type: string
 - name: reglages
   label: Réglages du site
   type: file

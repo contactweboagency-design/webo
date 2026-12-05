@@ -1,0 +1,60 @@
+{
+  "site": {
+    "image": {
+      "src": "src/assets/mockups/audinac-land.jpg",
+      "alt": "Le site du camping d'Audinac sur ordinateur et téléphone"
+    }
+  },
+  "reseaux": {
+    "gauche": {
+      "src": "src/assets/instagram/audinac-post-concerts.jpg",
+      "alt": ""
+    },
+    "centre": {
+      "src": "src/assets/instagram/audinac-story-piscine.jpg",
+      "alt": "Une story Instagram du camping d'Audinac"
+    },
+    "droite": {
+      "src": "src/assets/instagram/audinac-post-chalet-premium.jpg",
+      "alt": ""
+    }
+  },
+  "images": {
+    "grande": {
+      "src": "src/assets/projets/camping-parc-aquatique-vue-drone.jpg",
+      "alt": "Vue aérienne au drone d'un camping avec piscines et toboggans, prise par Webo"
+    },
+    "petite": {
+      "src": "src/assets/projets/hh2-mc.jpg",
+      "alt": "MC au micro, reportage à Where's My Hip Hop"
+    }
+  },
+  "app": {
+    "gauche": {
+      "src": "src/assets/projets/outsider-roles.png",
+      "alt": ""
+    },
+    "centre": {
+      "src": "src/assets/projets/outsider-buzz.png",
+      "alt": "Écran de jeu de l'app Outsider avec le chrono et le bouton BUZZ"
+    },
+    "droite": {
+      "src": "src/assets/projets/outsider-podium.png",
+      "alt": ""
+    }
+  },
+  "charte": {
+    "resume": {
+      "src": "src/assets/projets/anne-lise-charte-resume.jpg",
+      "alt": ""
+    },
+    "logos": {
+      "src": "src/assets/projets/anne-lise-charte-logos.jpg",
+      "alt": "Planche de la charte d'Anne-Lise Collet : les quatre déclinaisons de son logo"
+    },
+    "logo": {
+      "src": "src/assets/labo/dehors-logo.png",
+      "alt": ""
+    }
+  }
+}
