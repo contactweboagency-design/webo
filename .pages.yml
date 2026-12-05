@@ -1319,6 +1319,15 @@ content:
   - name: categorie
     label: Catégorie
     type: string
+  - name: image
+    label: Image de couverture
+    type: image
+    description: 'Affichée sur la liste du Journal, en haut de l''article et dans les articles liés. Format paysage conseillé (3:2).'
+    options:
+      path: src/assets/journal
+  - name: imageAlt
+    label: Description de l'image de couverture (accessibilité)
+    type: string
   - name: offre
     label: Page offre liée (adresse, ex. site-wordpress)
     type: string
@@ -1332,6 +1341,7 @@ content:
   - name: body
     label: Article
     type: rich-text
+    description: 'Pour une image dans le texte : bouton image de l''éditeur. Une légende s''ajoute avec le champ « titre » de l''image.'
 - name: avis
   label: Avis Google
   type: file

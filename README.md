@@ -17,6 +17,7 @@ npm run build    # site statique dans dist/
 | Couleurs, typo, boutons | `src/styles/global.css` (variables en haut du fichier) |
 | Projets à la une | `src/data/projets.ts` et photos dans `src/assets/projets/` |
 | Offres, Labo, lien de réservation | `src/data/site.ts` |
+| Journal : couverture et images | Pages CMS > Journal (champ « Image de couverture » ; images dans l'article via l'éditeur ; légende = ligne en italique sous l'image) |
 | Sections de l'accueil | `src/components/` |
 | Logo (masques PNG) | `public/logo/`, à remplacer par des SVG exportés de Figma |
 

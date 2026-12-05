@@ -3,6 +3,10 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { BOOKING_URL, SITE_URL } from '../../data/site';
 import { offres } from '../../data/offres';
+import Couverture from '../../components/Couverture.astro';
+import ArticleCarte from '../../components/ArticleCarte.astro';
+import { couverture, couleurCategorie, dateLongue, tempsLecture } from '../../data/journal';
+
 
 export async function getStaticPaths() {
   const articles = await getCollection('journal');
@@ -13,7 +17,10 @@ const { Content, headings } = await render(a);
 const toutes = await getCollection('journal');
 const offreLiee = offres.find((o) => o.slug === a.data.offre);
 const lireAussi = (a.data.lireAussi ?? []).map((id) => toutes.find((x) => x.id === id)).filter(Boolean);
-const fmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmt = dateLongue;
+const minutes = tempsLecture(a);
+const cat = couleurCategorie(a.data.categorie);
+const cover = couverture(a);
 const sommaire = headings.filter((h) => h.depth === 2);
 const url = `${SITE_URL}/blog/${a.id}`;
 const jsonld = [
@@ -26,6 +33,7 @@ const jsonld = [
     author: { '@type': 'Person', name: 'Luc Allain', url: `${SITE_URL}/a-propos` },
     publisher: { '@id': `${SITE_URL}/#webo` },
     mainEntityOfPage: url,
+    ...(cover ? { image: new URL(cover.src, SITE_URL).href } : {}),
     inLanguage: 'fr-FR',
   },
   {
@@ -45,8 +53,16 @@ const jsonld = [
       <nav class="fil" aria-label="Fil d'Ariane"><a href="/blog">Journal</a><span aria-hidden="true">/</span><span>{a.data.categorie}</span></nav>
       <h1 class="disp">{a.data.title}</h1>
       <p class="chapo">{a.data.description}</p>
-      <p class="auteur">Par Luc Allain · <time datetime={a.data.date.toISOString()}>{fmt.format(a.data.date)}</time></p>
+      <p class="auteur">
+        <span class="cat" style={`--fond:${cat.fond};--texte:${cat.texte}`}>{a.data.categorie}</span>
+        <span>Par Luc Allain</span>
+        <span>·</span>
+        <time datetime={a.data.date.toISOString()}>{fmt.format(a.data.date)}</time>
+        <span>·</span>
+        <span>{minutes} min de lecture</span>
+      </p>
     </header>
+    <div class="wrap hero"><Couverture article={a} cadre={cover ? 21 / 9 : 21 / 7} sizes="(max-width: 1360px) 100vw, 1360px" eager /></div>
     <div class="wrap corps">
       {sommaire.length > 2 && (
         <aside class="sommaire" aria-label="Sommaire">
@@ -67,7 +83,7 @@ const jsonld = [
         {lireAussi.length > 0 && (
           <div class="plus-articles">
             <p class="eyebrow">À lire aussi</p>
-            <ul>{lireAussi.map((x) => <li><a href={`/blog/${x!.id}`}>{x!.data.title}</a></li>)}</ul>
+            <div class="plus-grille">{lireAussi.map((x) => <ArticleCarte article={x!} />)}</div>
           </div>
         )}
       </aside>
@@ -82,15 +98,18 @@ const jsonld = [
   </article>
 </Base>
 <style>
-  .plus { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px; padding-bottom: 56px; }
+  .plus { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-bottom: 56px; }
   .plus-offre { display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 3px solid var(--encre); border-radius: var(--radius); text-decoration: none; transition: background .2s, color .2s; }
   .plus-offre:hover { background: var(--encre); color: var(--papier); }
   .plus-offre .disp { font-size: clamp(24px, 2.6vw, 34px); }
   .plus-articles p { margin: 0 0 12px; }
-  .plus-articles ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .plus-articles a { font-weight: 600; }
+  .plus-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+  .plus-grille :global(h2) { font-size: clamp(22px, 2vw, 28px); }
+  .plus-grille :global(.desc), .plus-grille :global(.lire) { display: none; }
   .page-tete h1 { font-size: clamp(44px, 6.4vw, 96px); max-width: 18ch; }
-  .auteur { margin: 0; font-weight: 600; font-size: 15px; }
+  .auteur { margin: 0; font-weight: 600; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .auteur .cat { background: var(--fond); color: var(--texte); border: 2px solid var(--encre); padding: 4px 12px; border-radius: 999px; }
+  .hero { padding-bottom: 56px; }
   .corps { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 64px; padding-bottom: 72px; }
   .corps:not(:has(.sommaire)) { grid-template-columns: minmax(0, 1fr); }
   .sommaire { position: sticky; top: 112px; align-self: start; font-size: 15px; }

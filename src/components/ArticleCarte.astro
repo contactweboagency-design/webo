@@ -1,0 +1,36 @@
+---
+import Couverture from './Couverture.astro';
+import { couleurCategorie, dateCourte, tempsLecture, type Article } from '../data/journal';
+interface Props { article: Article; grand?: boolean; eager?: boolean }
+const { article: a, grand = false, eager = false } = Astro.props;
+const { fond, texte } = couleurCategorie(a.data.categorie);
+---
+<a class:list={['carte', { grand }]} href={`/blog/${a.id}`}>
+  <Couverture article={a} cadre={grand ? 4 / 3 : 3 / 2} sizes={grand ? '(max-width: 900px) 100vw, 680px' : '(max-width: 760px) 100vw, 440px'} eager={eager} />
+  <div class="texte">
+    <p class="meta">
+      <span class="cat" style={`--fond:${fond};--texte:${texte}`}>{a.data.categorie}</span>
+      <time datetime={a.data.date.toISOString()}>{dateCourte.format(a.data.date)}</time>
+      <span>· {tempsLecture(a)} min de lecture</span>
+    </p>
+    <h2 class="disp">{a.data.title}</h2>
+    <p class="desc">{a.data.description}</p>
+    <span class="lire">Lire l'article →</span>
+  </div>
+</a>
+<style>
+  .carte { display: flex; flex-direction: column; gap: 20px; text-decoration: none; height: 100%; }
+  .texte { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; font-weight: 600; }
+  .cat { background: var(--fond); color: var(--texte); border: 2px solid var(--encre); padding: 4px 12px; border-radius: 999px; }
+  h2 { margin: 0; font-size: clamp(28px, 2.6vw, 38px); line-height: .95; text-wrap: balance; transition: color .2s; }
+  .carte:hover h2 { color: var(--sig); }
+  .desc { margin: 0; color: var(--encre-2); font-size: 16px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .lire { margin-top: auto; font-weight: 600; }
+  .carte:hover .lire { text-decoration: underline; text-decoration-color: var(--sig); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .grand { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .grand h2 { font-size: clamp(38px, 4.6vw, 68px); }
+  .grand .desc { font-size: 18px; -webkit-line-clamp: 4; }
+  .grand .texte { flex: initial; gap: 18px; }
+  @media (max-width: 900px) { .grand { grid-template-columns: 1fr; } }
+</style>

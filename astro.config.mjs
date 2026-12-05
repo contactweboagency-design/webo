@@ -1,9 +1,12 @@
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
+import { imagesJournal } from './scripts/plugin-images-journal.mjs';
 
 export default defineConfig({
   site: 'https://www.weboagency.fr',
   // URLs sans slash final, comme sur l'ancien site Webflow.
   trailingSlash: 'never',
+  markdown: { processor: satteri({ mdastPlugins: [imagesJournal] }) },
   build: { format: 'file' },
   // Anciennes URLs Webflow : pages de redirection statiques (GitHub Pages ne gère pas les 301).
   // Les jokers (/work/*, /blog-categories/*) sont traités dans 404.astro.
