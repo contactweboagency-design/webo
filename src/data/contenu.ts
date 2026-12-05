@@ -5,7 +5,7 @@ import type { ImageMetadata } from 'astro';
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{jpg,jpeg,png,webp,avif,gif,JPG,JPEG,PNG,WEBP,AVIF,GIF}', { eager: true });
 const RE_IMAGE = /\.(jpe?g|png|webp|avif|gif)$/i;
 
-function image(chemin: string): ImageMetadata {
+export function image(chemin: string): ImageMetadata {
   const cle = '/' + chemin.replace(/^\/+/, '');
   const trouve = images[cle];
   if (!trouve) throw new Error(`Image introuvable : ${chemin} (elle doit être dans src/assets)`);

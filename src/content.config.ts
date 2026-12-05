@@ -12,6 +12,8 @@ const journal = defineCollection({
     categorie: z.string(),
     offre: z.string().optional(),
     ancreOffre: z.string().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
     lireAussi: z.array(z.string()).optional(),
   }),
 });

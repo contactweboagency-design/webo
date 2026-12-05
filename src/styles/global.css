@@ -78,5 +78,11 @@ a { color: inherit; }
 .prose h3 { font-family: var(--display); font-weight: 700; font-stretch: 85%; font-size: 26px; line-height: 1.1; margin: 36px 0 12px; }
 .prose a { text-decoration-color: var(--sig); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .prose code { background: var(--papier-2); padding: 2px 6px; border-radius: 6px; font-size: .9em; }
-.prose blockquote { margin: 24px 0; padding-left: 20px; border-left: 4px solid var(--sig); }
+.prose blockquote { margin: 40px 0; padding: 4px 0 4px 24px; border-left: 6px solid var(--sig); font-family: var(--display); font-weight: 700; font-stretch: 85%; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
+.prose blockquote p { margin: 0; }
+.prose p:has(> img) { margin: 40px 0; }
+.prose p > img { width: 100%; height: auto; border-radius: 20px; border: 3px solid var(--encre); }
+.prose p > img + em, .prose p > br + em { display: block; margin-top: 10px; font-style: normal; font-size: 14px; font-weight: 600; color: var(--encre-2); }
+.prose hr { border: 0; border-top: 3px solid var(--encre); margin: 48px 0; }
+.prose > p:first-child { font-size: 20px; }
 .prose li { margin: 6px 0; }
