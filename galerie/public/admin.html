@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin galeries · Webo</title>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<!-- Connexion -->
+<main class="ecran" id="vueLogin" hidden>
+  <form class="carte" id="formLogin">
+    <span class="signature"><span class="logo" role="img" aria-label="Webo"><i></i><b></b></span></span>
+    <h1 class="disp">Galeries</h1>
+    <div class="champ"><label for="lId">Identifiant</label><input id="lId" name="identifiant" autocomplete="username" required></div>
+    <div class="champ"><label for="lMdp">Mot de passe</label><input id="lMdp" name="mot_de_passe" type="password" autocomplete="current-password" required></div>
+    <p class="erreur" id="loginErreur" hidden></p>
+    <button class="btn btn--sig" type="submit">Se connecter</button>
+  </form>
+</main>
+
+<div id="vueApp" hidden>
+  <header class="tete">
+    <a class="signature" href="#"><span class="logo" aria-hidden="true"><i></i><b></b></span>Galeries</a>
+    <div class="jauge" id="jauge" title="Espace utilisé"><span class="jauge__barre"><i id="jaugeRemplie"></i></span><span id="jaugeTexte"></span></div>
+    <button class="btn btn--petit" id="btnLogout" type="button">Déconnexion</button>
+  </header>
+
+  <!-- Liste -->
+  <section class="wrap" id="vueListe" hidden>
+    <div class="titre-ligne">
+      <h1 class="disp">Galeries</h1>
+      <button class="btn btn--sig" id="btnNouvelle" type="button">+ Nouvelle galerie</button>
+    </div>
+    <div class="filtres" role="tablist">
+      <button class="filtre on" data-f="toutes" type="button">Toutes</button>
+      <button class="filtre" data-f="active" type="button">Actives</button>
+      <button class="filtre" data-f="archivee" type="button">Archivées</button>
+      <button class="filtre" data-f="expiree" type="button">Expirées</button>
+    </div>
+    <div class="liste" id="liste"></div>
+  </section>
+
+  <!-- Détail -->
+  <section class="wrap" id="vueDetail" hidden>
+    <a class="retour" href="#">← Toutes les galeries</a>
+    <div class="titre-ligne">
+      <div>
+        <p class="eyebrow muted" id="dClient"></p>
+        <h1 class="disp" id="dTitre"></h1>
+        <p id="dEtat"></p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--ghost" id="dVoir" target="_blank" rel="noopener">Voir comme le client</a>
+        <button class="btn btn--sig" id="dCopier" type="button">Copier le lien</button>
+      </div>
+    </div>
+    <p class="lien"><code id="dLien"></code><span id="dMdpInfo"></span></p>
+
+    <div class="colonnes">
+      <div>
+        <div class="depot" id="depot">
+          <input type="file" id="inputFichiers" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" hidden>
+          <p><strong>Glisse tes photos et vidéos ici</strong></p>
+          <p class="muted">JPEG et MP4, sans limite de taille. La version web est créée automatiquement.</p>
+          <button class="btn btn--encre" type="button" id="btnChoisir">Choisir des fichiers</button>
+        </div>
+        <div class="file" id="file" hidden>
+          <div class="file__tete"><strong id="fileTitre"></strong><span id="fileVitesse" class="muted"></span></div>
+          <div class="progression"><i id="fileBarre"></i></div>
+          <ul id="fileListe"></ul>
+        </div>
+        <div class="fichiers-tete"><h2>Fichiers</h2><span class="muted" id="dCompte"></span></div>
+        <div class="fichiers" id="fichiers"></div>
+      </div>
+
+      <aside class="cote">
+        <form class="bloc" id="formReglages">
+          <h2>Réglages</h2>
+          <div class="champ"><label for="rTitre">Titre</label><input id="rTitre" name="titre" required></div>
+          <div class="champ"><label for="rClient">Client</label><input id="rClient" name="client"></div>
+          <div class="champ"><label for="rMdp">Mot de passe (facultatif)</label><input id="rMdp" name="mot_de_passe" placeholder="Laisser vide = lien seul"></div>
+          <label class="case"><input type="checkbox" name="notifier"> M'avertir par email des ouvertures</label>
+          <label class="case"><input type="checkbox" name="archivee"> Archivée (n'expire jamais)</label>
+          <button class="btn btn--encre" type="submit">Enregistrer</button>
+        </form>
+        <div class="bloc">
+          <h2>Logo du client</h2>
+          <div class="logo-apercu" id="logoApercu"><span class="muted">Aucun logo</span></div>
+          <div class="actions">
+            <label class="btn btn--ghost btn--petit">Choisir un logo<input type="file" id="inputLogo" accept="image/*" hidden></label>
+            <button class="btn btn--petit" id="btnLogoSuppr" type="button" hidden>Retirer</button>
+          </div>
+        </div>
+        <div class="bloc">
+          <h2>Durée</h2>
+          <p id="dExpire"></p>
+          <div class="actions">
+            <button class="btn btn--ghost btn--petit" id="btnProlonger" type="button">Prolonger de 90 jours</button>
+          </div>
+        </div>
+        <div class="bloc" id="blocSelections">
+          <h2>Sélections reçues</h2>
+          <div id="selections"><p class="muted">Aucune pour l'instant.</p></div>
+        </div>
+        <div class="bloc">
+          <h2>Activité</h2>
+          <p class="muted" id="dStats"></p>
+          <ul class="activite" id="activite"></ul>
+        </div>
+        <button class="btn btn--danger" id="btnSupprimer" type="button">Supprimer la galerie</button>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- Nouvelle galerie -->
+<div class="modale" id="mNouvelle" hidden>
+  <form class="carte" id="formNouvelle">
+    <h2 class="disp">Nouvelle galerie</h2>
+    <div class="champ"><label for="nTitre">Titre</label><input id="nTitre" name="titre" required placeholder="Shooting produits, novembre 2026"></div>
+    <div class="champ"><label for="nClient">Client</label><input id="nClient" name="client" placeholder="Eva Cosmétiques"></div>
+    <div class="champ"><label for="nMdp">Mot de passe (facultatif)</label><input id="nMdp" name="mot_de_passe" placeholder="Laisser vide = lien seul"></div>
+    <label class="case"><input type="checkbox" name="notifier" checked> M'avertir par email des ouvertures</label>
+    <label class="case"><input type="checkbox" name="archivee"> Archivée (n'expire jamais)</label>
+    <div class="actions"><button class="btn btn--sig" type="submit">Créer</button><button class="btn" type="button" data-fermer>Annuler</button></div>
+  </form>
+</div>
+
+<script src="/admin.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>{{TITRE}} · Galerie Webo</title>
+<meta property="og:title" content="{{TITRE}}">
+<meta property="og:description" content="Vos photos sont prêtes · Webo">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/galerie.css">
+</head>
+<body data-id="{{ID}}">
+<header class="hero" id="hero">
+  <div class="hero__img" id="heroImg"></div>
+  <div class="hero__haut">
+    <div class="hero__logo" id="logoClient" hidden><img alt=""></div>
+    <a class="signature signature--clair" href="https://weboagency.fr" target="_blank" rel="noopener"><span class="logo" role="img" aria-label="Webo"><i></i><b></b></span></a>
+  </div>
+  <div class="hero__bas">
+    <p class="eyebrow">{{CLIENT}}</p>
+    <h1 class="disp">{{TITRE}}</h1>
+    <p class="hero__meta" id="meta"></p>
+    <a class="btn btn--sig" href="#galerie">Voir la galerie</a>
+  </div>
+</header>
+
+<div class="barre" id="galerie">
+  <div class="barre__in" id="barreNormale">
+    <button class="btn btn--sig" id="btnTout" type="button">Tout télécharger</button>
+    <button class="btn btn--ghost" id="btnSelect" type="button">Sélectionner</button>
+    <button class="btn btn--ghost" id="btnFav" type="button" aria-pressed="false">♥ <span class="lib-fav">Favoris</span> <span id="nbFav">0</span></button>
+  </div>
+  <div class="barre__in" id="barreSelection" hidden>
+    <strong id="nbSel">0 sélectionné</strong>
+    <button class="btn btn--ghost btn--petit" id="btnSelTout" type="button">Tout sélectionner</button>
+    <button class="btn btn--sig" id="btnDlSel" type="button" disabled>Télécharger la sélection</button>
+    <button class="btn btn--petit" id="btnSelAnnuler" type="button">Annuler</button>
+  </div>
+</div>
+
+<div class="bandeau-fav" id="bandeauFav" hidden>
+  <p><strong>Vos favoris.</strong> Envoyez-les au photographe pour lui indiquer votre sélection, ou téléchargez-les.</p>
+  <div class="actions">
+    <button class="btn btn--encre" id="btnEnvoyerFav" type="button">Envoyer ma sélection</button>
+    <button class="btn btn--ghost" id="btnDlFav" type="button">Télécharger mes favoris</button>
+  </div>
+</div>
+
+<main class="grille" id="grille" aria-live="polite"></main>
+<p class="vide muted" id="vide" hidden></p>
+
+<footer class="pied">
+  <a class="signature" href="https://weboagency.fr" target="_blank" rel="noopener"><span class="logo" aria-hidden="true"><i></i><b></b></span>Galerie préparée par Luc Allain</a>
+  <p class="muted" id="piedExpire"></p>
+</footer>
+
+<!-- Visionneuse -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Visionneuse">
+  <div class="lb__haut">
+    <span id="lbCompteur"></span>
+    <div class="actions">
+      <button class="lb__btn" id="lbFav" type="button" aria-label="Ajouter aux favoris">♡</button>
+      <button class="lb__btn" id="lbDl" type="button" aria-label="Télécharger">↓</button>
+      <button class="lb__btn" id="lbFermer" type="button" aria-label="Fermer">✕</button>
+    </div>
+  </div>
+  <div class="lb__scene" id="lbScene"></div>
+  <button class="lb__nav lb__nav--g" id="lbPrec" type="button" aria-label="Précédente">‹</button>
+  <button class="lb__nav lb__nav--d" id="lbSuiv" type="button" aria-label="Suivante">›</button>
+  <p class="lb__nom" id="lbNom"></p>
+</div>
+
+<!-- Choix de qualité -->
+<div class="modale" id="mQualite" hidden>
+  <div class="carte">
+    <h2 class="disp" id="mQualiteTitre">Télécharger</h2>
+    <p class="muted" id="mQualiteInfo"></p>
+    <button class="choix" type="button" data-v="o"><strong>Pleine qualité</strong><span>Pour l'impression et l'archivage</span><em id="poidsO"></em></button>
+    <button class="choix" type="button" data-v="w"><strong>Format web</strong><span>Plus léger, idéal pour un site ou les réseaux</span><em id="poidsW"></em></button>
+    <button class="btn" type="button" data-fermer>Annuler</button>
+  </div>
+</div>
+
+<!-- Envoi des favoris -->
+<div class="modale" id="mEnvoi" hidden>
+  <form class="carte" id="formEnvoi">
+    <h2 class="disp">Envoyer ma sélection</h2>
+    <p class="muted" id="envoiInfo"></p>
+    <div class="champ"><label for="eNom">Votre nom</label><input id="eNom" name="nom" required autocomplete="name"></div>
+    <div class="champ"><label for="eEmail">Votre email (facultatif)</label><input id="eEmail" name="email" type="email" autocomplete="email"></div>
+    <div class="champ"><label for="eMsg">Message (facultatif)</label><textarea id="eMsg" name="message" rows="4" placeholder="Retouches souhaitées, usage prévu…"></textarea></div>
+    <p class="erreur" id="envoiErreur" hidden></p>
+    <div class="actions"><button class="btn btn--sig" type="submit">Envoyer</button><button class="btn" type="button" data-fermer>Annuler</button></div>
+  </form>
+</div>
+
+<form id="formZip" method="post" hidden><input name="ids"><input name="v"></form>
+<script src="/galerie.js" type="module"></script>
+</body>
+</html>
