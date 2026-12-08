@@ -1,0 +1,72 @@
+# Déploie l'espace galeries (dossier galerie/) sur Cloudflare.
+# Secret GitHub requis : CLOUDFLARE_API_TOKEN (Workers, R2, D1, DNS de weboagency.fr).
+name: Déployer la galerie
+
+on:
+  push:
+    branches: [main, claude/project-thread-g6c5sp]
+    paths: ['galerie/**', '.github/workflows/galerie.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: galerie
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: 718f7e507b72b7b8f0b63b8e8bb0bb1c
+  CF_API: https://api.cloudflare.com/client/v4
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: galerie
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+
+      - name: Bucket R2
+        run: npx wrangler r2 bucket info webo-galerie >/dev/null 2>&1 || npx wrangler r2 bucket create webo-galerie
+
+      - name: Base D1
+        run: |
+          ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$CF_API/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database?name=webo-galerie" | jq -r '.result[0].uuid // empty')
+          if [ -z "$ID" ]; then
+            ID=$(curl -s -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "content-type: application/json" \
+              -d '{"name":"webo-galerie","primary_location_hint":"weur"}' "$CF_API/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database" | jq -r '.result.uuid')
+          fi
+          echo "D1 : $ID"
+          sed -i "s/A_REMPLACER_PAR_L_ID_DONNE_PAR_WRANGLER/$ID/" wrangler.toml
+          npx wrangler d1 execute webo-galerie --remote --file=schema.sql -y
+
+      - name: Sous-domaine workers.dev
+        run: |
+          S=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$CF_API/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | jq -r '.result.subdomain // empty')
+          if [ -z "$S" ]; then
+            curl -s -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "content-type: application/json" \
+              -d '{"subdomain":"weboagency"}' "$CF_API/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | jq -c '.success,.errors'
+          fi
+
+      - name: Déploiement
+        run: npx wrangler deploy
+
+      - name: Secret de session (une seule fois)
+        run: |
+          if ! npx wrangler secret list --format json | jq -e '.[] | select(.name=="SESSION_SECRET")' >/dev/null; then
+            openssl rand -hex 32 | npx wrangler secret put SESSION_SECRET
+          fi
+
+      - name: Domaine galerie.weboagency.fr
+        continue-on-error: true
+        run: |
+          ZONE=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$CF_API/zones?name=weboagency.fr" | jq -r '.result[0].id')
+          STATUS=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$CF_API/zones/$ZONE" | jq -r '.result.status')
+          echo "Zone weboagency.fr : $STATUS"
+          curl -s -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "content-type: application/json" \
+            -d "{\"hostname\":\"galerie.weboagency.fr\",\"service\":\"webo-galerie\",\"zone_id\":\"$ZONE\",\"environment\":\"production\"}" \
+            "$CF_API/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/domains" | jq -c '.success,.errors'
