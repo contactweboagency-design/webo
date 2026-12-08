@@ -1,0 +1,31 @@
+# Espace galeries clients de Webo (galerie.weboagency.fr)
+# Guide d'installation : voir README.md dans ce dossier.
+name = "webo-galerie"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[r2_buckets]]
+binding = "FICHIERS"
+bucket_name = "webo-galerie"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "webo-galerie"
+database_id = "A_REMPLACER_PAR_L_ID_DONNE_PAR_WRANGLER"
+
+[triggers]
+# Tous les jours à 4 h (UTC) : rappels d'expiration et suppression des galeries expirées.
+crons = ["0 4 * * *"]
+
+[vars]
+SITE_URL = "https://galerie.weboagency.fr"
+NOM_ADMIN = "Luc"
+DUREE_JOURS = "90"
+DELAI_SUPPRESSION_JOURS = "7"
+# Secrets à définir avec `npx wrangler secret put` :
+# ADMIN_PASSWORD, SESSION_SECRET, BREVO_API_KEY, EMAIL_ADMIN
