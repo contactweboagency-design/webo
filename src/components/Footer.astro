@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { BOOKING_URL, RESEAUX } from '../data/site';
+import { BOOKING_URL, RESEAUX, TELEPHONE, EMAIL, FICHE_GOOGLE } from '../data/site';
 import { offres } from '../data/offres';
 import { pied } from '../data/pages';
 ---
@@ -24,6 +24,16 @@ import { pied } from '../data/pages';
         </ul>
       </div>
       <div>
+        <p class="eyebrow">Contact</p>
+        <address>
+          <ul>
+            <li><a href={TELEPHONE.lien}>{TELEPHONE.affiche}</a></li>
+            <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            <li>{FICHE_GOOGLE ? <a href={FICHE_GOOGLE} target="_blank" rel="noopener">Strasbourg, Bas-Rhin</a> : 'Strasbourg, Bas-Rhin'}</li>
+          </ul>
+        </address>
+      </div>
+      <div>
         <p class="eyebrow">Suivre</p>
         <ul>{RESEAUX.map((r) => <li><a href={r.url} rel="me noopener" target="_blank">{r.nom}</a></li>)}</ul>
       </div>
@@ -43,6 +53,8 @@ import { pied } from '../data/pages';
   .gros:hover { text-decoration: underline; text-decoration-thickness: 6px; text-underline-offset: 10px; }
   .colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px; padding-top: 32px; }
   .colonnes p { margin: 0 0 12px; }
+  address { font-style: normal; }
+  ul a { overflow-wrap: anywhere; }
   ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
   ul a { text-decoration: none; }
   ul a:hover { text-decoration: underline; text-underline-offset: 3px; }

@@ -16,7 +16,7 @@ const apercu = labo.slice(0, 4);
       {apercu.map((l) => (
         <a class="carte" href={`/labo/${l.slug}`} style={`background:${l.fond};color:${l.texte}`}>
           <span class="eyebrow">{l.type} · fictif</span>
-          <Image class:list={[{ contain: l.contain }]} src={l.image} alt="" widths={[400, 700]} sizes="(max-width: 760px) 90vw, 25vw" cadre={0.9} />
+          <Image class:list={[{ contain: l.contain }]} src={l.image} alt={`${l.titre}, projet fictif du Labo`} widths={[400, 700]} sizes="(max-width: 760px) 90vw, 25vw" cadre={0.9} />
           <span class="disp">{l.titre}</span>
         </a>
       ))}

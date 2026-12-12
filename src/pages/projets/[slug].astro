@@ -90,7 +90,7 @@ const jsonld = [
 
     {p.image && (
       <figure class="wrap couverture">
-        <Image src={p.image} alt={p.alt ?? ''} sizes="(max-width: 1360px) 100vw, 1360px" cadre={16 / 9} loading="eager" fetchpriority="high" />
+        <Image src={p.image} alt={p.alt ?? p.titre} sizes="(max-width: 1360px) 100vw, 1360px" cadre={16 / 9} loading="eager" fetchpriority="high" />
       </figure>
     )}
 
