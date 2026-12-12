@@ -9,7 +9,7 @@ const { fond, texte } = couleurCategorie(article.data.categorie);
 ---
 <div class="couv" style={`--fond:${fond};--texte:${texte};aspect-ratio:${cadre}`}>
   {img ? (
-    <Img src={img} alt={article.data.imageAlt ?? ''} sizes={sizes} cadre={cadre} loading={eager ? 'eager' : 'lazy'} />
+    <Img src={img} alt={article.data.imageAlt ?? article.data.title} sizes={sizes} cadre={cadre} loading={eager ? 'eager' : 'lazy'} />
   ) : (
     <div class="typo" aria-hidden="true">
       <span class="disp mot">{article.data.categorie}</span>

@@ -26,7 +26,14 @@ const jsonld = {
   ...(FICHE_GOOGLE ? { hasMap: FICHE_GOOGLE } : {}),
   founder: { '@type': 'Person', name: 'Luc Allain', url: `${SITE_URL}/a-propos` },
   address: { '@type': 'PostalAddress', addressLocality: 'Strasbourg', addressRegion: 'Grand Est', addressCountry: 'FR' },
-  areaServed: { '@type': 'Country', name: 'France' },
+  areaServed: [
+    { '@type': 'City', name: 'Strasbourg' },
+    { '@type': 'AdministrativeArea', name: 'Bas-Rhin' },
+    { '@type': 'AdministrativeArea', name: 'Haut-Rhin' },
+    { '@type': 'AdministrativeArea', name: 'Grand Est' },
+    { '@type': 'Country', name: 'France' },
+  ],
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }],
   sameAs: [...RESEAUX.map((r) => r.url), ...(FICHE_GOOGLE ? [FICHE_GOOGLE] : [])],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
