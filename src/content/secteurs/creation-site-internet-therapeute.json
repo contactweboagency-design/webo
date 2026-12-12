@@ -1,0 +1,142 @@
+{
+  "ordre": 20,
+  "slug": "creation-site-internet-therapeute",
+  "pole": "Site pour thérapeute",
+  "nomCourt": "Site pour thérapeute",
+  "seoTitle": "Création de site internet pour thérapeute et santé | Webo",
+  "description": "Création de site internet pour thérapeute, praticien bien-être et professionnel de santé à Strasbourg : un site qui rassure et fait prendre rendez-vous, dès 790 € HT.",
+  "titre": "Un site qui met en confiance avant le premier rendez-vous.",
+  "chapo": "Quand on cherche un thérapeute, on cherche d'abord quelqu'un en qui avoir confiance. Votre site doit vous présenter, expliquer simplement vos accompagnements et rendre la prise de rendez-vous évidente.",
+  "pourQui": "Thérapeutes, praticiens bien-être, ostéopathes, diététiciens, sophrologues et structures de santé, à Strasbourg et partout en France.",
+  "constats": [
+    "Vos patients vous trouvent par le bouche-à-oreille, mais pas sur Google.",
+    "Votre site n'explique pas clairement ce que vous proposez ni comment se passe une séance.",
+    "On ne voit ni votre visage, ni votre cabinet, ni les avis de vos patients.",
+    "Prendre rendez-vous demande trop d'étapes."
+  ],
+  "piliers": [
+    {
+      "titre": "Vous, au centre",
+      "texte": "Votre parcours, votre méthode, des photos de vous et de votre cabinet. Dans le soin, on choisit une personne avant une prestation."
+    },
+    {
+      "titre": "Des accompagnements clairs",
+      "texte": "Une page par accompagnement : pour qui, comment se passe une séance, combien de temps, à quel prix. Des mots simples, sans jargon."
+    },
+    {
+      "titre": "Le rendez-vous en un clic",
+      "texte": "Votre outil de prise de rendez-vous intégré, vos avis Google mis en avant, votre fiche Google soignée pour être trouvé dans votre ville."
+    }
+  ],
+  "contenu": [
+    {
+      "titre": "Ce que vos futurs patients veulent savoir",
+      "texte": "Avant de vous appeler, une personne veut comprendre si vous pouvez l'aider. Elle cherche une explication simple de votre approche, le déroulé d'une séance, les tarifs, l'adresse et les disponibilités.\n\nUn bon site de thérapeute répond à ces questions avec douceur et clarté, montre la personne derrière le cabinet et rassure par les retours des patients."
+    },
+    {
+      "titre": "Être trouvé dans votre ville",
+      "texte": "La plupart des recherches sont locales : « sophrologue Strasbourg », « ostéopathe près de chez moi », « thérapeute Bas-Rhin ». Pour y apparaître, il faut un site bien construit et une [fiche Google](/blog/seo-local-2026-comment-dominer-google-maps-dans-votre-region) complète, avec des avis.\n\nJe travaille les deux ensemble : une page par accompagnement, des textes écrits sur ces recherches, et des conseils pour obtenir des avis de vos patients."
+    },
+    {
+      "titre": "Les règles de votre profession",
+      "texte": "Les professions de santé ont des règles de communication à respecter. Je construis des textes informatifs et sobres, sans promesse de résultat, et c'est vous qui validez chaque mot avant la mise en ligne."
+    },
+    {
+      "titre": "Photos et vidéos qui inspirent confiance",
+      "texte": "Un portrait naturel, votre cabinet, un atelier ou une conférence : je réalise les [photos et vidéos](/photo-video-drone) pour votre site et vos réseaux. C'est ce que j'ai fait pour Les Chemins de l'Équilibre à Strasbourg, et en vidéo pour la CPTS Erstein."
+    }
+  ],
+  "etapes": [
+    "Appel de 30 min : votre pratique, vos patients, vos objectifs",
+    "Arborescence et textes préparés ensemble",
+    "Séance photo au cabinet si besoin",
+    "Maquette validée, intégration et mise en ligne",
+    "Formation et tutoriel"
+  ],
+  "livrables": [
+    "Site adapté au mobile",
+    "Une page par accompagnement",
+    "Prise de rendez-vous intégrée",
+    "Avis Google mis en avant",
+    "Formation et tutoriel"
+  ],
+  "projets": [
+    "les-chemins-de-l-equilibre",
+    "aero-osteo",
+    "anne-lise-collet"
+  ],
+  "formules": [
+    {
+      "nom": "Essentiel",
+      "prix": "790 €",
+      "pour": "Une page pour être trouvé et contacté.",
+      "inclus": [
+        "Présentation, accompagnements, avis, contact",
+        "Prise de rendez-vous",
+        "SEO de base",
+        "Formation et tutoriel"
+      ]
+    },
+    {
+      "nom": "Vitrine",
+      "prix": "1 490 €",
+      "pour": "Le site complet d'un cabinet.",
+      "inclus": [
+        "Jusqu'à 5 pages",
+        "Une page par accompagnement",
+        "SEO local sur votre ville",
+        "Formation et tutoriel"
+      ],
+      "reco": true
+    },
+    {
+      "nom": "Sur mesure",
+      "prix": "2 490 €",
+      "pour": "Plusieurs praticiens ou une structure de santé.",
+      "inclus": [
+        "Pages par praticien",
+        "Blog, ateliers, événements",
+        "Pages et fonctions selon le projet",
+        "Formation et tutoriel"
+      ]
+    }
+  ],
+  "formulesNote": "Tarifs HT. Photos et vidéo en option. Hébergement, nom de domaine et maintenance : 95 € HT par mois.",
+  "formulesLien": {
+    "texte": "Voir les tarifs photo et vidéo →",
+    "href": "/photo-video-drone#tarifs"
+  },
+  "faq": [
+    {
+      "q": "Vous pouvez intégrer mon outil de rendez-vous ?",
+      "r": "Oui. Doctolib, Calendly, Google Agenda ou l'outil que vous utilisez : je l'intègre pour que vos patients réservent depuis le site."
+    },
+    {
+      "q": "Je n'ai pas de photos professionnelles.",
+      "r": "Je peux les faire : portrait, cabinet, séance ou atelier. Des photos naturelles, qui vous ressemblent."
+    },
+    {
+      "q": "Je ne sais pas quoi écrire.",
+      "r": "On prépare les textes ensemble à partir d'un échange. Je les rédige, vous les relisez et vous les validez."
+    },
+    {
+      "q": "Combien de temps pour créer le site ?",
+      "r": "Deux semaines en moyenne, selon la rapidité de validation des pages et des textes."
+    },
+    {
+      "q": "Je pourrai le modifier seul ?",
+      "r": "Oui. Je vous forme à la livraison et vous gardez un tutoriel. Le site reste votre propriété."
+    },
+    {
+      "q": "Et après la mise en ligne ?",
+      "r": "Le forfait à 95 € HT par mois couvre l'hébergement, le nom de domaine, les mises à jour et les petites modifications de textes."
+    }
+  ],
+  "fond": "#FFD9C2",
+  "visuel": {
+    "type": "site",
+    "fond": "var(--encre)",
+    "image": "src/assets/mockups/chemins-land.jpg",
+    "alt": "Le site des Chemins de l'Équilibre, cabinet de thérapie à Strasbourg, sur ordinateur et téléphone"
+  }
+}

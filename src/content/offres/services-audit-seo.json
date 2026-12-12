@@ -3,8 +3,8 @@
   "slug": "services-audit-seo",
   "pole": "SEO",
   "nomCourt": "Audit SEO",
-  "seoTitle": "Consultant SEO à Strasbourg : audit et référencement local | Webo",
-  "description": "Consultant SEO freelance à Strasbourg : audit technique, référencement local et Google Maps, plan d'action priorisé pour être visible sur Google.",
+  "seoTitle": "Agence SEO à Strasbourg : audit et référencement local | Webo",
+  "description": "Agence SEO à Strasbourg, en freelance : audit technique, référencement local et Google Maps, contenus et suivi mensuel pour être visible sur Google. Audit dès 290 € HT.",
   "titre": "Savoir ce qui vous bloque sur Google.",
   "chapo": "Un audit SEO dresse un diagnostic précis : ce qui marche, ce qui vous empêche de remonter, et quoi corriger d'abord. Sans audit, on agit à l'aveugle.",
   "pourQui": "Sites qui n'apparaissent pas sur Google, qui ont perdu du trafic, ou avant une refonte pour ne rien casser.",
@@ -20,6 +20,24 @@
     {
       "titre": "Popularité",
       "texte": "Liens entrants, autorité, concurrents : votre poids sur le web face aux autres."
+    }
+  ],
+  "contenu": [
+    {
+      "titre": "Une agence SEO à Strasbourg, en direct",
+      "texte": "Webo, c'est moi, Luc Allain, consultant SEO freelance basé à Strasbourg. Vous parlez à la personne qui fait l'audit, applique les corrections et suit vos positions. Pas de commercial, pas de sous-traitance, et des comptes rendus en français clair.\n\nJe travaille pour des TPE, des indépendants, des campings et des professionnels de santé et du bien-être, à Strasbourg, dans le Bas-Rhin et partout en France."
+    },
+    {
+      "titre": "Le référencement local et Google Maps",
+      "texte": "Pour une entreprise locale, la moitié du jeu se passe sur Google Maps. Je travaille votre fiche Google (catégories, services, photos, publications, réponses aux avis) en même temps que votre site, pour que les deux disent la même chose et se renforcent.\n\nJ'explique la méthode en détail dans l'article [SEO local : comment être visible sur Google Maps](/blog/seo-local-2026-comment-dominer-google-maps-dans-votre-region)."
+    },
+    {
+      "titre": "Du diagnostic à l'action",
+      "texte": "L'audit ne sert à rien s'il reste dans un tiroir. Chaque point est classé par priorité, avec ce qu'il rapporte et le temps qu'il demande. Vous pouvez appliquer les corrections vous-même, les confier à la personne qui gère votre site, ou me les confier avec le suivi mensuel.\n\nLe suivi comprend les corrections, des contenus écrits sur les recherches de vos clients et un bilan chiffré chaque mois, tiré de Google Search Console."
+    },
+    {
+      "titre": "Votre site n'apparaît pas sur Google ?",
+      "texte": "Souvent, la cause est simple : une page bloquée à l'indexation, un site trop lent sur mobile, des titres qui ne correspondent à aucune recherche, ou une fiche Google incomplète. Je détaille les causes les plus fréquentes dans [pourquoi mon site n'apparaît pas sur Google](/blog/pourquoi-mon-site-napparait-pas-sur-google).\n\nEt si vous préparez une refonte, l'audit permet de garder les pages qui ramènent déjà du trafic. C'est ce que j'ai fait pour la [refonte du site du camping d'Audinac](/projets/camping-audinac)."
     }
   ],
   "etapes": [

@@ -1,0 +1,151 @@
+{
+  "ordre": 10,
+  "slug": "creation-site-internet-camping",
+  "pole": "Site pour camping",
+  "nomCourt": "Site pour camping",
+  "seoTitle": "Création de site internet pour camping | Webo",
+  "description": "Création de site internet pour camping : réservation en direct, SEO, photos, vidéo et drone. Un seul interlocuteur pour toute la com de votre camping, dès 1 490 € HT.",
+  "titre": "Un site de camping qui remplit les emplacements.",
+  "chapo": "Un site de camping doit faire rêver, répondre aux questions des vacanciers et les pousser à réserver chez vous plutôt que sur une plateforme. Je le construis avec vos vraies photos, vos vidéos drone et un SEO pensé pour les recherches des campeurs.",
+  "pourQui": "Campings, parcs résidentiels, gîtes et hébergements de plein air qui veulent plus de réservations en direct.",
+  "constats": [
+    "Votre site ne montre pas vraiment vos emplacements, vos hébergements et votre cadre.",
+    "Les vacanciers réservent sur les plateformes et vous payez des commissions.",
+    "Sur Google, les autres campings de votre région sortent avant vous.",
+    "Le bouton « Réserver » est difficile à trouver sur téléphone."
+  ],
+  "piliers": [
+    {
+      "titre": "Des images qui donnent envie",
+      "texte": "Photos des hébergements, des emplacements et de la piscine aux bonnes heures, vidéos et prises de vue drone. Je les fais moi-même, pour le site et pour vos réseaux."
+    },
+    {
+      "titre": "La réservation partout",
+      "texte": "Votre moteur de réservation accessible depuis chaque page, sur ordinateur comme sur téléphone. Tarifs, dates d'ouverture et services visibles en deux clics."
+    },
+    {
+      "titre": "Trouvé sur Google",
+      "texte": "Une page par type d'hébergement et par activité, des textes écrits sur les recherches des campeurs (camping + votre région, piscine, mobil-home…) et votre fiche Google soignée."
+    }
+  ],
+  "contenu": [
+    {
+      "titre": "Ce que les campeurs cherchent sur votre site",
+      "texte": "Avant de réserver, un vacancier veut voir l'emplacement, l'hébergement, la piscine et les environs. Il veut connaître le prix, les dates d'ouverture, ce qui est inclus et ce qu'il y a à faire autour.\n\nUn bon site de camping répond à tout ça sans le faire chercher : des photos récentes et lumineuses, des pages claires pour chaque hébergement, une carte, les services, les activités du coin, et un bouton de réservation toujours visible."
+    },
+    {
+      "titre": "Réserver en direct plutôt que via les plateformes",
+      "texte": "Les plateformes apportent du monde, mais chaque réservation y coûte une commission. Un site rapide, rassurant et bien placé sur Google ramène une partie de ces vacanciers vers votre propre moteur de réservation.\n\nJe m'adapte à l'outil que vous utilisez déjà : je l'intègre proprement au site pour que la réservation se fasse en quelques clics, sans quitter votre univers."
+    },
+    {
+      "titre": "Le SEO d'un camping, pensé dès la création",
+      "texte": "Les recherches des campeurs sont très locales : « camping » + le nom de la région, de la vallée ou du lac, « camping avec piscine », « location mobil-home »… Chaque page du site vise une de ces recherches.\n\nJ'ajoute les bases techniques (vitesse, mobile, données structurées), une [fiche Google](/blog/seo-local-2026-comment-dominer-google-maps-dans-votre-region) complète avec vos photos, et si vous le souhaitez des articles de blog sur les activités autour de chez vous. C'est ce qui a fait progresser le camping d'Audinac sur Google après sa refonte."
+    },
+    {
+      "titre": "Un seul interlocuteur pour toute la com",
+      "texte": "Site, photos, vidéo, drone, [réseaux sociaux](/agence-social-media-a-strasbourg) et [newsletters](/campagne-emailing-pour-pme-et-independants) : je peux tout prendre en charge, avec une seule ligne visuelle sur tous les supports. Vous gérez votre camping, je m'occupe de le faire connaître.\n\nBasé à Strasbourg, je travaille avec des campings partout en France et je me déplace pour les prises de vue."
+    }
+  ],
+  "etapes": [
+    "Appel de 30 min : votre camping, votre clientèle, vos objectifs",
+    "Prises de vue photo, vidéo et drone sur place",
+    "Maquette et textes validés ensemble",
+    "Intégration de la réservation, SEO et mise en ligne",
+    "Formation et suivi"
+  ],
+  "livrables": [
+    "Site adapté au mobile avec réservation intégrée",
+    "Photos et vidéos de votre camping",
+    "Pages hébergements, services et activités",
+    "Fiche Google optimisée",
+    "Formation et tutoriel"
+  ],
+  "projets": [
+    "camping-audinac"
+  ],
+  "preuve": {
+    "titre": "Le camping d'Audinac, après la refonte",
+    "texte": "Camping 4 étoiles en Ariège. Je gère toute sa com depuis 2024 et j'ai refait son site en 2025, pensé pour la réservation et pour Google dès la conception.",
+    "chiffres": [
+      {
+        "valeur": "18 400",
+        "label": "clics depuis Google de janvier à septembre 2026"
+      },
+      {
+        "valeur": "+58 %",
+        "label": "de clics sur l'été 2026 par rapport à l'été 2025"
+      },
+      {
+        "valeur": "9,7",
+        "label": "de position moyenne sur Google, contre 16 en 2025"
+      }
+    ],
+    "source": "Source : Google Search Console, janvier à septembre 2026.",
+    "lien": "/projets/camping-audinac"
+  },
+  "avis": {
+    "auteur": "Camping Parc d'Audinac les Bains",
+    "extrait": "Il a parfaitement compris nos besoins et a su les traduire en un site moderne, fluide et adapté à nos clients."
+  },
+  "formules": [
+    {
+      "nom": "Vitrine",
+      "prix": "1 490 €",
+      "pour": "Le site d'un petit camping ou d'un gîte.",
+      "inclus": [
+        "Jusqu'à 5 pages",
+        "Lien vers votre réservation",
+        "SEO de base sur vos mots-clés",
+        "Formation et tutoriel"
+      ]
+    },
+    {
+      "nom": "Sur mesure",
+      "prix": "2 490 €",
+      "pour": "Le site complet d'un camping.",
+      "inclus": [
+        "Une page par hébergement et activité",
+        "Réservation intégrée au site",
+        "Plusieurs langues si besoin",
+        "SEO local et fiche Google"
+      ],
+      "reco": true
+    }
+  ],
+  "formulesNote": "Tarifs HT. Photos, vidéo et drone en option, aux tarifs de la page photo. Hébergement, nom de domaine et maintenance : 95 € HT par mois.",
+  "formulesLien": {
+    "texte": "Voir les tarifs photo, vidéo, drone →",
+    "href": "/photo-video-drone#tarifs"
+  },
+  "faq": [
+    {
+      "q": "Vous pouvez intégrer mon logiciel de réservation ?",
+      "r": "Oui. J'intègre l'outil que vous utilisez déjà pour que vos clients réservent depuis votre site. On regarde ensemble ce qu'il permet à l'appel."
+    },
+    {
+      "q": "Vous vous déplacez pour les photos ?",
+      "r": "Oui, partout en France. Pour un camping, je conseille une séance avant la saison et une pendant, avec de vrais vacanciers et une belle lumière."
+    },
+    {
+      "q": "Le site peut être en plusieurs langues ?",
+      "r": "Oui, c'est souvent utile pour un camping qui accueille des Allemands, des Néerlandais ou des Anglais. C'est prévu dans la formule sur mesure."
+    },
+    {
+      "q": "Combien de temps pour créer le site ?",
+      "r": "Comptez quelques semaines, selon les prises de vue et la validation des textes. L'idéal est de lancer le projet à l'automne ou en hiver pour être prêt avant l'ouverture des réservations."
+    },
+    {
+      "q": "Et après la mise en ligne ?",
+      "r": "Le forfait à 95 € HT par mois couvre l'hébergement, le nom de domaine, les mises à jour et les petites modifications, comme les tarifs ou les dates d'ouverture de la saison."
+    },
+    {
+      "q": "Je pourrai modifier le site seul ?",
+      "r": "Oui. Je vous forme à la livraison et vous gardez un tutoriel. Le site reste votre propriété."
+    }
+  ],
+  "fond": "var(--vert)",
+  "visuel": {
+    "type": "site",
+    "fond": "var(--encre)"
+  }
+}
