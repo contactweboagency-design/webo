@@ -2,7 +2,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE_URL, TELEPHONE, EMAIL, BOOKING_URL } from '../data/site';
-import { offres } from '../data/offres';
+import { offres, secteurs } from '../data/offres';
 import { projets } from '../data/projets';
 
 export const GET: APIRoute = async () => {
@@ -15,6 +15,9 @@ Contact : ${TELEPHONE.affiche} · ${EMAIL} · prise de rendez-vous : ${BOOKING_U
 
 ## Offres
 ${offres.map((o) => `- [${o.nomCourt}](${SITE_URL}/${o.slug}) : ${o.description}`).join('\n')}
+
+## Par métier
+${secteurs.map((o) => `- [${o.nomCourt}](${SITE_URL}/${o.slug}) : ${o.description}`).join('\n')}
 
 ## Projets clients
 ${projets.filter((p) => !p.sansPage).map((p) => `- [${p.titre}](${SITE_URL}/projets/${p.slug})${p.description ? ` : ${p.description}` : ''}`).join('\n')}

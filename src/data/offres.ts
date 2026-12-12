@@ -16,7 +16,7 @@ export interface Offre {
   faq: { q: string; r: string }[];
   fond: string;
   /** Visuel d'en-tête (composant ServiceVisuel) et son fond, choisi pour contraster avec `fond`. */
-  visuel: { type: 'site' | 'seo' | 'reseaux' | 'emailing' | 'images' | 'app' | 'charte'; fond: string };
+  visuel: { type: 'site' | 'seo' | 'reseaux' | 'emailing' | 'images' | 'app' | 'charte'; fond: string; image?: import('astro').ImageMetadata; alt?: string };
   /** Situations dans lesquelles le visiteur se reconnaît. */
   constats: string[];
   /** Résultats réels d'un client, avec leur source. */
@@ -39,6 +39,8 @@ export interface Offre {
   laboTexte?: string;
   /** Délai indicatif, affiché sous les étapes. */
   delai?: string;
+  /** Blocs de texte (titre + texte mis en forme avec md, paragraphes séparés par une ligne vide), pour le SEO. */
+  contenu?: { titre: string; texte: string }[];
   /** Formules à prix de départ (HT). */
   formules?: { nom: string; prix: string; pour: string; inclus: string[]; reco?: boolean; periode?: string; fixe?: boolean }[];
   /** Prestations à l'unité et note sous les formules. */
@@ -56,6 +58,10 @@ export interface Offre {
   };
 }
 
-export const offres = collection<Offre & { outils?: boolean | 'seo' | 'oui' | 'non' }>(import.meta.glob('../content/offres/*.json', { eager: true })).map(
-  (o) => ({ ...o, outils: o.outils === 'oui' ? true : o.outils === 'seo' ? 'seo' : undefined }) as Offre,
-);
+const normaliser = (o: Offre & { outils?: boolean | 'seo' | 'oui' | 'non' }) =>
+  ({ ...o, outils: o.outils === 'oui' ? true : o.outils === 'seo' ? 'seo' : undefined }) as Offre;
+
+export const offres = collection<Offre & { outils?: boolean | 'seo' | 'oui' | 'non' }>(import.meta.glob('../content/offres/*.json', { eager: true })).map(normaliser);
+
+/** Pages métiers (site pour camping, pour thérapeute…) : même gabarit que les offres, hors du menu des offres. */
+export const secteurs = collection<Offre & { outils?: boolean | 'seo' | 'oui' | 'non' }>(import.meta.glob('../content/secteurs/*.json', { eager: true })).map(normaliser);

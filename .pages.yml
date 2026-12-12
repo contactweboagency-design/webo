@@ -998,6 +998,12 @@ content:
     - name: fond
       label: Fond du visuel
       type: string
+    - name: image
+      label: Image (type site uniquement, sinon Audinac)
+      type: image
+    - name: alt
+      label: Texte alternatif de l'image
+      type: string
       description: 'Code couleur, ex. #E6F5C2, ou var(--vert).'
   - name: constats
     label: Constats (« vous vous reconnaissez si… »)
@@ -1255,6 +1261,395 @@ content:
   - name: laboTexte
     label: Texte de la section Labo
     type: text
+  - name: contenu
+    label: Blocs de texte (SEO)
+    description: 'Titre + texte. Ligne vide = nouveau paragraphe. **gras**, [lien](/adresse).'
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+  - name: faq
+    label: FAQ
+    type: object
+    fields:
+    - name: q
+      label: Question
+      type: string
+    - name: r
+      label: Réponse
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.q}'
+  - name: logos
+    label: Défilé des logos des réseaux
+    type: boolean
+  - name: outils
+    label: Défilé des outils
+    type: select
+    options:
+      values:
+      - value: non
+        label: Non
+      - value: oui
+        label: Oui
+      - value: seo
+        label: Outils SEO
+  - name: sitesDefile
+    label: Défilé des sites réalisés
+    type: boolean
+- name: secteurs
+  label: Pages métiers
+  type: collection
+  path: src/content/secteurs
+  format: json
+  filename: '{fields.slug}.json'
+  view:
+    fields:
+    - titre
+    - pole
+    - ordre
+    primary: titre
+    sort:
+    - ordre
+    - titre
+    default:
+      sort: ordre
+      order: asc
+  fields:
+  - *id002
+  - *id003
+  - name: pole
+    label: Pôle
+    type: string
+  - name: nomCourt
+    label: Nom court
+    type: string
+  - name: seoTitle
+    label: Titre pour Google
+    type: string
+  - name: description
+    label: Description pour Google
+    type: text
+  - name: titre
+    label: Grand titre
+    type: string
+  - name: chapo
+    label: Chapô
+    type: text
+  - name: pourQui
+    label: Pour qui
+    type: text
+  - name: fond
+    label: Couleur de fond
+    type: string
+    description: 'Code couleur, ex. #E6F5C2, ou var(--vert).'
+  - name: visuel
+    label: Visuel d'en-tête
+    type: object
+    fields:
+    - name: type
+      label: Type
+      type: select
+      options:
+        values:
+        - site
+        - seo
+        - reseaux
+        - emailing
+        - images
+        - app
+        - charte
+    - name: fond
+      label: Fond du visuel
+      type: string
+    - name: image
+      label: Image (type site uniquement, sinon Audinac)
+      type: image
+    - name: alt
+      label: Texte alternatif de l'image
+      type: string
+      description: 'Code couleur, ex. #E6F5C2, ou var(--vert).'
+  - name: constats
+    label: Constats (« vous vous reconnaissez si… »)
+    type: text
+    list: true
+  - name: piliers
+    label: Piliers
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+  - name: etapes
+    label: Étapes
+    type: string
+    list: true
+  - name: delai
+    label: Délai indicatif
+    type: string
+  - name: livrables
+    label: Livrables
+    type: string
+    list: true
+  - name: engagements
+    label: Engagements
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+  - name: formules
+    label: Formules
+    type: object
+    fields:
+    - name: nom
+      label: Nom
+      type: string
+    - name: prix
+      label: Prix (HT)
+      type: string
+    - name: periode
+      label: Période (ex. /mois)
+      type: string
+    - name: fixe
+      label: Prix fixe (pas « dès »)
+      type: boolean
+    - name: pour
+      label: Pour qui
+      type: string
+    - name: inclus
+      label: Inclus
+      type: string
+      list: true
+    - name: reco
+      label: Formule recommandée
+      type: boolean
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.nom}'
+  - name: aLaCarte
+    label: À la carte
+    type: object
+    fields:
+    - name: titre
+      label: Prestation
+      type: string
+    - name: prix
+      label: Prix
+      type: string
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+  - name: formulesNote
+    label: Note sous les formules
+    type: text
+  - name: formulesLien
+    label: Lien après la note
+    type: object
+    fields:
+    - name: texte
+      label: Texte
+      type: string
+    - name: href
+      label: Lien
+      type: string
+  - name: forfait
+    label: Forfait mensuel
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: prix
+      label: Prix
+      type: string
+    - name: periode
+      label: Période
+      type: string
+    - name: intro
+      label: Intro
+      type: text
+    - name: inclus
+      label: Inclus
+      type: string
+      list: true
+    - name: horsForfait
+      label: Hors forfait
+      type: text
+  - name: tarifs
+    label: Grille de tarifs
+    type: object
+    fields:
+    - name: intro
+      label: Intro
+      type: text
+    - name: grilles
+      label: Grilles
+      type: object
+      fields:
+      - name: titre
+        label: Titre
+        type: string
+      - name: sousTitre
+        label: Sous-titre
+        type: string
+      - name: lignes
+        label: Lignes
+        type: object
+        fields:
+        - name: duree
+          label: Durée
+          type: string
+        - name: detail
+          label: Détail
+          type: string
+        - name: prix
+          label: Prix
+          type: string
+        - name: reco
+          label: Recommandé
+          type: boolean
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.duree}'
+      - name: inclus
+        label: Inclus
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.titre}'
+    - name: montage
+      label: Montage
+      type: object
+      fields:
+      - name: titre
+        label: Titre
+        type: string
+      - name: prix
+        label: Prix
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.titre}'
+    - name: options
+      label: Options
+      type: object
+      fields:
+      - name: titre
+        label: Titre
+        type: string
+      - name: detail
+        label: Détail
+        type: string
+      - name: prix
+        label: Prix
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.titre}'
+    - name: note
+      label: Note
+      type: text
+  - name: preuve
+    label: Preuve (résultats client)
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    - name: chiffres
+      label: Chiffres
+      type: object
+      fields:
+      - name: valeur
+        label: Valeur
+        type: string
+      - name: label
+        label: Légende
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.valeur}'
+    - name: source
+      label: Source
+      type: string
+    - name: lien
+      label: Lien
+      type: string
+  - name: avis
+    label: Avis mis en avant
+    type: object
+    fields:
+    - name: auteur
+      label: Auteur (identique à la liste des avis)
+      type: string
+    - name: extrait
+      label: Extrait mot pour mot
+      type: text
+  - name: projets
+    label: Projets à montrer (slugs)
+    type: string
+    description: Ex. camping-audinac
+    list: true
+  - name: labo
+    label: Concepts du Labo à montrer (slugs)
+    type: string
+    list: true
+  - name: laboTitre
+    label: Titre de la section Labo
+    type: string
+  - name: laboTexte
+    label: Texte de la section Labo
+    type: text
+  - name: contenu
+    label: Blocs de texte (SEO)
+    description: 'Titre + texte. Ligne vide = nouveau paragraphe. **gras**, [lien](/adresse).'
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
   - name: faq
     label: FAQ
     type: object

@@ -6,14 +6,15 @@ import ServiceVisuel from '../components/ServiceVisuel.astro';
 import LogosReseaux from '../components/LogosReseaux.astro';
 import SitesDefile from '../components/SitesDefile.astro';
 import { avis as tousAvis, AVIS_URL } from '../data/avis';
-import { offres, type Offre } from '../data/offres';
+import { offres, secteurs, type Offre } from '../data/offres';
+import { md, paragraphes } from '../data/contenu';
 import { projets } from '../data/projets';
 import { labo } from '../data/labo';
 import Image from '../components/Img.astro';
 import { BOOKING_URL, SITE_URL } from '../data/site';
 
 export function getStaticPaths() {
-  return offres.map((o) => ({ params: { offre: o.slug }, props: { o } }));
+  return [...offres, ...secteurs].map((o) => ({ params: { offre: o.slug }, props: { o } }));
 }
 const { o } = Astro.props as { o: Offre };
 const surBleu = o.fond === 'var(--bleu)';
@@ -47,7 +48,7 @@ const jsonld = [
     <div class="wrap haut-grille">
       <nav class="fil" aria-label="Fil d'Ariane"><a href="/#offres">Offres</a><span aria-hidden="true">/</span><span>{o.pole}</span></nav>
       <h1 class="disp">{o.titre}</h1>
-      <div class="haut-visuel"><ServiceVisuel type={o.visuel.type} fond={o.visuel.fond} eager sizes="(max-width: 900px) 92vw, 46vw" /></div>
+      <div class="haut-visuel"><ServiceVisuel type={o.visuel.type} fond={o.visuel.fond} image={o.visuel.image} alt={o.visuel.alt} eager sizes="(max-width: 900px) 92vw, 46vw" /></div>
       <div class="haut-txt">
         <p class="chapo">{o.chapo}</p>
         <div class="haut-cta">
@@ -84,6 +85,17 @@ const jsonld = [
       ))}
     </div>
   </section>
+
+  {o.contenu && (
+    <section class="wrap contenu" aria-label="En détail">
+      {o.contenu.map((b) => (
+        <div class="bloc">
+          <h2 class="disp">{b.titre}</h2>
+          <div class="bloc-txt">{paragraphes(b.texte).map((p) => <p set:html={md(p)} />)}</div>
+        </div>
+      ))}
+    </section>
+  )}
 
   {o.preuve && (
     <section class="preuve" aria-labelledby="preuve-t">
@@ -312,6 +324,13 @@ const jsonld = [
   .pilier .num { width: 48px; height: 48px; border-radius: 50%; background: var(--encre); color: var(--papier); display: grid; place-items: center; font-size: 26px; }
   .pilier h3 { margin: 0; font-size: 32px; }
   .pilier p { margin: 0; color: var(--encre-2); }
+  .contenu { padding-top: 24px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 56px; }
+  .bloc { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 16px 64px; align-items: start; padding-top: 40px; border-top: 3px solid var(--encre); }
+  .bloc h2 { margin: 0; font-size: clamp(32px, 3.6vw, 52px); line-height: 1; }
+  .bloc-txt { display: flex; flex-direction: column; gap: 16px; font-size: 18px; max-width: 64ch; }
+  .bloc-txt p { margin: 0; }
+  .bloc-txt :global(a) { font-weight: 700; text-underline-offset: 3px; }
+  @media (max-width: 860px) { .bloc { grid-template-columns: minmax(0, 1fr); } }
   .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; padding-top: 72px; padding-bottom: 72px; }
   ol, .duo ul { margin: 0; padding: 0; list-style: none; counter-reset: e; }
   ol li, .duo ul li { padding: 16px 0; border-top: 2px solid var(--encre); font-weight: 600; font-size: 19px; display: flex; gap: 16px; }
