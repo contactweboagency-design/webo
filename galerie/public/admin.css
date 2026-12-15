@@ -71,3 +71,34 @@
 .activite { list-style: none; padding: 0; margin: 0; font-size: 13px; max-height: 260px; overflow: auto; }
 .activite li { padding: 5px 0; border-bottom: 1px solid var(--papier); display: flex; justify-content: space-between; gap: 8px; }
 .activite time { color: var(--gris); white-space: nowrap; }
+
+.onglets { display: flex; gap: 4px; margin-right: auto; }
+.onglets a { text-decoration: none; font-weight: 600; font-size: 14px; padding: 7px 13px; border-radius: 99px; }
+.onglets a.on { background: var(--encre); color: var(--papier); }
+.tete .signature { margin-right: 0; }
+@media (max-width: 640px) { .tete { gap: 10px; } .onglets a { padding: 6px 10px; } }
+.champ select { appearance: auto; }
+.grille2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+@media (max-width: 640px) { .grille2 { grid-template-columns: 1fr; } }
+.banniere-apercu { background: var(--papier) center / cover; border-radius: 14px; aspect-ratio: 16 / 7; display: grid; place-items: center; }
+.profil-banniere { margin-top: 18px; border-radius: 26px; aspect-ratio: 16 / 5; min-height: 140px; background: var(--encre) center / cover; position: relative; }
+.profil-banniere__logo, .gcarte__logo { position: absolute; left: 18px; bottom: 18px; background: #fff; border-radius: 14px; padding: 8px 12px; }
+.profil-banniere__logo img { max-height: 48px; max-width: 160px; }
+.gcarte__logo { left: 12px; bottom: 12px; padding: 6px 10px; border-radius: 12px; }
+.gcarte__logo img { max-height: 30px; max-width: 110px; }
+.liste--compacte { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+.petit { font-size: 13px; margin: -4px 0 0; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+.stats div { background: var(--papier); border-radius: 12px; padding: 10px 12px; }
+.stats dt { font-size: 12px; color: var(--gris); }
+.stats dd { margin: 0; font-family: var(--display); font-stretch: 80%; font-weight: 800; font-size: 26px; line-height: 1.1; }
+.stats-top { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13px; }
+.stats-top li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--papier); }
+.com { display: grid; grid-template-columns: 56px 1fr; gap: 10px; border-top: 1px solid var(--papier-2); padding-top: 10px; font-size: 14px; }
+.com:first-child { border-top: 0; padding-top: 0; }
+.com img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; background: var(--papier-2); }
+.com p { margin: 2px 0 6px; white-space: pre-wrap; }
+.com.traite { opacity: .5; }
+.com .actions { gap: 6px; }
+.fcarte .tag--com { top: auto; bottom: 52px; left: auto; right: 6px; background: var(--vert); }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITRE}} · Photo Luc Allain, Webo</title>
+<meta name="description" content="Photo réalisée par Luc Allain, Webo (weboagency.fr).">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{TITRE}}">
+<meta property="og:description" content="📸 Photo : Luc Allain · Webo, weboagency.fr">
+<meta property="og:image" content="{{IMG}}">
+<meta property="og:image:width" content="{{LARGEUR}}">
+<meta property="og:image:height" content="{{HAUTEUR}}">
+<meta property="og:url" content="{{URL}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  body { background: var(--encre); color: var(--papier); min-height: 100vh; display: flex; flex-direction: column; }
+  .scene { flex: 1; display: grid; place-items: center; padding: 20px var(--gutter); }
+  .scene img { max-width: 100%; max-height: calc(100vh - 150px); border-radius: 14px; box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
+  .credit { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px var(--gutter) 28px; }
+  .credit p { margin: 0; font-size: 15px; }
+  .credit .eyebrow { color: var(--eclat); margin: 0 0 4px; }
+  .signature--clair { color: var(--papier); }
+</style>
+</head>
+<body>
+<main class="scene"><img src="{{IMG_REL}}" alt="{{TITRE}}" width="{{LARGEUR}}" height="{{HAUTEUR}}" style="height:auto"></main>
+<footer class="credit">
+  <div>
+    <p class="eyebrow">{{CLIENT}}</p>
+    <p>📸 Photo : <strong>Luc Allain</strong> · Webo, photo, vidéo et sites web</p>
+  </div>
+  <a class="btn btn--sig" href="https://weboagency.fr" target="_blank" rel="noopener">Découvrir Webo</a>
+</footer>
+</body>
+</html>

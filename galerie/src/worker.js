@@ -71,8 +71,32 @@ const cles = {
   o: (g, f) => `g/${g}/o/${f}`,
   w: (g, f) => `g/${g}/w/${f}`,
   t: (g, f) => `g/${g}/t/${f}`,
+  m: (g, f) => `g/${g}/m/${f}`, // version web avec filigrane
+  n: (g, f) => `g/${g}/n/${f}`, // vignette avec filigrane
   logo: (g) => `g/${g}/logo`,
+  banniere: (g) => `g/${g}/banniere`,
+  profil: (p, quoi) => `p/${p}/${quoi}`,
 };
+
+// Logo et bannière d'une galerie : les siens d'abord, sinon ceux du profil
+// d'entreprise. Une photo choisie comme couverture passe avant la bannière du profil.
+function sourceLogo(g) {
+  if (g.logo_key) return g.logo_key;
+  if (g.profil_id && g.p_logo) return g.p_logo;
+  return null;
+}
+function sourceBanniere(g) {
+  if (g.banniere_key) return g.banniere_key;
+  if (!g.couverture_id && g.profil_id && g.p_banniere) return g.p_banniere;
+  return null;
+}
+
+async function servirImage(env, cle, cache = 'private, max-age=300') {
+  const obj = cle && await env.FICHIERS.get(cle);
+  if (!obj) return new Response('Introuvable', { status: 404 });
+  const h = new Headers(); obj.writeHttpMetadata(h); h.set('cache-control', cache);
+  return new Response(obj.body, { headers: h });
+}
 
 function etatGalerie(g, maintenant = Date.now()) {
   if (g.archivee) return 'archivee';
@@ -117,7 +141,8 @@ async function notifier(env, ctx, g, quoi) {
 
 // ---------- Accès client ----------
 async function chargerGalerie(env, id) {
-  return env.DB.prepare('SELECT * FROM galeries WHERE id = ?').bind(id).first();
+  return env.DB.prepare(`SELECT g.*, p.nom AS p_nom, p.logo_key AS p_logo, p.banniere_key AS p_banniere
+    FROM galeries g LEFT JOIN profils p ON p.id = g.profil_id WHERE g.id = ?`).bind(id).first();
 }
 
 async function accesClient(env, request, g) {
@@ -146,7 +171,7 @@ async function pageGalerie(env, request, id) {
     ID: echapper(g.id),
     TITRE: echapper(g.titre),
     CLIENT: echapper(g.client),
-    OG_IMAGE: g.couverture_id ? `${env.SITE_URL}/f/${g.id}/${g.couverture_id}/t` : `${env.SITE_URL}/img/logo-webo.png`,
+    OG_IMAGE: sourceBanniere(g) ? `${env.SITE_URL}/f/${g.id}/banniere` : g.couverture_id ? `${env.SITE_URL}/f/${g.id}/${g.couverture_id}/t` : `${env.SITE_URL}/img/logo-webo.png`,
   };
   if (!acces.ok && acces.raison === 'expiree') return page(env, request, 'expiree.html', base);
   if (!acces.ok) {
@@ -157,11 +182,17 @@ async function pageGalerie(env, request, id) {
 }
 
 // ---------- Fichiers (avec Range pour la vidéo) ----------
-async function servirFichier(env, request, g, fid, variante, telecharger) {
+async function servirFichier(env, request, g, fid, variante, telecharger, admin = false) {
   const f = await env.DB.prepare('SELECT * FROM fichiers WHERE id = ? AND galerie_id = ?').bind(fid, g.id).first();
   if (!f) return new Response('Introuvable', { status: 404 });
   let v = variante;
   if (f.type === 'video' && v === 'w') v = 'o';
+  // Filigrane jusqu'au paiement : le client ne voit que les versions marquées.
+  if (g.filigrane && !admin) {
+    if (v === 'o') return erreur('Les fichiers en haute définition seront disponibles après règlement.', 403);
+    v = v === 'w' ? 'm' : 'n';
+    telecharger = false;
+  }
   const obj = await env.FICHIERS.get(cles[v](g.id, fid), { range: request.headers, onlyIf: request.headers });
   if (!obj) return new Response('Introuvable', { status: 404 });
   const h = new Headers();
@@ -190,6 +221,7 @@ async function servirFichier(env, request, g, fid, variante, telecharger) {
 
 // ---------- ZIP ----------
 async function zip(env, ctx, request, g) {
+  if (g.filigrane && !(await estAdmin(env, request))) return erreur('Les fichiers en haute définition seront disponibles après règlement.', 403);
   const form = await request.formData();
   const variante = form.get('v') === 'w' ? 'w' : 'o';
   const ids = String(form.get('ids') || '').split(',').filter(Boolean);
@@ -241,19 +273,52 @@ async function apiClient(env, ctx, request, g, acces) {
   ).bind(g.id).all()).results;
   if (!acces.admin) {
     await env.DB.prepare('UPDATE galeries SET vues = vues + 1 WHERE id = ?').bind(g.id).run();
-    await journal(env, g.id, 'ouverture');
+    const visiteur = (new URL(request.url).searchParams.get('v') || '').replace(/[^a-z0-9]/gi, '').slice(0, 16) || 'inconnu';
+    await journal(env, g.id, 'ouverture', `${visiteur}|${appareil(request)}`);
     await notifier(env, ctx, g, 'galerie ouverte');
   }
+  const commentaires = (await env.DB.prepare('SELECT id, fichier_id, nom, texte, cree_le FROM commentaires WHERE galerie_id = ? ORDER BY cree_le')
+    .bind(g.id).all()).results;
   return json({
     id: g.id,
     titre: g.titre,
     client: g.client,
-    logo: g.logo_key ? `/f/${g.id}/logo` : null,
+    logo: sourceLogo(g) ? `/f/${g.id}/logo` : null,
+    banniere: sourceBanniere(g) ? `/f/${g.id}/banniere` : null,
     couverture: g.couverture_id || fichiers.find((f) => f.type === 'photo')?.id || null,
     expire_le: g.archivee ? null : g.expire_le,
     admin: acces.admin,
+    filigrane: !!g.filigrane && !acces.admin,
+    partage: !!g.partage,
     fichiers,
+    commentaires,
   });
+}
+
+function appareil(request) {
+  const ua = request.headers.get('user-agent') || '';
+  if (/iPad|Tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablette';
+  if (/Mobi|iPhone|Android/i.test(ua)) return 'mobile';
+  return 'ordinateur';
+}
+
+// Commentaire du client sur une photo (demande de retouche, question…)
+async function ajouterCommentaire(env, ctx, request, g) {
+  const c = await request.json().catch(() => ({}));
+  const texte = String(c.texte || '').trim().slice(0, 2000);
+  const nom = String(c.nom || '').trim().slice(0, 120);
+  const f = await env.DB.prepare('SELECT id, nom FROM fichiers WHERE id = ? AND galerie_id = ?').bind(String(c.fichier_id || ''), g.id).first();
+  if (!f || !texte) return erreur('Écrivez votre commentaire.');
+  const r = await env.DB.prepare('INSERT INTO commentaires (galerie_id, fichier_id, nom, texte, cree_le) VALUES (?, ?, ?, ?, ?)')
+    .bind(g.id, f.id, nom, texte, Date.now()).run();
+  await journal(env, g.id, 'commentaire', `${nom || 'Client'} sur ${f.nom}`);
+  if (g.notifier) {
+    ctx.waitUntil(envoyerEmail(env, `${g.client || g.titre} : commentaire sur ${f.nom}`,
+      `<p><strong>${echapper(nom || 'Ton client')}</strong> a commenté <strong>${echapper(f.nom)}</strong> dans la galerie <strong>${echapper(g.titre)}</strong> :</p>
+       <p style="padding:12px 16px;background:#F4EFE6;border-radius:12px">${echapper(texte).replace(/\n/g, '<br>')}</p>
+       <p><a href="${env.SITE_URL}/admin#${g.id}">Voir dans l'admin</a></p>`));
+  }
+  return json({ id: r.meta?.last_row_id, ok: true });
 }
 
 async function envoyerSelection(env, ctx, request, g) {
@@ -302,13 +367,13 @@ async function apiAdmin(env, ctx, request, chemin) {
   // Liste des galeries
   if (seg[0] === 'galeries' && seg.length === 1 && methode === 'GET') {
     const galeries = (await env.DB.prepare(`
-      SELECT g.*, COUNT(f.id) AS nb, COALESCE(SUM(f.taille + f.taille_web), 0) AS poids,
+      SELECT g.*, p.nom AS p_nom, p.logo_key AS p_logo, p.banniere_key AS p_banniere, COUNT(f.id) AS nb, COALESCE(SUM(f.taille + f.taille_web), 0) AS poids,
         (SELECT COUNT(*) FROM selections s WHERE s.galerie_id = g.id) AS nb_selections,
         COALESCE(g.couverture_id, (SELECT f2.id FROM fichiers f2 WHERE f2.galerie_id = g.id AND f2.pret = 1 AND f2.type = 'photo' ORDER BY f2.nom LIMIT 1)) AS couverture
-      FROM galeries g LEFT JOIN fichiers f ON f.galerie_id = g.id AND f.pret = 1
+      FROM galeries g LEFT JOIN profils p ON p.id = g.profil_id LEFT JOIN fichiers f ON f.galerie_id = g.id AND f.pret = 1
       GROUP BY g.id ORDER BY g.cree_le DESC`).all()).results;
     const total = galeries.reduce((s, g) => s + g.poids, 0);
-    return json({ galeries: galeries.map((g) => ({ ...g, etat: etatGalerie(g) })), total });
+    return json({ galeries: galeries.map((g) => ({ ...g, etat: etatGalerie(g), a_banniere: !!sourceBanniere(g), a_logo: !!sourceLogo(g) })), total });
   }
 
   // Création
@@ -316,15 +381,34 @@ async function apiAdmin(env, ctx, request, chemin) {
     const c = await request.json().catch(() => ({}));
     const titre = String(c.titre || '').trim().slice(0, 140);
     if (!titre) return erreur('Donne un titre à la galerie.');
-    const client = String(c.client || '').trim().slice(0, 140);
+    const profil = c.profil_id ? await env.DB.prepare('SELECT * FROM profils WHERE id = ?').bind(c.profil_id).first() : null;
+    const client = String(c.client || profil?.nom || '').trim().slice(0, 140);
     const id = `${slugifier(client || titre) || 'galerie'}-${idAleatoire(8)}`;
     const duree = Number(env.DUREE_JOURS || 90) * JOUR;
-    await env.DB.prepare(`INSERT INTO galeries (id, titre, client, mot_de_passe, notifier, archivee, expire_le, cree_le)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+    await env.DB.prepare(`INSERT INTO galeries (id, titre, client, mot_de_passe, notifier, archivee, expire_le, cree_le, profil_id, filigrane)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(id, titre, client, String(c.mot_de_passe || '').trim() || null, c.notifier === false ? 0 : 1,
-        c.archivee ? 1 : 0, Date.now() + duree, Date.now()).run();
+        c.archivee ? 1 : 0, Date.now() + duree, Date.now(), profil?.id || null, c.filigrane ? 1 : 0).run();
     await journal(env, id, 'creation');
     return json({ id });
+  }
+
+  if (seg[0] === 'commentaires' && seg[1]) {
+    const id = Number(seg[1]);
+    if (methode === 'PATCH') {
+      const c = await request.json().catch(() => ({}));
+      await env.DB.prepare('UPDATE commentaires SET traite = ? WHERE id = ?').bind(c.traite ? 1 : 0, id).run();
+      return json({ ok: true });
+    }
+    if (methode === 'DELETE') {
+      await env.DB.prepare('DELETE FROM commentaires WHERE id = ?').bind(id).run();
+      return json({ ok: true });
+    }
+  }
+
+  if (seg[0] === 'profils') {
+    const r = await apiProfils(env, request, seg.slice(1), methode);
+    if (r) return r;
   }
 
   // Opérations sur une galerie
@@ -336,7 +420,9 @@ async function apiAdmin(env, ctx, request, chemin) {
       const fichiers = (await env.DB.prepare('SELECT * FROM fichiers WHERE galerie_id = ? ORDER BY nom').bind(g.id).all()).results;
       const selections = (await env.DB.prepare('SELECT * FROM selections WHERE galerie_id = ? ORDER BY cree_le DESC').bind(g.id).all()).results;
       const activite = (await env.DB.prepare('SELECT * FROM activite WHERE galerie_id = ? ORDER BY cree_le DESC LIMIT 100').bind(g.id).all()).results;
-      return json({ galerie: { ...g, etat: etatGalerie(g) }, fichiers, selections: selections.map((s) => ({ ...s, fichiers: JSON.parse(s.fichiers) })), activite });
+      const commentaires = (await env.DB.prepare('SELECT * FROM commentaires WHERE galerie_id = ? ORDER BY traite, cree_le DESC').bind(g.id).all()).results;
+      const stats = await statistiques(env, g.id);
+      return json({ galerie: { ...g, etat: etatGalerie(g), a_banniere: !!sourceBanniere(g), a_logo: !!sourceLogo(g) }, fichiers, selections: selections.map((s) => ({ ...s, fichiers: JSON.parse(s.fichiers) })), activite, commentaires, stats });
     }
 
     if (seg.length === 2 && methode === 'PATCH') {
@@ -347,7 +433,14 @@ async function apiAdmin(env, ctx, request, chemin) {
       if ('mot_de_passe' in c) maj.mot_de_passe = String(c.mot_de_passe || '').trim() || null;
       if ('notifier' in c) maj.notifier = c.notifier ? 1 : 0;
       if ('archivee' in c) maj.archivee = c.archivee ? 1 : 0;
+      if ('filigrane' in c) maj.filigrane = c.filigrane ? 1 : 0;
+      if ('partage' in c) maj.partage = c.partage ? 1 : 0;
       if ('couverture_id' in c) maj.couverture_id = c.couverture_id || null;
+      if ('profil_id' in c) {
+        const p = c.profil_id ? await env.DB.prepare('SELECT id, nom FROM profils WHERE id = ?').bind(c.profil_id).first() : null;
+        maj.profil_id = p?.id || null;
+        if (p && !String(c.client ?? g.client).trim()) maj.client = p.nom;
+      }
       if (c.prolonger) {
         const depart = Math.max(Date.now(), g.expire_le || 0);
         maj.expire_le = depart + Number(env.DUREE_JOURS || 90) * JOUR;
@@ -357,6 +450,10 @@ async function apiAdmin(env, ctx, request, chemin) {
       if (champs.length) {
         await env.DB.prepare(`UPDATE galeries SET ${champs.map((k) => `${k} = ?`).join(', ')} WHERE id = ?`)
           .bind(...champs.map((k) => maj[k]), g.id).run();
+      }
+      if (c.couverture_id && g.banniere_key) {
+        await env.FICHIERS.delete(g.banniere_key);
+        await env.DB.prepare('UPDATE galeries SET banniere_key = NULL WHERE id = ?').bind(g.id).run();
       }
       if (c.prolonger) await journal(env, g.id, 'prolongation');
       return json({ ok: true });
@@ -375,6 +472,17 @@ async function apiAdmin(env, ctx, request, chemin) {
     if (seg[2] === 'logo' && methode === 'DELETE') {
       await env.FICHIERS.delete(cles.logo(g.id));
       await env.DB.prepare('UPDATE galeries SET logo_key = NULL WHERE id = ?').bind(g.id).run();
+      return json({ ok: true });
+    }
+    // Bannière propre à la galerie (remplace la photo de couverture)
+    if (seg[2] === 'banniere' && methode === 'PUT') {
+      await env.FICHIERS.put(cles.banniere(g.id), request.body, { httpMetadata: { contentType: request.headers.get('content-type') || 'image/jpeg' } });
+      await env.DB.prepare('UPDATE galeries SET banniere_key = ?, couverture_id = NULL WHERE id = ?').bind(cles.banniere(g.id), g.id).run();
+      return json({ ok: true });
+    }
+    if (seg[2] === 'banniere' && methode === 'DELETE') {
+      await env.FICHIERS.delete(cles.banniere(g.id));
+      await env.DB.prepare('UPDATE galeries SET banniere_key = NULL WHERE id = ?').bind(g.id).run();
       return json({ ok: true });
     }
 
@@ -398,14 +506,15 @@ async function apiAdmin(env, ctx, request, chemin) {
     const g = f.galerie_id;
 
     if (seg.length === 2 && methode === 'DELETE') {
-      await env.FICHIERS.delete([cles.o(g, f.id), cles.w(g, f.id), cles.t(g, f.id)]);
+      await env.FICHIERS.delete([cles.o(g, f.id), cles.w(g, f.id), cles.t(g, f.id), cles.m(g, f.id), cles.n(g, f.id)]);
       await env.DB.prepare('DELETE FROM fichiers WHERE id = ?').bind(f.id).run();
+      await env.DB.prepare('DELETE FROM commentaires WHERE fichier_id = ?').bind(f.id).run();
       await env.DB.prepare('UPDATE galeries SET couverture_id = NULL WHERE id = ? AND couverture_id = ?').bind(g, f.id).run();
       return json({ ok: true });
     }
 
     // PUT /api/admin/fichiers/:id/o|w|t  (envoi en une fois, < 95 Mo)
-    if (seg.length === 3 && ['o', 'w', 't'].includes(seg[2]) && methode === 'PUT') {
+    if (seg.length === 3 && ['o', 'w', 't', 'm', 'n'].includes(seg[2]) && methode === 'PUT') {
       const mime = seg[2] === 'o' ? f.mime : 'image/jpeg';
       await env.FICHIERS.put(cles[seg[2]](g, f.id), request.body, { httpMetadata: { contentType: mime } });
       return json({ ok: true });
@@ -435,6 +544,10 @@ async function apiAdmin(env, ctx, request, chemin) {
     }
 
     // Fichier complet : on le rend visible
+    if (seg[2] === 'filigrane' && methode === 'POST') {
+      await env.DB.prepare('UPDATE fichiers SET filigrane_ok = 1 WHERE id = ?').bind(f.id).run();
+      return json({ ok: true });
+    }
     if (seg[2] === 'pret' && methode === 'POST') {
       const c = await request.json().catch(() => ({}));
       const head = await env.FICHIERS.head(cles.o(g, f.id));
@@ -459,6 +572,7 @@ async function supprimerGalerie(env, id) {
     env.DB.prepare('DELETE FROM fichiers WHERE galerie_id = ?').bind(id),
     env.DB.prepare('DELETE FROM selections WHERE galerie_id = ?').bind(id),
     env.DB.prepare('DELETE FROM activite WHERE galerie_id = ?').bind(id),
+    env.DB.prepare('DELETE FROM commentaires WHERE galerie_id = ?').bind(id),
     env.DB.prepare('DELETE FROM galeries WHERE id = ?').bind(id),
   ]);
 }
@@ -488,9 +602,137 @@ async function menage(env) {
   const orphelins = (await env.DB.prepare('SELECT id, galerie_id FROM fichiers WHERE pret = 0 AND cree_le < ?')
     .bind(maintenant - JOUR).all()).results;
   for (const f of orphelins) {
-    await env.FICHIERS.delete([cles.o(f.galerie_id, f.id), cles.w(f.galerie_id, f.id), cles.t(f.galerie_id, f.id)]);
+    await env.FICHIERS.delete(['o', 'w', 't', 'm', 'n'].map((v) => cles[v](f.galerie_id, f.id)));
     await env.DB.prepare('DELETE FROM fichiers WHERE id = ?').bind(f.id).run();
   }
+}
+
+// ---------- Statistiques ----------
+async function statistiques(env, gid) {
+  const q = (sql) => env.DB.prepare(sql).bind(gid);
+  const [base, appareils, top] = await env.DB.batch([
+    q(`SELECT
+        SUM(quoi = 'ouverture') AS ouvertures,
+        COUNT(DISTINCT CASE WHEN quoi = 'ouverture' AND instr(detail, '|') > 0 THEN substr(detail, 1, instr(detail, '|') - 1) END) AS visiteurs,
+        MAX(CASE WHEN quoi = 'ouverture' THEN cree_le END) AS derniere_ouverture,
+        SUM(quoi = 'zip') AS zips,
+        SUM(quoi = 'telechargement') AS unitaires,
+        SUM(quoi = 'selection') AS selections,
+        SUM(quoi = 'commentaire') AS commentaires
+      FROM activite WHERE galerie_id = ?`),
+    q(`SELECT substr(detail, instr(detail, '|') + 1) AS appareil, COUNT(*) AS n FROM activite
+      WHERE galerie_id = ? AND quoi = 'ouverture' AND instr(detail, '|') > 0 GROUP BY appareil ORDER BY n DESC`),
+    q(`SELECT detail AS nom, COUNT(*) AS n FROM activite WHERE galerie_id = ? AND quoi = 'telechargement' AND detail != ''
+      GROUP BY detail ORDER BY n DESC LIMIT 5`),
+  ]);
+  return { ...base.results[0], appareils: appareils.results, top: top.results };
+}
+
+// ---------- Page de partage d'une photo (réseaux sociaux) ----------
+async function pagePartage(env, request, gid, fid) {
+  const g = await chargerGalerie(env, gid);
+  const f = g && await env.DB.prepare('SELECT * FROM fichiers WHERE id = ? AND galerie_id = ? AND pret = 1 AND type = ?').bind(fid, g.id, 'photo').first();
+  if (!g || !f || !g.partage || etatGalerie(g) === 'expiree') return page(env, request, 'introuvable.html', { TITRE: 'Photo introuvable' });
+  const img = `${env.SITE_URL}/s/${g.id}/${f.id}/img`;
+  return page(env, request, 'partage.html', {
+    TITRE: echapper(g.client ? `${g.client} · ${g.titre}` : g.titre),
+    CLIENT: echapper(g.client || ''),
+    IMG: img,
+    IMG_REL: `/s/${g.id}/${f.id}/img`,
+    URL: `${env.SITE_URL}/s/${g.id}/${f.id}`,
+    LARGEUR: String(f.largeur || 1600),
+    HAUTEUR: String(f.hauteur || 1067),
+  });
+}
+
+// ---------- Profils d'entreprise ----------
+const CHAMPS_PROFIL = { nom: 140, contact: 140, email: 200, telephone: 40, site: 300, notes: 2000 };
+
+function lireProfil(c, base = {}) {
+  const p = {};
+  for (const [k, max] of Object.entries(CHAMPS_PROFIL)) {
+    if (k in c) p[k] = String(c[k] ?? '').trim().slice(0, max);
+    else if (k in base) p[k] = base[k];
+  }
+  return p;
+}
+
+async function apiProfils(env, request, seg, methode) {
+  // Liste
+  if (!seg.length && methode === 'GET') {
+    const profils = (await env.DB.prepare(`SELECT p.*, (SELECT COUNT(*) FROM galeries g WHERE g.profil_id = p.id) AS nb_galeries
+      FROM profils p ORDER BY p.nom COLLATE NOCASE`).all()).results;
+    return json({ profils });
+  }
+  // Création, vide ou à partir d'une galerie existante (reprend son client et son logo)
+  if (!seg.length && methode === 'POST') {
+    const c = await request.json().catch(() => ({}));
+    const g = c.depuis_galerie ? await chargerGalerie(env, c.depuis_galerie) : null;
+    const p = lireProfil(c, g ? { nom: g.client || g.titre } : {});
+    if (!p.nom) return erreur('Donne un nom à l\'entreprise.');
+    const id = `${slugifier(p.nom) || 'profil'}-${idAleatoire(6)}`;
+    let logo = null, banniere = null;
+    if (g?.logo_key) {
+      const obj = await env.FICHIERS.get(g.logo_key);
+      if (obj) { logo = cles.profil(id, 'logo'); await env.FICHIERS.put(logo, obj.body, { httpMetadata: obj.httpMetadata }); }
+    }
+    if (g?.banniere_key) {
+      const obj = await env.FICHIERS.get(g.banniere_key);
+      if (obj) { banniere = cles.profil(id, 'banniere'); await env.FICHIERS.put(banniere, obj.body, { httpMetadata: obj.httpMetadata }); }
+    }
+    await env.DB.prepare(`INSERT INTO profils (id, nom, contact, email, telephone, site, notes, logo_key, banniere_key, cree_le)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(id, p.nom, p.contact || '', p.email || '', p.telephone || '', p.site || '', p.notes || '', logo, banniere, Date.now()).run();
+    if (g) await env.DB.prepare('UPDATE galeries SET profil_id = ? WHERE id = ?').bind(id, g.id).run();
+    return json({ id });
+  }
+  if (!seg[0]) return null;
+  const p = await env.DB.prepare('SELECT * FROM profils WHERE id = ?').bind(seg[0]).first();
+  if (!p) return erreur('Profil introuvable.', 404);
+
+  if (seg.length === 1 && methode === 'GET') {
+    const galeries = (await env.DB.prepare(`SELECT g.id, g.titre, g.archivee, g.expire_le, g.cree_le, g.vues,
+        (SELECT COUNT(*) FROM fichiers f WHERE f.galerie_id = g.id AND f.pret = 1) AS nb
+      FROM galeries g WHERE g.profil_id = ? ORDER BY g.cree_le DESC`).bind(p.id).all()).results;
+    return json({ profil: p, galeries: galeries.map((g) => ({ ...g, etat: etatGalerie(g) })) });
+  }
+  if (seg.length === 1 && methode === 'PATCH') {
+    const c = await request.json().catch(() => ({}));
+    const maj = lireProfil(c);
+    if ('nom' in maj && !maj.nom) delete maj.nom;
+    const champs = Object.keys(maj);
+    if (champs.length) {
+      await env.DB.prepare(`UPDATE profils SET ${champs.map((k) => `${k} = ?`).join(', ')} WHERE id = ?`)
+        .bind(...champs.map((k) => maj[k]), p.id).run();
+    }
+    // Le nom affiché sur les galeries suit celui du profil.
+    if (maj.nom && maj.nom !== p.nom) {
+      await env.DB.prepare('UPDATE galeries SET client = ? WHERE profil_id = ? AND client = ?').bind(maj.nom, p.id, p.nom).run();
+    }
+    return json({ ok: true });
+  }
+  if (seg.length === 1 && methode === 'DELETE') {
+    // Les galeries gardent leur nom de client mais perdent le logo et la bannière du profil.
+    await env.FICHIERS.delete([cles.profil(p.id, 'logo'), cles.profil(p.id, 'banniere')]);
+    await env.DB.prepare('UPDATE galeries SET profil_id = NULL WHERE profil_id = ?').bind(p.id).run();
+    await env.DB.prepare('DELETE FROM profils WHERE id = ?').bind(p.id).run();
+    return json({ ok: true });
+  }
+  if (seg.length === 2 && ['logo', 'banniere'].includes(seg[1])) {
+    const quoi = seg[1], col = `${quoi}_key`, cle = cles.profil(p.id, quoi);
+    if (methode === 'GET') return servirImage(env, p[col]);
+    if (methode === 'PUT') {
+      await env.FICHIERS.put(cle, request.body, { httpMetadata: { contentType: request.headers.get('content-type') || 'image/jpeg' } });
+      await env.DB.prepare(`UPDATE profils SET ${col} = ? WHERE id = ?`).bind(cle, p.id).run();
+      return json({ ok: true });
+    }
+    if (methode === 'DELETE') {
+      await env.FICHIERS.delete(cle);
+      await env.DB.prepare(`UPDATE profils SET ${col} = NULL WHERE id = ?`).bind(p.id).run();
+      return json({ ok: true });
+    }
+  }
+  return null;
 }
 
 // ---------- Routeur ----------
@@ -519,18 +761,31 @@ export default {
         return new Response(null, { status: 303, headers: { location: `/g/${g.id}?erreur` } });
       }
 
+      // Partage public d'une photo, si la galerie l'autorise
+      m = p.match(/^\/s\/([a-z0-9-]+)\/([a-z0-9]+)(\/img)?$/);
+      if (m && request.method === 'GET') {
+        if (!m[3]) return await pagePartage(env, request, m[1], m[2]);
+        const g = await chargerGalerie(env, m[1]);
+        const photo = g && await env.DB.prepare('SELECT id FROM fichiers WHERE id = ? AND galerie_id = ? AND type = ?').bind(m[2], g.id, 'photo').first();
+        if (!photo || !g.partage || etatGalerie(g) === 'expiree') return new Response('Introuvable', { status: 404 });
+        const r = await servirFichier(env, request, g, m[2], 'w', false, false);
+        if (r.ok) r.headers.set('cache-control', 'public, max-age=3600');
+        return r;
+      }
+
       m = p.match(/^\/(api\/g|f|zip)\/([a-z0-9-]+)(?:\/(.*))?$/);
       if (m) {
         const g = await chargerGalerie(env, m[2]);
         if (!g) return erreur('Galerie introuvable.', 404);
         const reste = m[3] || '';
         // Le logo et la vignette de couverture restent visibles pour l'aperçu du lien.
-        const public_ = m[1] === 'f' && (reste === 'logo' || (reste === `${g.couverture_id}/t` && !g.mot_de_passe));
+        const public_ = m[1] === 'f' && (reste === 'logo' || (!g.mot_de_passe && (reste === 'banniere' || reste === `${g.couverture_id}/t`)));
         const acces = public_ ? { ok: true, admin: false } : await accesClient(env, request, g);
         if (!acces.ok) return erreur(acces.raison === 'expiree' ? 'Cette galerie a expiré.' : 'Mot de passe requis.', 403);
 
         if (m[1] === 'api/g' && !reste && request.method === 'GET') return await apiClient(env, ctx, request, g, acces);
         if (m[1] === 'api/g' && reste === 'selection' && request.method === 'POST') return await envoyerSelection(env, ctx, request, g);
+        if (m[1] === 'api/g' && reste === 'commentaires' && request.method === 'POST') return await ajouterCommentaire(env, ctx, request, g);
         if (m[1] === 'api/g' && reste === 'telechargement' && request.method === 'POST') {
           if (!acces.admin) {
             await journal(env, g.id, 'telechargement', String((await request.json().catch(() => ({}))).nom || '').slice(0, 200));
@@ -539,14 +794,10 @@ export default {
           return json({ ok: true });
         }
         if (m[1] === 'zip' && request.method === 'POST') return await zip(env, ctx, request, g);
-        if (m[1] === 'f' && reste === 'logo') {
-          const obj = await env.FICHIERS.get(cles.logo(g.id));
-          if (!obj) return new Response('Introuvable', { status: 404 });
-          const h = new Headers(); obj.writeHttpMetadata(h); h.set('cache-control', 'public, max-age=3600');
-          return new Response(obj.body, { headers: h });
-        }
+        if (m[1] === 'f' && reste === 'logo') return await servirImage(env, sourceLogo(g), 'public, max-age=300');
+        if (m[1] === 'f' && reste === 'banniere') return await servirImage(env, sourceBanniere(g), g.mot_de_passe ? 'private, max-age=300' : 'public, max-age=300');
         const mf = reste.match(/^([a-z0-9]+)\/(o|w|t)$/);
-        if (m[1] === 'f' && mf) return await servirFichier(env, request, g, mf[1], mf[2], url.searchParams.has('dl'));
+        if (m[1] === 'f' && mf) return await servirFichier(env, request, g, mf[1], mf[2], url.searchParams.has('dl'), acces.admin);
         return erreur('Route inconnue.', 404);
       }
 

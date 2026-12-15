@@ -62,3 +62,14 @@ cp .dev.vars.example .dev.vars
 npm run db:init:local
 npm run dev          # http://localhost:8787/admin
 ```
+
+## Fonctions ajoutées (déc. 2026)
+
+- **Profils d'entreprise** (onglet Profils) : nom, contact, email, téléphone, site, notes, logo et bannière. Une galerie liée à un profil reprend son nom, son logo et sa bannière ; renommer le profil renomme ses galeries. « Enregistrer comme profil » crée un profil depuis une galerie existante.
+- **Bannière** par galerie : image envoyée, sinon photo « Couverture », sinon bannière du profil, sinon première photo.
+- **Commentaires** : le client commente une photo depuis la visionneuse ; Luc reçoit un email et les traite dans l'admin.
+- **Filigrane jusqu'au paiement** (option par galerie) : aperçus marqués « WEBO · APERÇU » fabriqués dans le navigateur de l'admin (variantes `m` et `n` dans R2), téléchargements et vidéos bloqués côté serveur. Décocher une fois la prestation réglée.
+- **Statistiques** : ouvertures, visiteurs uniques (identifiant anonyme par appareil), appareils, ZIP, fichiers les plus téléchargés.
+- **Partage** : page publique `/s/<galerie>/<photo>` avec la mention « Photo : Luc Allain · Webo », boutons Facebook, LinkedIn, copie du lien et partage natif sur mobile. Désactivable par galerie.
+
+Les colonnes ajoutées aux tables existantes sont créées par `migrations/colonnes.sh` (lancé par le workflow).

@@ -43,6 +43,7 @@ jobs:
           echo "D1 : $ID"
           sed -i "s/A_REMPLACER_PAR_L_ID_DONNE_PAR_WRANGLER/$ID/" wrangler.toml
           npx wrangler d1 execute webo-galerie --remote --file=schema.sql -y
+          sh migrations/colonnes.sh --remote
 
       - name: Sous-domaine workers.dev
         run: |

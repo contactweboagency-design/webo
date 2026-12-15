@@ -40,6 +40,10 @@
   </div>
 </div>
 
+<div class="bandeau-fili" id="bandeauFili" hidden>
+  <p><strong>Aperçu protégé par un filigrane.</strong> Vous pouvez déjà choisir vos favoris et commenter les photos. Les fichiers en haute définition, sans filigrane, seront disponibles au règlement.</p>
+</div>
+
 <div class="bandeau-fav" id="bandeauFav" hidden>
   <p><strong>Vos favoris.</strong> Envoyez-les au photographe pour lui indiquer votre sélection, ou téléchargez-les.</p>
   <div class="actions">
@@ -62,6 +66,8 @@
     <span id="lbCompteur"></span>
     <div class="actions">
       <button class="lb__btn" id="lbFav" type="button" aria-label="Ajouter aux favoris">♡</button>
+      <button class="lb__btn" id="lbCom" type="button" aria-label="Commenter cette photo" title="Commenter (demande de retouche…)">💬<span class="lb__nb" id="lbNbCom" hidden></span></button>
+      <button class="lb__btn" id="lbPart" type="button" aria-label="Partager cette photo" title="Partager">↗</button>
       <button class="lb__btn" id="lbDl" type="button" aria-label="Télécharger">↓</button>
       <button class="lb__btn" id="lbFermer" type="button" aria-label="Fermer">✕</button>
     </div>
@@ -70,6 +76,32 @@
   <button class="lb__nav lb__nav--g" id="lbPrec" type="button" aria-label="Précédente">‹</button>
   <button class="lb__nav lb__nav--d" id="lbSuiv" type="button" aria-label="Suivante">›</button>
   <p class="lb__nom" id="lbNom"></p>
+  <aside class="lb__panneau" id="lbPanneau" hidden aria-label="Commentaires">
+    <div class="lb__panneau-tete"><strong>Commentaires</strong><button class="lb__btn lb__btn--petit" id="lbPanFermer" type="button" aria-label="Fermer les commentaires">✕</button></div>
+    <ul class="coms" id="coms"></ul>
+    <form id="formCom">
+      <div class="champ"><label for="cTexte">Votre commentaire</label><textarea id="cTexte" name="texte" rows="3" required placeholder="Ex. : recadrer un peu plus serré, éclaircir le visage…"></textarea></div>
+      <div class="champ"><label for="cNom">Votre nom</label><input id="cNom" name="nom" autocomplete="name"></div>
+      <button class="btn btn--sig" type="submit">Envoyer au photographe</button>
+    </form>
+  </aside>
+</div>
+
+<!-- Partage -->
+<div class="modale" id="mPartage" hidden>
+  <div class="carte">
+    <h2 class="disp">Partager la photo</h2>
+    <p class="muted">Le lien affiche la photo avec la mention du photographe, idéal pour vos réseaux.</p>
+    <div class="partage-liens">
+      <button class="btn btn--sig" id="pNatif" type="button" hidden>Partager…</button>
+      <button class="btn btn--ghost" id="pLien" type="button">Copier le lien</button>
+      <button class="btn btn--ghost" id="pMention" type="button">Copier la mention</button>
+      <a class="btn btn--ghost" id="pFacebook" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn btn--ghost" id="pLinkedin" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="mention" id="pTexteMention"></p>
+    <button class="btn" type="button" data-fermer>Fermer</button>
+  </div>
 </div>
 
 <!-- Choix de qualité -->

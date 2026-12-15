@@ -12,7 +12,11 @@ CREATE TABLE IF NOT EXISTS galeries (
   cree_le INTEGER NOT NULL,
   derniere_notif INTEGER NOT NULL DEFAULT 0,
   vues INTEGER NOT NULL DEFAULT 0,
-  telechargements INTEGER NOT NULL DEFAULT 0
+  telechargements INTEGER NOT NULL DEFAULT 0,
+  profil_id TEXT,
+  banniere_key TEXT,
+  filigrane INTEGER NOT NULL DEFAULT 0,
+  partage INTEGER NOT NULL DEFAULT 1
 );
 CREATE TABLE IF NOT EXISTS fichiers (
   id TEXT PRIMARY KEY,
@@ -27,6 +31,7 @@ CREATE TABLE IF NOT EXISTS fichiers (
   largeur INTEGER NOT NULL DEFAULT 0,
   hauteur INTEGER NOT NULL DEFAULT 0,
   pret INTEGER NOT NULL DEFAULT 0,
+  filigrane_ok INTEGER NOT NULL DEFAULT 0,
   cree_le INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS fichiers_galerie ON fichiers(galerie_id, nom);
@@ -47,3 +52,25 @@ CREATE TABLE IF NOT EXISTS activite (
   cree_le INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS activite_galerie ON activite(galerie_id, cree_le);
+CREATE TABLE IF NOT EXISTS profils (
+  id TEXT PRIMARY KEY,
+  nom TEXT NOT NULL,
+  contact TEXT NOT NULL DEFAULT '',
+  email TEXT NOT NULL DEFAULT '',
+  telephone TEXT NOT NULL DEFAULT '',
+  site TEXT NOT NULL DEFAULT '',
+  notes TEXT NOT NULL DEFAULT '',
+  logo_key TEXT,
+  banniere_key TEXT,
+  cree_le INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS commentaires (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  galerie_id TEXT NOT NULL,
+  fichier_id TEXT NOT NULL,
+  nom TEXT NOT NULL DEFAULT '',
+  texte TEXT NOT NULL,
+  traite INTEGER NOT NULL DEFAULT 0,
+  cree_le INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS commentaires_galerie ON commentaires(galerie_id, cree_le);

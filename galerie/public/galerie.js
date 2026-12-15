@@ -11,6 +11,12 @@ let choisis = new Set();
 let filtreFav = false;
 let courant = -1;
 let vus = []; // fichiers affichés (après filtre)
+let commentaires = [];
+
+// Identifiant anonyme de l'appareil, pour compter les visiteurs uniques.
+let visiteur = localStorage.getItem('webo-visiteur');
+if (!visiteur) { visiteur = Math.random().toString(36).slice(2, 12); localStorage.setItem('webo-visiteur', visiteur); }
+const MENTION = '📸 Photo : Luc Allain · Webo (weboagency.fr)';
 
 const url = (f, v) => `/f/${ID}/${f.id}/${v}`;
 
@@ -30,10 +36,18 @@ function toast(texte) {
 
 // ---------- Chargement ----------
 async function charger() {
-  const res = await fetch(`/api/g/${ID}`);
+  const res = await fetch(`/api/g/${ID}?v=${visiteur}`);
   if (!res.ok) { location.reload(); return; }
   data = await res.json();
   fichiers = data.fichiers;
+  commentaires = data.commentaires || [];
+  if (data.filigrane) {
+    document.body.classList.add('filigrane');
+    $('#bandeauFili').hidden = false;
+    ['#btnTout', '#btnSelect', '#btnDlFav', '#lbDl'].forEach((s) => { $(s).hidden = true; });
+    $('#piedExpire').textContent = '';
+  }
+  $('#lbPart').hidden = !data.partage;
   favoris = new Set([...favoris].filter((id) => fichiers.some((f) => f.id === id)));
 
   const photos = fichiers.filter((f) => f.type === 'photo').length;
@@ -44,17 +58,18 @@ async function charger() {
   if (data.expire_le) {
     const date = new Date(data.expire_le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
     parts.push(`disponible jusqu'au ${date}`);
-    $('#piedExpire').textContent = `Pensez à télécharger vos fichiers avant le ${date}.`;
+    if (!data.filigrane) $('#piedExpire').textContent = `Pensez à télécharger vos fichiers avant le ${date}.`;
   }
   $('#meta').textContent = parts.join(' · ');
 
   $('#logoClient img').onerror = () => { $('#logoClient').hidden = true; };
   if (data.logo) { $('#logoClient img').src = data.logo; $('#logoClient img').alt = data.client || ''; $('#logoClient').hidden = false; }
   const couv = fichiers.find((f) => f.id === data.couverture) || fichiers.find((f) => f.type === 'photo');
-  if (couv) {
+  const fond = data.banniere || (couv && url(couv, couv.type === 'photo' ? 'w' : 't'));
+  if (fond) {
     const img = new Image();
     img.onload = () => { $('#heroImg').style.backgroundImage = `url(${img.src})`; $('#heroImg').classList.add('ok'); };
-    img.src = url(couv, couv.type === 'photo' ? 'w' : 't');
+    img.src = fond;
   }
   if (!fichiers.length) { $('#vide').textContent = 'Les fichiers arrivent bientôt.'; $('#vide').hidden = false; $('#btnTout').disabled = true; }
   majFavoris();
@@ -118,6 +133,8 @@ function tuile(f, w, h) {
   const caseEl = document.createElement('span'); caseEl.className = 'tuile__case'; caseEl.textContent = choisis.has(f.id) ? '✓' : '';
   el.append(img, coeur, caseEl);
   if (f.type === 'video') { const b = document.createElement('span'); b.className = 'tuile__video'; b.textContent = '▶ Vidéo'; el.append(b); }
+  const nbCom = commentaires.filter((c) => c.fichier_id === f.id).length;
+  if (nbCom) { const b = document.createElement('span'); b.className = 'tuile__com'; b.textContent = `💬 ${nbCom}`; el.append(b); }
   const agir = () => {
     if (modeSelection) {
       choisis.has(f.id) ? choisis.delete(f.id) : choisis.add(f.id);
@@ -244,6 +261,7 @@ function ouvrir(i) {
   $('#lbFermer').focus();
 }
 function fermer() {
+  $('#lbPanneau').hidden = true;
   lb.hidden = true; document.body.style.overflow = '';
   $('#lbScene').innerHTML = ''; courant = -1;
   fermerMenu();
@@ -253,7 +271,13 @@ function montrer() {
   const scene = $('#lbScene');
   scene.innerHTML = '';
   fermerMenu();
-  if (f.type === 'video') {
+  if (f.type === 'video' && data.filigrane) {
+    const img = document.createElement('img');
+    img.alt = f.nom; img.src = url(f, 't');
+    const p = document.createElement('p'); p.className = 'lb__info';
+    p.textContent = 'Vidéo disponible après règlement.';
+    scene.append(img, p);
+  } else if (f.type === 'video') {
     const v = document.createElement('video');
     v.src = url(f, 'o'); v.controls = true; v.playsInline = true; v.poster = url(f, 't'); v.preload = 'metadata';
     scene.append(v);
@@ -269,8 +293,69 @@ function montrer() {
   $('#lbNom').textContent = f.nom;
   $('#lbPrec').hidden = courant === 0;
   $('#lbSuiv').hidden = courant === vus.length - 1;
+  $('#lbPart').hidden = !data.partage || f.type !== 'photo';
   majCoeurLb();
+  majCommentaires();
 }
+
+// ---------- Commentaires ----------
+function majCommentaires() {
+  const f = vus[courant]; if (!f) return;
+  const liste = commentaires.filter((c) => c.fichier_id === f.id);
+  $('#lbNbCom').hidden = !liste.length; $('#lbNbCom').textContent = liste.length;
+  const quand = (ms) => new Date(ms).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  $('#coms').innerHTML = '';
+  if (!liste.length) $('#coms').innerHTML = '<li class="vide-com">Une retouche à demander, une question sur cette photo ? Écrivez-la ici, le photographe la reçoit directement.</li>';
+  for (const c of liste) {
+    const li = document.createElement('li');
+    const sm = document.createElement('small'); sm.textContent = `${c.nom || 'Client'} · ${quand(c.cree_le)}`;
+    li.append(sm, document.createTextNode(c.texte));
+    $('#coms').append(li);
+  }
+}
+$('#lbCom').onclick = () => {
+  const p = $('#lbPanneau'); p.hidden = !p.hidden;
+  if (!p.hidden) { $('#cNom').value = localStorage.getItem('webo-nom') || ''; $('#cTexte').focus(); }
+};
+$('#lbPanFermer').onclick = () => { $('#lbPanneau').hidden = true; };
+$('#formCom').onsubmit = async (e) => {
+  e.preventDefault();
+  const f = vus[courant];
+  const texte = $('#cTexte').value.trim(), nom = $('#cNom').value.trim();
+  if (!texte) return;
+  const bouton = e.target.querySelector('[type=submit]'); bouton.disabled = true;
+  const res = await fetch(`/api/g/${ID}/commentaires`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ fichier_id: f.id, texte, nom }) });
+  bouton.disabled = false;
+  if (!res.ok) { toast('Envoi impossible, réessayez.'); return; }
+  const r = await res.json();
+  if (nom) localStorage.setItem('webo-nom', nom);
+  commentaires.push({ id: r.id, fichier_id: f.id, nom, texte, cree_le: Date.now() });
+  $('#cTexte').value = '';
+  majCommentaires();
+  toast('Commentaire envoyé au photographe');
+};
+
+// ---------- Partage ----------
+$('#lbPart').onclick = () => {
+  const f = vus[courant];
+  const lien = `${location.origin}/s/${ID}/${f.id}`;
+  $('#pTexteMention').textContent = MENTION;
+  $('#pFacebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(lien)}`;
+  $('#pLinkedin').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(lien)}`;
+  $('#pLien').onclick = async () => { await navigator.clipboard.writeText(lien); toast('Lien copié'); };
+  $('#pMention').onclick = async () => { await navigator.clipboard.writeText(MENTION); toast('Mention copiée, à coller sous votre publication'); };
+  $('#pNatif').hidden = !navigator.share;
+  $('#pNatif').onclick = async () => {
+    try {
+      // Sur mobile, on partage le fichier image lui-même (Instagram, WhatsApp…) avec la mention.
+      const blob = await (await fetch(url(f, 'w'))).blob();
+      const fichier = new File([blob], f.nom.replace(/(\.[^.]+)?$/, '.jpg'), { type: 'image/jpeg' });
+      if (navigator.canShare?.({ files: [fichier] })) await navigator.share({ files: [fichier], text: MENTION });
+      else await navigator.share({ url: lien, text: MENTION });
+    } catch (e) { if (e.name !== 'AbortError') toast('Partage impossible, copiez le lien.'); }
+  };
+  ouvrirModale('#mPartage');
+};
 function majCoeurLb() {
   const f = vus[courant]; if (!f) return;
   const on = favoris.has(f.id);
@@ -301,11 +386,14 @@ $('#lbDl').onclick = () => {
 };
 
 addEventListener('keydown', (e) => {
-  if (lb.hidden) {
-    if (e.key === 'Escape') document.querySelectorAll('.modale').forEach((m) => (m.hidden = true));
+  if (e.key === 'Escape') {
+    if (!$('#mPartage').hidden) { $('#mPartage').hidden = true; return; }
+    if (lb.hidden) { document.querySelectorAll('.modale').forEach((m) => (m.hidden = true)); return; }
+    if (!$('#lbPanneau').hidden) { $('#lbPanneau').hidden = true; return; }
+    fermer();
     return;
   }
-  if (e.key === 'Escape') fermer();
+  if (lb.hidden || e.target.closest?.('textarea, input')) return;
   if (e.key === 'ArrowLeft') aller(-1);
   if (e.key === 'ArrowRight') aller(1);
 });
