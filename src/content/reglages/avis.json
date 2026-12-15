@@ -6,6 +6,15 @@
   },
   "avis": [
     {
+      "auteur": "Eléonore Zaun",
+      "contexte": "ISCOM Strasbourg",
+      "date": "Décembre 2026",
+      "texte": [
+        "Luc est sérieux, professionnel, toujours partant dans les projets. C'est un plaisir d'échanger et collaborer avec lui. Je le recommande fortement."
+      ],
+      "projet": "iscom-strasbourg"
+    },
+    {
       "auteur": "Katia Muller",
       "contexte": "Site et réseaux sociaux",
       "date": "Décembre 2026",
