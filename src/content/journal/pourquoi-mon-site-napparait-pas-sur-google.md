@@ -1,14 +1,21 @@
 ---
-title: "Pourquoi mon site n'apparaît pas sur Google ? Les vraies raisons (et comment y remédier)"
-seoTitle: "Pourquoi mon site n'apparaît pas sur Google ? 7 causes et solutions"
-description: "Site trop récent, robots.txt, noindex, contenu, erreurs techniques, popularité, pénalité : les 7 causes qui empêchent un site d'apparaître sur Google, et quoi faire."
+title: >-
+  Pourquoi mon site n'apparaît pas sur Google ? Les vraies raisons (et comment y
+  remédier)
+seoTitle: Pourquoi mon site n'apparaît pas sur Google ? 7 causes et solutions
+description: >-
+  Site trop récent, robots.txt, noindex, contenu, erreurs techniques,
+  popularité, pénalité : les 7 causes qui empêchent un site d'apparaître sur
+  Google, et quoi faire.
 date: 2026-03-29
-categorie: "SEO"
+categorie: SEO
+image: src/assets/journal/03 · Mon site n'apparaît pas sur Google.jpg
 offre: services-audit-seo
 ancreOffre: "Consultant SEO à Strasbourg : audit et référencement local"
-lireAussi: [seo-local-2026-comment-dominer-google-maps-dans-votre-region, difference-entre-seo-et-sea-tout-comprendre-pour-faire-le-bon-choix]
+lireAussi:
+  - seo-local-2026-comment-dominer-google-maps-dans-votre-region
+  - difference-entre-seo-et-sea-tout-comprendre-pour-faire-le-bon-choix
 ---
-
 ## Première chose à faire : vérifier l'indexation
 
 Avant de chercher une cause complexe, commencez par une vérification simple. Tapez dans la barre de recherche Google : `site:votredomaine.com`.
