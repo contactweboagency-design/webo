@@ -3,6 +3,7 @@ import AvantApres from '../../components/AvantApres.astro';
 import Image from '../../components/Img.astro';
 import Base from '../../layouts/Base.astro';
 import ProjetCarte from '../../components/ProjetCarte.astro';
+import ProjetCorps from '../../components/ProjetCorps.astro';
 import SiteCapture from '../../components/SiteCapture.astro';
 import { projets, categories, type Projet } from '../../data/projets';
 import { offres } from '../../data/offres';
@@ -22,6 +23,7 @@ const autres = projets
   .sort((a, b) => b.score - a.score || a.i - b.i)
   .slice(0, 2)
   .map(({ x }) => x);
+const combine = Boolean(p.image && !p.masquerCouverture);
 const offresLiees = offres.filter((o) => o.projets.includes(p.slug));
 const jsonld = [
   {
@@ -97,11 +99,15 @@ const jsonld = [
       </div>
     )}
 
-    {p.image && !p.masquerCouverture && (
-      <figure class="wrap couverture">
-        <Image src={p.image} alt={p.alt ?? p.titre} sizes="(max-width: 1360px) 100vw, 1360px" cadre={16 / 9} loading="eager" fetchpriority="high" />
-      </figure>
-    )}
+    {combine
+      ? (
+        <ProjetCorps p={p}>
+          <figure class="couverture" slot="cover">
+            <Image src={p.image!} alt={p.alt ?? p.titre} sizes="(max-width: 860px) 100vw, 620px" cadre={4 / 3} loading="eager" fetchpriority="high" />
+          </figure>
+        </ProjetCorps>
+      )
+      : null}
 
     {p.avantApres && (
       <section class="wrap avant-apres" aria-label="Avant et après">
@@ -120,30 +126,7 @@ const jsonld = [
       </section>
     )}
 
-
-    <div class="wrap corps">
-      <aside class="cote">
-        {p.chiffre && (
-          <div class="chiffre">
-            <strong class="disp">{p.chiffre.valeur}</strong>
-            <span>{p.chiffre.label}</span>
-          </div>
-        )}
-        {p.lien && <a class="btn btn--ghost" href={p.lien} target="_blank" rel="noopener">{p.lienLabel ?? 'Voir le résultat'} ↗</a>}
-        {p.posts && (
-          <div class="posts">
-            <p class="eyebrow">Sur Instagram</p>
-            <ul>{p.posts.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label} ↗</a></li>)}</ul>
-          </div>
-        )}
-      </aside>
-      <div class="prose">
-        {p.contexte && (<><h2>Le contexte</h2>{p.contexte.map((t) => <p>{t}</p>)}</>)}
-        {p.prestations && (<><h2>Ce que j'ai fait</h2><ul>{p.prestations.map((t) => <li>{t}</li>)}</ul></>)}
-        {p.objectifs && (<><h2>Les objectifs</h2><ul>{p.objectifs.map((t) => <li>{t}</li>)}</ul></>)}
-        {p.approche && (<><h2>Mon approche</h2>{p.approche.map((t) => <p>{t}</p>)}</>)}
-      </div>
-    </div>
+    {!combine && <ProjetCorps p={p} />}
 
     {p.resultats && (
       <section class="wrap resultats" aria-labelledby="titre-resultats">
@@ -223,10 +206,6 @@ const jsonld = [
   dd { margin: 4px 0 0; font-weight: 600; }
   .tags { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
   .tags li { background: var(--vert); padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
-  .posts ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .posts a { font-weight: 600; text-underline-offset: 4px; }
-  .couverture { margin: 0 auto; }
-  .couverture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 28px; border: 3px solid var(--encre); }
   .video { margin-bottom: 40px; }
   .site.premier { margin-bottom: 40px; }
   .resultats { margin-bottom: 88px; display: flex; flex-direction: column; gap: 12px; }
@@ -266,12 +245,6 @@ const jsonld = [
   .site .mockup { display: block; width: 100%; height: auto; border-radius: 28px; border: 3px solid var(--encre); }
   .site .lien-site { display: block; max-width: 1200px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
   .site .lien-site:hover { transform: translateY(-4px) rotate(-.4deg); }
-  .corps { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; padding-top: 72px; padding-bottom: 72px; }
-  .cote { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; position: sticky; top: 112px; align-self: start; }
-  .chiffre { background: var(--grad); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 8px; border: 3px solid var(--encre); }
-  .chiffre strong { font-size: clamp(64px, 7vw, 104px); }
-  .chiffre span { font-weight: 600; }
-  .prose h2:first-child { margin-top: 0; }
   .ecrans { padding-top: 56px; display: flex; flex-direction: column; gap: 20px; }
   .ecrans-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; }
   .ecrans-tete h2 { margin: 0; font-size: clamp(36px, 4.4vw, 60px); }
@@ -298,8 +271,6 @@ const jsonld = [
   .autres h2 { margin: 0 0 32px; font-size: clamp(40px, 5vw, 72px); }
   .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   @media (max-width: 860px) {
-    .corps { grid-template-columns: 1fr; gap: 32px; }
-    .cote { position: static; }
     .galerie, .deux { grid-template-columns: 1fr; }
     .galerie .large { grid-column: auto; }
     .galerie .large img { aspect-ratio: 4 / 3; }

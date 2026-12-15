@@ -1,0 +1,50 @@
+---
+import type { Projet } from '../data/projets';
+interface Props { p: Projet }
+const { p } = Astro.props;
+const avecPhoto = Astro.slots.has('cover');
+---
+<div class:list={['wrap', 'corps', { 'avec-photo': avecPhoto }]}>
+  <aside class="cote">
+    <slot name="cover" />
+    {p.chiffre && (
+      <div class="chiffre">
+        <strong class="disp">{p.chiffre.valeur}</strong>
+        <span>{p.chiffre.label}</span>
+      </div>
+    )}
+    {p.lien && <a class="btn btn--ghost" href={p.lien} target="_blank" rel="noopener">{p.lienLabel ?? 'Voir le résultat'} ↗</a>}
+    {p.posts && (
+      <div class="posts">
+        <p class="eyebrow">Sur Instagram</p>
+        <ul>{p.posts.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label} ↗</a></li>)}</ul>
+      </div>
+    )}
+  </aside>
+  <div class="prose">
+    {p.contexte && (<><h2>Le contexte</h2>{p.contexte.map((t) => <p>{t}</p>)}</>)}
+    {p.prestations && (<><h2>Ce que j'ai fait</h2><ul>{p.prestations.map((t) => <li>{t}</li>)}</ul></>)}
+    {p.objectifs && (<><h2>Les objectifs</h2><ul>{p.objectifs.map((t) => <li>{t}</li>)}</ul></>)}
+    {p.approche && (<><h2>Mon approche</h2>{p.approche.map((t) => <p>{t}</p>)}</>)}
+  </div>
+</div>
+<style>
+  .posts ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .posts a { font-weight: 600; text-underline-offset: 4px; }
+  .corps { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; padding-top: 72px; padding-bottom: 72px; }
+  .cote { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; position: sticky; top: 112px; align-self: start; }
+  /* Avec photo de couverture : la photo à gauche, le texte à droite. */
+  .corps.avec-photo { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 64px; padding-top: 48px; align-items: start; }
+  .corps.avec-photo .cote { width: 100%; }
+  .corps.avec-photo .prose { padding-top: 8px; }
+  .cote :global(.couverture) { margin: 0; width: 100%; }
+  .cote :global(.couverture img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px; border: 3px solid var(--encre); display: block; }
+  .chiffre { background: var(--grad); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 8px; border: 3px solid var(--encre); }
+  .chiffre strong { font-size: clamp(64px, 7vw, 104px); }
+  .chiffre span { font-weight: 600; }
+  .prose h2:first-child { margin-top: 0; }
+  @media (max-width: 860px) {
+    .corps, .corps.avec-photo { grid-template-columns: 1fr; gap: 32px; }
+    .cote { position: static; }
+  }
+</style>
