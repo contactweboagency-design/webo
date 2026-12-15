@@ -16,15 +16,18 @@
   "youtube": "ipY0CKBeO8M",
   "description": "Vidéo interview et reportage photo pour la CPTS Erstein : faire connaître la communauté de santé du territoire par la parole de ses professionnels.",
   "contexte": [
-    "La CPTS (communauté professionnelle territoriale de santé) d'Erstein réunit médecins, infirmiers, pharmaciens et autres soignants du territoire. Elle voulait faire comprendre son rôle avec des visages et des mots simples."
+    "La CPTS (communauté professionnelle territoriale de santé) d'Erstein réunit médecins, infirmiers, pharmaciens et autres soignants du territoire. Elle voulait faire comprendre son rôle avec des visages et des mots simples.",
+    "Onze professionnels de santé ont accepté de témoigner. Leurs agendas sont chargés : le tournage a été organisé autour de leurs disponibilités, en deux journées, directement dans leurs cabinets."
   ],
   "prestations": [
-    "Tournage d’interviews de professionnels de santé",
-    "Montage d’une vidéo diffusée sur YouTube et les réseaux",
-    "Reportage photo d’une soirée de présentation"
+    "Tournage d'interviews de 11 professionnels de santé, les 5 et 19 juin 2026",
+    "Montage d'une vidéo de près de 8 minutes, publiée sur YouTube et en page d'accueil du site de la CPTS",
+    "Reportage photo d'une conférence sur la dénutrition et du logement mobile Diamantic"
   ],
   "approche": [
-    "Des soignants qui ne sont pas habitués à la caméra : l'enjeu était de les mettre à l'aise, dans leur cabinet, pour qu'ils parlent comme à un patient. La lumière naturelle et un cadrage sobre font le reste."
+    "Des soignants qui ne sont pas habitués à la caméra : l'enjeu était de les mettre à l'aise, dans leur cabinet, pour qu'ils parlent comme à un patient. La lumière naturelle et un cadrage sobre font le reste.",
+    "Le tournage a suivi leurs disponibilités : je me suis adapté à chacun, avec un matériel léger (appareil Sony sur trépied, micro cravate), pour s'installer vite et ne pas déranger l'activité du cabinet.",
+    "Le montage a ensuite relié les onze témoignages dans une seule vidéo, pensée pour la page d'accueil de leur site et pour YouTube."
   ],
   "galerie": [
     {
@@ -38,6 +41,67 @@
     {
       "src": "src/assets/projets/cpts-conference.jpg",
       "alt": "Public assistant à une présentation de la CPTS dans une salle de réunion"
+    },
+    {
+      "src": "src/assets/projets/cpts-tournage-camera.jpg",
+      "alt": "Gros plan sur l'appareil Sony pendant un tournage d'interview"
+    },
+    {
+      "src": "src/assets/projets/cpts-tournage-bureau.jpg",
+      "alt": "Interview filmée dans un bureau de la CPTS, la caméra sur trépied au premier plan"
+    },
+    {
+      "src": "src/assets/projets/cpts-interview-3.jpg",
+      "alt": "Portrait d'une professionnelle de santé pendant son interview"
+    },
+    {
+      "src": "src/assets/projets/cpts-interview-4.jpg",
+      "alt": "Un soignant interviewé, assis dans un fauteuil jaune"
+    },
+    {
+      "src": "src/assets/projets/cpts-interview-5.jpg",
+      "alt": "Une professionnelle de santé interviewée dans une salle lumineuse"
+    },
+    {
+      "src": "src/assets/projets/cpts-tournage-coulisses.jpg",
+      "alt": "Coulisses d'un tournage : l'intervieweuse et la caméra face à une soignante"
+    },
+    {
+      "src": "src/assets/projets/cpts-conference-oratrice.jpg",
+      "alt": "Une oratrice présente la conférence devant un écran"
+    },
+    {
+      "src": "src/assets/projets/cpts-diamantic-exterieur.jpg",
+      "alt": "Le logement mobile Diamantic installé sur un parking"
+    },
+    {
+      "src": "src/assets/projets/cpts-diamantic-interieur.jpg",
+      "alt": "L'intérieur du logement mobile Diamantic : coin salon et cuisine"
     }
-  ]
+  ],
+  "seoTitle": "CPTS Erstein : vidéo interview de 11 soignants et reportage photo",
+  "objectifs": [
+    "Faire comprendre à quoi sert une CPTS avec des visages et des mots simples",
+    "Donner la parole aux soignants du territoire plutôt qu'à un discours institutionnel",
+    "Disposer d'une vidéo à publier en page d'accueil du site de la CPTS"
+  ],
+  "resultats": {
+    "titre": "Le projet en chiffres",
+    "intro": "Un projet mené en trois mois, de l'interview à la mise en ligne.",
+    "chiffres": [
+      {
+        "valeur": "11",
+        "label": "professionnels de santé interviewés"
+      },
+      {
+        "valeur": "2",
+        "label": "journées de tournage, les 5 et 19 juin 2026"
+      },
+      {
+        "valeur": "7 min 56",
+        "label": "de vidéo finale, publiée le 25 septembre 2026"
+      }
+    ],
+    "source": "Source : tournages et publication de la vidéo, 2026."
+  }
 }
