@@ -12,7 +12,16 @@ export function getStaticPaths() {
   return projets.filter((p) => !p.sansPage).map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as { p: Projet };
-const autres = projets.filter((x) => x.slug !== p.slug && !x.sansPage && (x.image || x.mockup)).slice(0, 2);
+// Les deux projets les plus proches : même client d'abord, puis métiers en commun.
+// À score égal, l'ordre du portfolio est conservé.
+const proximite = (x: Projet) =>
+  (x.client === p.client ? 10 : 0) + x.categories.filter((c) => p.categories.includes(c)).length * 3;
+const autres = projets
+  .filter((x) => x.slug !== p.slug && !x.sansPage && (x.image || x.mockup))
+  .map((x, i) => ({ x, i, score: proximite(x) }))
+  .sort((a, b) => b.score - a.score || a.i - b.i)
+  .slice(0, 2)
+  .map(({ x }) => x);
 const offresLiees = offres.filter((o) => o.projets.includes(p.slug));
 const jsonld = [
   {
