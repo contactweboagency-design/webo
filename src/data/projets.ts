@@ -49,7 +49,7 @@ export interface Projet {
   /** Publications Instagram liées au projet. */
   posts?: { label: string; url: string }[];
   /** Réels Instagram intégrés en haut de la page (identifiant du post). */
-  reels?: { label: string; id: string; integrable?: false; poster?: ImageMetadata }[];
+  reels?: { label: string; id: string; integrable?: false; poster?: ImageMetadata; /** Texte affiché à côté quand il n'y a qu'une vidéo. */ texte?: string }[];
   /** Résultats chiffrés, avec leur source. */
   resultats?: { titre: string; intro: string; chiffres: { valeur: string; label: string }[]; source: string };
   /** Contenus créés pour Instagram : réels intégrés et visuels (posts, stories). */
