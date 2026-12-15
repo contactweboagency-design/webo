@@ -204,6 +204,12 @@
       "src": "src/assets/projets/audinac-apres.jpg",
       "alt": "Nouveau site du camping : « Camping Ariège – Parc d'Audinac les Bains », bandeau vert foncé, photo des Pyrénées et du parc, bouton « Je choisis mon hébergement »"
     },
-    "legende": "Faites glisser pour comparer l'ancien site (avant la refonte) et le nouveau."
+    "legende": "Faites glisser pour comparer l'ancien site et le nouveau.",
+    "titre": "Le site, avant et après",
+    "texte": "L'ancien site misait sur des titres manuscrits et beaucoup d'encarts. Le nouveau met les photos du camping en avant et la réservation au premier plan."
+  },
+  "video": {
+    "titre": "Le camping en vidéo",
+    "texte": "Vidéo et prises de vue drone tournées sur place, pour le site et les réseaux."
   }
 }

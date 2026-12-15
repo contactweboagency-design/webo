@@ -55,7 +55,9 @@ export interface Projet {
   /** Contenus créés pour Instagram : réels intégrés et visuels (posts, stories). */
   instagram?: { compte: string; reels: { label: string; id: string }[]; visuels: Visuel[] };
   /** Comparateur avant / après du site. */
-  avantApres?: { avant: Visuel; apres: Visuel; labelApres?: string; legende?: string };
+  avantApres?: { avant: Visuel; apres: Visuel; labelApres?: string; legende?: string; titre?: string; texte?: string };
+  /** Titre et texte affichés à côté de la vidéo YouTube quand elle n'est pas en haut de page. */
+  video?: { titre?: string; texte?: string };
   /** Écrans d'app, affichés en rangées de téléphones. */
   ecrans?: { titre: string; texte?: string; images: Visuel[] }[];
 }

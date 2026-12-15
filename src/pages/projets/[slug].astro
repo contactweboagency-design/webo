@@ -91,7 +91,7 @@ const jsonld = [
       </section>
     )}
 
-    {p.youtube && (
+    {p.youtube && !p.site && (
       <div class="wrap video" id="video">
         <div class="cadre">
           <iframe src={`https://www.youtube-nocookie.com/embed/${p.youtube}`} title={`Vidéo : ${p.titre}`} allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -109,11 +109,6 @@ const jsonld = [
       )
       : null}
 
-    {p.avantApres && (
-      <section class="wrap avant-apres" aria-label="Avant et après">
-        <AvantApres avant={p.avantApres.avant} apres={p.avantApres.apres} labelApres={p.avantApres.labelApres} legende={p.avantApres.legende} />
-      </section>
-    )}
 
     {p.site && p.image && (
       <section class:list={['wrap', 'site', { premier: !p.image }]} aria-label="Le site en ligne">
@@ -128,6 +123,20 @@ const jsonld = [
 
     {!combine && <ProjetCorps p={p} />}
 
+    {/* Avant / après : en deux colonnes avec un texte, pour ne pas enchaîner les visuels pleine largeur. */}
+    {p.avantApres && (
+      <section class="wrap duo avant-apres" aria-labelledby="titre-aa">
+        <div class="duo-texte">
+          <p class="eyebrow">Avant / après</p>
+          <h2 class="disp" id="titre-aa">{p.avantApres.titre ?? 'Le site, avant et après'}</h2>
+          {p.avantApres.texte && <p>{p.avantApres.texte}</p>}
+        </div>
+        <div class="duo-media">
+          <AvantApres avant={p.avantApres.avant} apres={p.avantApres.apres} labelApres={p.avantApres.labelApres} legende={p.avantApres.legende} />
+        </div>
+      </section>
+    )}
+
     {p.resultats && (
       <section class="wrap resultats" aria-labelledby="titre-resultats">
         <p class="eyebrow">Les chiffres</p>
@@ -135,6 +144,20 @@ const jsonld = [
         <p class="intro">{p.resultats.intro}</p>
         <ul>{p.resultats.chiffres.map((c) => <li><strong class="disp">{c.valeur}</strong><span>{c.label}</span></li>)}</ul>
         <p class="source">{p.resultats.source}</p>
+      </section>
+    )}
+
+    {/* Quand le site occupe déjà le haut de page, la vidéo passe ici, à côté d'un texte. */}
+    {p.youtube && p.site && (
+      <section class="wrap duo duo--inverse video-duo" id="video" aria-labelledby="titre-video">
+        <div class="duo-texte">
+          <p class="eyebrow">En vidéo</p>
+          <h2 class="disp" id="titre-video">{p.video?.titre ?? 'Le projet en vidéo'}</h2>
+          {p.video?.texte && <p>{p.video.texte}</p>}
+        </div>
+        <div class="duo-media cadre">
+          <iframe src={`https://www.youtube-nocookie.com/embed/${p.youtube}`} title={`Vidéo : ${p.titre}`} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
       </section>
     )}
 
@@ -252,7 +275,18 @@ const jsonld = [
   .ecrans-piste { list-style: none; margin: 0; padding: 0 0 16px; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; min-width: 0; }
   .ecrans-piste li { flex: 0 0 auto; width: clamp(180px, 22vw, 240px); scroll-snap-align: start; }
   .ecrans-piste img { width: 100%; height: auto; display: block; border: 3px solid var(--encre); border-radius: 28px; box-shadow: 6px 6px 0 var(--encre); }
-  .avant-apres { margin-top: 32px; margin-bottom: 72px; }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; margin-bottom: 96px; }
+  .duo--inverse { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+  .duo--inverse .duo-texte { order: 2; }
+  .duo-texte { display: flex; flex-direction: column; gap: 12px; }
+  .duo-texte h2 { margin: 0; font-size: clamp(36px, 4.2vw, 60px); }
+  .duo-texte p:not(.eyebrow) { margin: 0; color: var(--encre-2); max-width: 42ch; }
+  .duo-media { min-width: 0; }
+  @media (max-width: 860px) {
+    .duo { grid-template-columns: 1fr; gap: 24px; margin-bottom: 72px; }
+    .duo--inverse { grid-template-columns: 1fr; }
+    .duo--inverse .duo-texte { order: 0; }
+  }
   .galerie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .galerie figure { margin: 0; }
   .galerie .large { grid-column: span 2; }
