@@ -3,8 +3,11 @@
 import Img from './Img.astro';
 import { couverture, couleurCategorie, type Article } from '../data/journal';
 interface Props { article: Article; sizes?: string; cadre?: number; eager?: boolean }
-const { article, sizes = '(max-width: 760px) 100vw, 640px', cadre = 3 / 2, eager = false } = Astro.props;
+const { article, sizes = '(max-width: 760px) 100vw, 640px', cadre: cadreDemande = 3 / 2, eager = false } = Astro.props;
 const img = couverture(article);
+// Une bannière (≈ 1200×630) s'affiche entière, jamais rognée : le cadre prend son ratio.
+const ratioImg = img ? img.width / img.height : 0;
+const cadre = ratioImg > 1.8 && ratioImg < 2 ? ratioImg : cadreDemande;
 const { fond, texte } = couleurCategorie(article.data.categorie);
 ---
 <div class="couv" style={`--fond:${fond};--texte:${texte};aspect-ratio:${cadre}`}>
