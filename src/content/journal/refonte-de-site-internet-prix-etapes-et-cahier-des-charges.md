@@ -1,14 +1,20 @@
 ---
 title: "Refonte de site internet : prix, étapes et cahier des charges"
 seoTitle: "Refonte de site internet : prix, étapes, cahier des charges"
-description: "Refonte de site internet : quand la faire, ce qui fait varier le prix, les étapes à suivre et un cahier des charges simple pour garder votre référencement."
+description: >-
+  Refonte de site internet : quand la faire, ce qui fait varier le prix, les
+  étapes à suivre et un cahier des charges simple pour garder votre
+  référencement.
 date: 2026-12-14
-categorie: "Site web"
+categorie: Site web
+image: src/assets/journal/02 · Refonte de site internet.jpg
 offre: site-wordpress
-ancreOffre: "Création et refonte de site internet à Strasbourg"
-lireAussi: [prix-d-un-site-internet-en-2026-combien-ca-coute, pourquoi-mon-site-napparait-pas-sur-google, seo-local-2026-comment-dominer-google-maps-dans-votre-region]
+ancreOffre: Création et refonte de site internet à Strasbourg
+lireAussi:
+  - prix-d-un-site-internet-en-2026-combien-ca-coute
+  - pourquoi-mon-site-napparait-pas-sur-google
+  - seo-local-2026-comment-dominer-google-maps-dans-votre-region
 ---
-
 Votre site a quelques années, il est lent sur téléphone, vous n'osez plus l'envoyer à vos clients, et vous vous demandez si une **refonte de site internet** vaut le coup. Ou si un simple coup de peinture suffirait.
 
 La bonne réponse dépend de ce que votre site vous rapporte aujourd'hui, et de ce que vous risquez de perdre en le changeant. Voici comment décider, combien ça coûte, quelles étapes suivre et ce qu'il faut écrire dans un cahier des charges, pour que la refonte améliore votre site au lieu de casser ce qui marchait.
