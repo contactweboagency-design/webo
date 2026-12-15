@@ -1,0 +1,41 @@
+{
+  "ordre": 15,
+  "slug": "hegemon",
+  "titre": "Hegemon",
+  "type": "Site éditorial, UI design",
+  "cadre": "Projet étudiant",
+  "annee": "",
+  "fond": "#111111",
+  "texte": "var(--papier)",
+  "image": "src/assets/labo/hegemon-cover.jpg",
+  "alt": "Page d'accueil du site Hegemon : logo, accroche sur le brand content et portrait en noir et blanc",
+  "description": "Hegemon, site éditorial critique sur le brand content : et si les marques avaient plus de pouvoir culturel que les institutions elles-mêmes ?",
+  "recit": [
+    {
+      "titre": "Le sujet",
+      "texte": "Un projet étudiant appuyé sur une recherche théorique : comment le contenu de marque, en portant les valeurs de marques influentes, devient un outil d'hégémonie culturelle."
+    },
+    {
+      "titre": "Le contenu",
+      "texte": "Trois concepts clés (hégémonie culturelle, brand content, influence invisible), quatre cas d'étude (Nike, Dove, Red Bull, Gillette), une page de sources et des notes sur l'usage de l'IA."
+    },
+    {
+      "titre": "Le parti pris",
+      "texte": "Un design de magazine : noir et blanc, titres condensés en capitales, grandes images de campagnes. Un projet critique, un design engagé."
+    }
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/labo/hegemon-concepts.jpg",
+      "alt": "Page Concepts clés : titre en capitales et définition de l'hégémonie culturelle"
+    },
+    {
+      "src": "src/assets/labo/hegemon-cas.jpg",
+      "alt": "Page Cas d'étude : Nike et Dove en grandes images"
+    },
+    {
+      "src": "src/assets/labo/hegemon-nike.jpg",
+      "alt": "Page du cas Nike : « Nike et la puissance du récit engagé »"
+    }
+  ]
+}
