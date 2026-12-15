@@ -1,14 +1,19 @@
 ---
 title: "SEO local 2026 : comment dominer Google Maps dans votre région"
 seoTitle: "SEO local : référencement Google Maps, le guide 2026"
-description: "Fiche Google Business Profile, avis clients, photos, citations NAP, backlinks locaux, données structurées : le guide complet et un plan d'action sur 90 jours."
+description: >-
+  Fiche Google Business Profile, avis clients, photos, citations NAP, backlinks
+  locaux, données structurées : le guide complet et un plan d'action sur 90
+  jours.
 date: 2026-01-16
-categorie: "SEO"
+categorie: SEO
+image: src/assets/journal/05 · SEO local Google Maps.jpg
 offre: services-audit-seo
 ancreOffre: "Consultant SEO à Strasbourg : audit et référencement local"
-lireAussi: [pourquoi-mon-site-napparait-pas-sur-google, chatgpt-et-la-recherche-comment-etre-visible]
+lireAussi:
+  - pourquoi-mon-site-napparait-pas-sur-google
+  - chatgpt-et-la-recherche-comment-etre-visible
 ---
-
 ## Comprendre le fonctionnement du référencement local en 2026
 
 Avant de plonger dans les actions concrètes, il est essentiel de comprendre comment Google classe les entreprises locales et ce qui a changé en 2026.
