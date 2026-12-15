@@ -578,6 +578,10 @@ content:
   - name: alt
     label: Description de la couverture
     type: string
+  - name: masquerCouverture
+    label: Masquer la couverture sur la page du projet
+    type: boolean
+    description: 'Coché : la couverture reste sur la carte du projet mais n''apparaît plus en haut de la page.'
   - name: seoTitle
     label: Titre pour Google
     type: string
