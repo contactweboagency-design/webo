@@ -20,7 +20,7 @@ const t = accueil.avis ?? {};
     <ul class="cartes" data-piste tabindex="0" aria-label="Avis clients">
       {avis.map((a) => {
         const projet = a.projet ? projets.find((x) => x.slug === a.projet && !x.sansPage) : undefined;
-        const initiales = a.auteur.replace(/^(?:(?:Camping|Parc|Groupe|Association)\s+)+/i, '').replace(/^d['’]/i, '').split(/\s+/).filter((m) => /^\p{L}/u.test(m)).slice(0, 2).map((m) => m[0].toUpperCase()).join('');
+        const initiales = a.auteur.replace(/^(?:(?:Camping|Parc|Groupe|Association)\s+)+/i, '').replace(/^d['’]/i, '').split(/\s+/).filter((m) => /^\p{Lu}/u.test(m)).slice(0, 2).map((m) => m[0].toUpperCase()).join('');
         return (
           <li>
             <header class="id">
