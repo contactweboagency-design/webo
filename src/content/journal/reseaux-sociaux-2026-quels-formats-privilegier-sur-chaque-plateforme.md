@@ -1,14 +1,19 @@
 ---
 title: "Réseaux sociaux 2026 : quels formats privilégier sur chaque plateforme"
 seoTitle: "Format réseaux sociaux 2026 : tailles et durées par plateforme"
-description: "Reels, TikTok, carrousels LinkedIn, Shorts : les formats, dimensions et durées qui fonctionnent en 2026 sur chaque réseau, et comment décliner un contenu sans tout refaire."
+description: >-
+  Reels, TikTok, carrousels LinkedIn, Shorts : les formats, dimensions et durées
+  qui fonctionnent en 2026 sur chaque réseau, et comment décliner un contenu
+  sans tout refaire.
 date: 2026-01-16
-categorie: "Réseaux sociaux"
+categorie: Réseaux sociaux
+image: src/assets/journal/07 · Formats réseaux sociaux 2026.jpg
 offre: agence-social-media-a-strasbourg
 ancreOffre: "Community manager à Strasbourg : gestion des réseaux sociaux"
-lireAussi: [chatgpt-et-la-recherche-comment-etre-visible, seo-local-2026-comment-dominer-google-maps-dans-votre-region]
+lireAussi:
+  - chatgpt-et-la-recherche-comment-etre-visible
+  - seo-local-2026-comment-dominer-google-maps-dans-votre-region
 ---
-
 ## La révolution des formats courts : le règne de la vidéo verticale
 
 L'une des tendances les plus marquantes de 2026 est la domination écrasante des vidéos courtes verticales. Le format 9:16, c'est-à-dire 1080 pixels de largeur par 1920 pixels de hauteur, s'est imposé comme le standard universel sur l'ensemble des plateformes. Cette hégémonie du vertical n'est pas anodine : elle répond aux habitudes de consommation mobile des utilisateurs qui tiennent leur smartphone verticalement dans 90 % des cas.
