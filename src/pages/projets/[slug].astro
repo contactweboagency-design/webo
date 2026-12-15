@@ -72,7 +72,34 @@ const jsonld = [
       </section>
     )}
 
-    {p.reels && (
+    {p.reels?.length === 1 && (() => {
+      const r = p.reels![0];
+      return (
+        <section class="wrap duo duo--video" aria-label="La vidéo">
+          <div class="duo-media reels">
+              <figure>
+            {r.integrable === false ? (
+              <a class="reel reel-lien" href={`https://www.instagram.com/reel/${r.id}/`} target="_blank" rel="noopener" aria-label={`Voir la vidéo « ${r.label} » sur Instagram`}>
+                {r.poster && <Image src={r.poster} alt="" widths={[400, 720]} sizes="360px" />}
+                <span class="reel-play" aria-hidden="true">▶</span>
+                <span class="reel-titre">{r.label}<small>Voir la vidéo sur Instagram ↗</small></span>
+              </a>
+            ) : (
+              <div class="reel"><iframe src={`https://www.instagram.com/p/${r.id}/embed/`} title={`Vidéo Instagram : ${r.label}`} loading="lazy" allowfullscreen></iframe></div>
+            )}
+          </figure>
+          </div>
+          <div class="duo-texte">
+            <p class="eyebrow">La vidéo</p>
+            <h2 class="disp">{r.label}</h2>
+            {r.texte && <p>{r.texte}</p>}
+            <a class="duo-lien" href={`https://www.instagram.com/p/${r.id}/`} target="_blank" rel="noopener">Voir sur Instagram ↗</a>
+          </div>
+        </section>
+      );
+    })()}
+
+    {p.reels && p.reels.length > 1 && (
       <section class="wrap reels" aria-label="Les vidéos">
         {p.reels.map((r) => (
           <figure>
@@ -282,10 +309,14 @@ const jsonld = [
   .duo-texte h2 { margin: 0; font-size: clamp(36px, 4.2vw, 60px); }
   .duo-texte p:not(.eyebrow) { margin: 0; color: var(--encre-2); max-width: 42ch; }
   .duo-media { min-width: 0; }
+  .duo--video { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: center; }
+  .duo--video .reels { display: block; margin: 0; }
+  .duo-lien { font-weight: 600; text-underline-offset: 4px; }
   @media (max-width: 860px) {
     .duo { grid-template-columns: 1fr; gap: 24px; margin-bottom: 72px; }
     .duo--inverse { grid-template-columns: 1fr; }
     .duo--inverse .duo-texte { order: 0; }
+    .duo--video .duo-media { width: min(100%, 360px); justify-self: center; }
   }
   .galerie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .galerie figure { margin: 0; }

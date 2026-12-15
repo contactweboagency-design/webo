@@ -808,6 +808,9 @@ content:
       type: image
       options:
         path: src/assets/projets
+    - name: texte
+      label: Texte à côté (s'il n'y a qu'une vidéo)
+      type: text
     list:
       collapsible:
         collapsed: true
