@@ -71,6 +71,7 @@ $('#btnLogout').onclick = async () => { await api('logout', { method: 'POST' });
 addEventListener('hashchange', route);
 const VUES = ['#vueListe', '#vueDetail', '#vueProfils', '#vueProfil'];
 function montrer(vue) {
+  if (vue === '#vueProfils' || vue === '#vueProfil') api('galeries').then((l) => majJauge(l.total)).catch(() => {});
   VUES.forEach((v) => { $(v).hidden = v !== vue; });
   const coteProfils = vue === '#vueProfils' || vue === '#vueProfil';
   $('#ongProfils').classList.toggle('on', coteProfils);
