@@ -1,14 +1,20 @@
 ---
-title: "ChatGPT et la recherche : comment être visible sur cette nouvelle porte d'entrée"
+title: >-
+  ChatGPT et la recherche : comment être visible sur cette nouvelle porte
+  d'entrée
 seoTitle: "Référencement IA : comment être cité par ChatGPT en 2026"
-description: "ChatGPT s'appuie sur Bing pour trouver ses sources. Indexation, technique, contenu, E-E-A-T : les étapes pour être cité par les IA génératives."
+description: >-
+  ChatGPT s'appuie sur Bing pour trouver ses sources. Indexation, technique,
+  contenu, E-E-A-T : les étapes pour être cité par les IA génératives.
 date: 2026-01-15
-categorie: "IA"
+categorie: IA
+image: src/assets/journal/06 · ChatGPT et la recherche.jpg
 offre: services-audit-seo
-ancreOffre: "Référencement SEO et IA à Strasbourg"
-lireAussi: [seo-local-2026-comment-dominer-google-maps-dans-votre-region, difference-entre-seo-et-sea-tout-comprendre-pour-faire-le-bon-choix]
+ancreOffre: Référencement SEO et IA à Strasbourg
+lireAussi:
+  - seo-local-2026-comment-dominer-google-maps-dans-votre-region
+  - difference-entre-seo-et-sea-tout-comprendre-pour-faire-le-bon-choix
 ---
-
 ChatGPT ne dispose pas de son propre index du web comme Google. C'est un point crucial à comprendre. Quand vous posez une question à ChatGPT Search, le système envoie une requête à des moteurs de recherche partenaires, principalement Bing, pour récupérer des informations en temps réel. ChatGPT synthétise ensuite ces résultats et les reformule dans une réponse conversationnelle, en langage naturel. Cette approche change tout : votre visibilité sur ChatGPT dépend d'abord de votre présence et de votre performance sur Bing.
 
 ## Comprendre le fonctionnement de ChatGPT Search
