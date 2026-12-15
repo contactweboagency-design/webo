@@ -194,5 +194,16 @@
       "src": "src/assets/projets/a26-ludotheque.jpg",
       "alt": "Une enfant joue aux Lego dans la ludothèque du camping"
     }
-  ]
+  ],
+  "avantApres": {
+    "avant": {
+      "src": "src/assets/projets/audinac-avant.jpg",
+      "alt": "Ancien site du camping : « Camping Parc d'Audinac les Bains », titres en écriture manuscrite rose et vert, grande photo de la piscine, trois pastilles Espace aquatique, Glamping et Activités"
+    },
+    "apres": {
+      "src": "src/assets/projets/audinac-apres.jpg",
+      "alt": "Nouveau site du camping : « Camping Ariège – Parc d'Audinac les Bains », bandeau vert foncé, photo des Pyrénées et du parc, bouton « Je choisis mon hébergement »"
+    },
+    "legende": "Faites glisser pour comparer l'ancien site (avant la refonte) et le nouveau."
+  }
 }
