@@ -1,14 +1,18 @@
 ---
 title: "Différence entre SEO et SEA : tout comprendre pour faire le bon choix"
 seoTitle: "SEO SEA : quelle différence ? Le guide simple pour choisir"
-description: "Référencement naturel ou payant ? Ce qui les distingue, ce que chacun apporte, et pourquoi une stratégie combinée est souvent la plus efficace."
+description: >-
+  Référencement naturel ou payant ? Ce qui les distingue, ce que chacun apporte,
+  et pourquoi une stratégie combinée est souvent la plus efficace.
 date: 2026-03-29
-categorie: "SEO"
+categorie: SEO
+image: src/assets/journal/04 · SEO ou SEA.jpg
 offre: services-audit-seo
 ancreOffre: "Consultant SEO à Strasbourg : audit et référencement local"
-lireAussi: [seo-local-2026-comment-dominer-google-maps-dans-votre-region, pourquoi-mon-site-napparait-pas-sur-google]
+lireAussi:
+  - seo-local-2026-comment-dominer-google-maps-dans-votre-region
+  - pourquoi-mon-site-napparait-pas-sur-google
 ---
-
 ## SEO et SEA : de quoi parle-t-on ?
 
 Avant tout, les deux font partie du SEM (Search Engine Marketing), c'est-à-dire l'ensemble des stratégies visant à gagner de la visibilité sur les moteurs de recherche comme Google.
