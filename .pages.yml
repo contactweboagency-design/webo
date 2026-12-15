@@ -598,6 +598,16 @@ content:
   - name: youtube
     label: Vidéo YouTube (identifiant, ex. _eoFKhpcFds)
     type: string
+  - name: video
+    label: Texte à côté de la vidéo (si le projet a aussi un site)
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
   - name: chiffre
     label: Chiffre clé
     type: object
