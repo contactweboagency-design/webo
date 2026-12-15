@@ -1777,6 +1777,13 @@ content:
       label: Paragraphes
       type: text
       list: true
+    - name: projet
+      label: Projet lié (bouton « Voir le projet »)
+      type: reference
+      options:
+        collection: projets
+        value: '{fields.slug}'
+        label: '{fields.titre}'
     list:
       collapsible:
         collapsed: true
