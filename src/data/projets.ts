@@ -24,6 +24,8 @@ export interface Projet {
   teinte: string;
   image?: ImageMetadata;
   alt?: string;
+  /** Cache la couverture sur la page du projet (la carte garde sa vignette). */
+  masquerCouverture?: boolean;
   lien?: string;
   lienLabel?: string;
   youtube?: string;
