@@ -1,6 +1,7 @@
 ---
 import { avis, note, AVIS_URL } from '../data/avis';
 import { projets } from '../data/projets';
+import { Image } from 'astro:assets';
 import { accueil } from '../data/pages';
 import { md } from '../data/contenu';
 const t = accueil.avis ?? {};
@@ -19,12 +20,19 @@ const t = accueil.avis ?? {};
     <ul class="cartes" data-piste tabindex="0" aria-label="Avis clients">
       {avis.map((a) => {
         const projet = a.projet ? projets.find((x) => x.slug === a.projet && !x.sansPage) : undefined;
+        const initiales = a.auteur.replace(/^(?:(?:Camping|Parc|Groupe|Association)\s+)+/i, '').replace(/^d['’]/i, '').split(/\s+/).filter((m) => /^\p{L}/u.test(m)).slice(0, 2).map((m) => m[0].toUpperCase()).join('');
         return (
           <li>
-            <span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span>
+            <header class="id">
+              <span class="avatar" aria-hidden="true">
+                {a.photo ? <Image src={a.photo} alt="" width={160} height={160} class="avatar-img" /> : <span class="avatar-ini">{initiales}</span>}
+              </span>
+              <p class="qui"><strong>{a.auteur}</strong><span>{a.contexte}</span></p>
+              <span class="guillemet" aria-hidden="true">“</span>
+            </header>
+            <div class="meta"><span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span><span class="date">{a.date}</span></div>
             <div class="texte" data-texte>{a.texte.map((t) => <p>{t}</p>)}</div>
             <button type="button" class="suite" data-suite hidden aria-expanded="false">Lire la suite</button>
-            <p class="qui"><strong>{a.auteur}</strong><span>{a.contexte} · {a.date}</span></p>
             {projet && <a class="projet" href={`/projets/${projet.slug}`}>Voir le projet <span aria-hidden="true">→</span></a>}
           </li>
         );
@@ -48,15 +56,25 @@ const t = accueil.avis ?? {};
   blockquote { margin: 0; font-weight: 600; font-stretch: 85%; line-height: 1.08; font-size: clamp(34px, 4.6vw, 68px); max-width: 1150px; }
   blockquote :global(mark) { background: var(--vert); color: var(--encre); padding: 0 6px; }
   .carrousel { display: flex; flex-direction: column; gap: 28px; }
-  .cartes { list-style: none; margin: 0; padding: 0 0 6px; display: flex; gap: 24px; align-items: stretch; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .cartes { list-style: none; margin: 0; padding: 0 10px 10px 0; display: flex; gap: 24px; align-items: stretch; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .cartes::-webkit-scrollbar { display: none; }
   .cartes:focus-visible { outline: 3px solid var(--bleu); outline-offset: 6px; border-radius: 12px; }
-  .cartes li { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; border: 3px solid var(--encre); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-  .texte { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; line-clamp: 8; overflow: hidden; }
+  .cartes li { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; border: 3px solid var(--encre); border-radius: var(--radius); padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0; background: var(--papier-2); box-shadow: 6px 6px 0 var(--encre); margin: 0 6px 6px 0; }
+  .cartes li:nth-child(3n + 2) { background: var(--vert); }
+  .cartes li:nth-child(3n + 3) { background: var(--eclat); }
+  .id { display: flex; align-items: center; gap: 14px; position: relative; }
+  .avatar { flex: none; width: 68px; height: 68px; border-radius: 50%; border: 3px solid var(--encre); background: var(--papier); overflow: hidden; display: grid; place-items: center; }
+  .avatar :global(.avatar-img) { width: 100%; height: 100%; object-fit: cover; }
+  .avatar-ini { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: .02em; }
+  .guillemet { position: absolute; right: 0; top: -6px; font-family: var(--display); font-weight: 800; font-size: 96px; line-height: 1; color: var(--encre); opacity: .9; pointer-events: none; }
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 2px solid var(--encre); }
+  .meta .etoiles { color: var(--encre); }
+  .date { font-size: 14px; font-weight: 600; }
+  .texte { font-size: 17px; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; line-clamp: 8; overflow: hidden; }
   .texte p + p { margin-top: 12px; }
   .texte.ouvert { display: block; overflow: visible; }
   .suite { align-self: flex-start; font: inherit; font-weight: 600; font-size: 15px; background: none; border: 0; padding: 0; color: var(--encre); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-  .projet { margin-top: auto; align-self: flex-start; font-weight: 600; font-size: 15px; text-decoration: none; color: var(--encre); border: 2px solid var(--encre); border-radius: 999px; padding: 10px 16px; transition: background .2s, color .2s; }
+  .projet { margin-top: auto; align-self: flex-start; font-weight: 600; font-size: 15px; text-decoration: none; color: var(--encre); background: var(--papier); border: 2px solid var(--encre); border-radius: 999px; padding: 10px 16px; transition: background .2s, color .2s; }
   .projet:hover, .projet:focus-visible { background: var(--encre); color: var(--papier); }
   .nav { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
   .compteur { font-weight: 600; font-size: 15px; min-width: 56px; text-align: center; }
@@ -65,9 +83,10 @@ const t = accueil.avis ?? {};
   .fleche:disabled { opacity: .3; cursor: default; }
   @media (max-width: 1000px) { .cartes li { flex-basis: calc((100% - 24px) / 2); } }
   @media (max-width: 640px) { .cartes li { flex-basis: 86%; } }
-  .cartes p { margin: 0; color: var(--encre-2); }
-  .cartes .qui { margin-top: 8px; display: flex; flex-direction: column; gap: 2px; color: var(--encre); }
-  .cartes .qui span { color: var(--encre-2); font-size: 14px; }
+  .cartes p { margin: 0; color: var(--encre); }
+  .cartes .qui { display: flex; flex-direction: column; gap: 2px; padding-right: 56px; min-width: 0; }
+  .cartes .qui strong { font-size: 18px; line-height: 1.15; }
+  .cartes .qui span { color: var(--encre); opacity: .75; font-size: 14px; }
 </style>
 <script>
   document.querySelectorAll<HTMLElement>('[data-carrousel]').forEach((c) => {
