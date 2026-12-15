@@ -54,7 +54,9 @@
     "Réalisation et montage de vidéos pour Instagram : offres, ateliers et extraits de conférence"
   ],
   "approche": [
-    "Dans le bien-être, la confiance passe avant tout. Le site met en avant la personne, sa méthode et les retours de ses patients, avec un ton doux et des appels à l'action simples."
+    "Dans le bien-être, la confiance passe avant tout. Le site met en avant la personne, sa méthode et les retours de ses patients, avec un ton doux et des appels à l'action simples.",
+    "Je n'ai pas fait les réseaux à la place de Katia : elle crée elle-même son contenu. Je l'accompagne pour qu'elle gagne en autonomie : choix des sujets, formats qui fonctionnent, montage de certains reels et retours après publication. Elle comprend ce qu'elle publie et pourquoi, et peut continuer sans moi.",
+    "Pour la conférence de mars 2026, j'ai réalisé le reportage photo sur place, puis monté des extraits en vidéos pour Instagram : le prénom, la méditation des 7 générations, le Shiatsu."
   ],
   "galerie": [
     {
@@ -65,5 +67,47 @@
       "src": "src/assets/projets/katia-carte.jpg",
       "alt": "Une participante tient une carte de méditation pendant la conférence"
     }
-  ]
+  ],
+  "chiffre": {
+    "valeur": "+50 %",
+    "label": "de prises de rendez-vous"
+  },
+  "seoTitle": "Les Chemins de l'Équilibre : site, photo et vidéo pour une thérapeute à Strasbourg",
+  "objectifs": [
+    "Rassurer dès la première visite, avec un site qui présente la personne, sa méthode et ses accompagnements",
+    "Faciliter la prise de contact et de rendez-vous",
+    "Mettre en avant les avis et les offres de saison",
+    "Donner de la visibilité à son activité sur Google et sur Instagram"
+  ],
+  "resultats": {
+    "titre": "Les résultats",
+    "intro": "Site, Google et Instagram : plus de personnes trouvent Katia et la contactent.",
+    "chiffres": [
+      {
+        "valeur": "+40 %",
+        "label": "de prises de contact"
+      },
+      {
+        "valeur": "+50 %",
+        "label": "de prises de rendez-vous"
+      },
+      {
+        "valeur": "+64 %",
+        "label": "de clics depuis Google entre le 14 sept.–29 oct. et le 30 oct.–13 déc. 2026, avec un CTR de 2,6 % à 5,7 %"
+      },
+      {
+        "valeur": "95",
+        "label": "clics depuis Google en 3 mois, en première page sur « katia muller » (position 4) et « breathwork strasbourg » (position 10)"
+      },
+      {
+        "valeur": "8 390",
+        "label": "vues sur son reel le plus vu (novembre 2026)"
+      },
+      {
+        "valeur": "× 5",
+        "label": "de vues moyennes par reel : environ 3 700 de juillet à novembre 2026, contre environ 650 en 2025"
+      }
+    ],
+    "source": "Sources : retours du cabinet (contacts et rendez-vous), Google Search Console (14 sept.–13 déc. 2026), compteurs de vues des reels Instagram (relevé du 15 déc. 2026)."
+  }
 }
