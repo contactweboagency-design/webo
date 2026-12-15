@@ -1,5 +1,5 @@
 # Anciennes URLs du site Webflow vers les nouvelles pages (301).
-# Dans public/ pour marcher aussi avec Netlify Drop.
+# Dans public/ : utilisé par les aperçus Cloudflare Pages (GitHub Pages l'ignore, voir pages.yml).
 /work/creation-site-internet-camping-audinac-les-bains  /projets/camping-audinac  301
 /work/creation-site-wordpress-aero-osteo  /projets/aero-osteo  301
 /work/direction-artistique-evenementiel-strasbourg  /labo/l-escale  301

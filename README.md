@@ -28,3 +28,12 @@ npm run build    # site statique dans dist/
 - Texte sur vermillon ou sur le dégradé : toujours en encre. Orange et bleu jamais l'un sur l'autre.
 
 Les photos sont des réductions (2000 px) des fichiers originaux ; Astro génère les versions WebP au build.
+
+## Aperçus des pull requests (Cloudflare Pages)
+
+Production : GitHub Pages (workflow `.github/workflows/pages.yml`). Les aperçus de PR passent par Cloudflare Pages (gratuit, sans crédit à surveiller) :
+
+- Projet Cloudflare Pages relié à ce dépôt, branche de production `main`
+- Commande de build : `npm run build` · dossier de sortie : `dist` · Node 22 (lu depuis `.nvmrc`)
+- Chaque PR ou branche reçoit une URL `https://<branche>.<projet>.pages.dev`, affichée dans la PR.
+- Le formulaire de contact passe par Formspree, rien à configurer côté hébergeur.
