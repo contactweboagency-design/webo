@@ -11,13 +11,15 @@
   "lieu": "France",
   "annee": "2026",
   "teinte": "#DDF2E3",
-  "image": "src/assets/projets/manifeste-soriavie-couverture.jpg",
+  "sansPage": false,
+  "image": "src/assets/projets/Couverture site webo · Reels et TikTok.jpg",
   "alt": "Miniature du film : « Le naturel mérite de l'exigence », logo Soriavie et feuilles de sauge dans des boîtes de Petri",
-  "youtube": "zm59PvzPrao",
-  "lien": "https://soriavie.fr/le-laboratoire/histoire-soriavie",
-  "lienLabel": "Voir la page sur le site de Soriavie",
   "seoTitle": "Film manifeste d'une marque de phytothérapie : Soriavie",
   "description": "Film manifeste de 1 min 18 pour Soriavie, distributeur de phytothérapie Soria Natural : le choix des plantes, les contrôles du laboratoire partenaire et l'écoute de l'équipe.",
+  "lien": "https://soriavie.fr/le-laboratoire/histoire-soriavie",
+  "lienLabel": "Voir la page sur le site de Soriavie",
+  "youtube": "zm59PvzPrao",
+  "chiffre": {},
   "contexte": [
     "Soriavie est née en Alsace en 2012 de l'idée de trois pharmaciens. La marque distribue en France les produits du laboratoire espagnol Soria Natural, qui cultive ses plantes à Soria.",
     "Le site racontait déjà cette histoire en texte. Soriavie voulait la faire passer en images, avec un film court à placer sur la page « Histoire de Soriavie » du laboratoire et à reprendre sur YouTube."
@@ -38,5 +40,23 @@
   "approche": [
     "Je suis parti d'une idée simple : « Le naturel mérite de l'exigence ». Le plan suit ce fil, des plantes jusqu'à l'équipe, sans jargon.",
     "Le montage s'appuie sur les plans fournis par la marque et le laboratoire. La voix off, enregistrée avec une voix extérieure, porte le texte du manifeste."
-  ]
+  ],
+  "galerie": [],
+  "galerieMosaique": false,
+  "site": {},
+  "mockup": {},
+  "avantApres": {
+    "avant": {},
+    "apres": {}
+  },
+  "resultats": {
+    "chiffres": []
+  },
+  "instagram": {
+    "reels": [],
+    "visuels": []
+  },
+  "reels": [],
+  "posts": [],
+  "ecrans": []
 }
