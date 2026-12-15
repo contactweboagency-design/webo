@@ -18,6 +18,8 @@ export interface Experience {
   galerie?: { src: ImageMetadata; alt: string }[];
   /** Identifiant YouTube d'une vidéo du projet. */
   youtube?: string;
+  /** Identifiant d'une publication Instagram (vidéo) à intégrer. */
+  instagram?: string;
 }
 
 export const labo = collection<Experience>(import.meta.glob('../content/labo/*.json', { eager: true }));

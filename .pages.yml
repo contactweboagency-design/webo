@@ -907,6 +907,9 @@ content:
   - name: youtube
     label: Vidéo YouTube (identifiant)
     type: string
+  - name: instagram
+    label: Vidéo Instagram (identifiant de la publication, ex. DKiBMHDIncf)
+    type: string
   - name: recit
     label: Récit
     type: object
