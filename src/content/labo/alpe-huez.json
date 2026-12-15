@@ -1,0 +1,49 @@
+{
+  "ordre": 18,
+  "slug": "alpe-huez",
+  "titre": "Alpe d'Huez",
+  "type": "Landing page, desktop et mobile",
+  "cadre": "Projet personnel",
+  "annee": "2025",
+  "fond": "#24378D",
+  "texte": "var(--papier)",
+  "image": "src/assets/labo/alpe-huez-cover.jpg",
+  "alt": "Haut de la landing page Alpe d'Huez : logo géant, skieur en veste orange dans la poudreuse, bouton « Réservez dès maintenant »",
+  "description": "Alpe d'Huez, landing page de station de ski : donner envie de réserver son séjour en un seul défilement, du logo géant jusqu'aux événements de la saison.",
+  "recit": [
+    {
+      "titre": "Le brief",
+      "texte": "Une seule page pour vendre la station : situer l'Alpe d'Huez, rassurer sur les services et l'hébergement, puis donner envie avec les activités et les événements."
+    },
+    {
+      "titre": "La recherche",
+      "texte": "Un benchmark de sites de stations et de landing pages tourisme avant de dessiner, pour garder ce qui convertit et éviter les pages catalogue."
+    },
+    {
+      "titre": "Le parti pris",
+      "texte": "Le bleu profond de la marque, l'astérisque-flocon en fil rouge, des bords de neige déchirés entre les sections et des boutons orange qui rappellent les vestes de ski. Chaque bloc pousse vers la réservation."
+    },
+    {
+      "titre": "La page",
+      "texte": "Hero plein écran, présentation de la station, services (matériel, cours, navettes), hôtels notés, activités, événements chiffrés et pied de page complet, avec sa déclinaison mobile."
+    }
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/labo/alpe-huez-mobile.jpg",
+      "alt": "Version mobile : logo Alpe d'Huez au-dessus d'un skieur en veste orange"
+    },
+    {
+      "src": "src/assets/labo/alpe-huez-hebergement.jpg",
+      "alt": "Section hébergement : trois cartes d'hôtels avec photo, services et note"
+    },
+    {
+      "src": "src/assets/labo/alpe-huez-activites.jpg",
+      "alt": "Section activités sur fond bleu : ski, raquettes, luge, bien-être et photos de skieurs en arche"
+    },
+    {
+      "src": "src/assets/labo/alpe-huez-evenements.jpg",
+      "alt": "Section événements : snowboardeur en plein saut et chiffres clés de la saison"
+    }
+  ]
+}
