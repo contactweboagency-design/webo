@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin galeries · Webo</title>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<!-- Connexion -->
+<main class="ecran" id="vueLogin" hidden>
+  <form class="carte" id="formLogin">
+    <span class="signature"><span class="logo" role="img" aria-label="Webo"><i></i><b></b></span></span>
+    <h1 class="disp">Galeries</h1>
+    <div class="champ"><label for="lId">Identifiant</label><input id="lId" name="identifiant" autocomplete="username" required></div>
+    <div class="champ"><label for="lMdp">Mot de passe</label><input id="lMdp" name="mot_de_passe" type="password" autocomplete="current-password" required></div>
+    <p class="erreur" id="loginErreur" hidden></p>
+    <button class="btn btn--sig" type="submit">Se connecter</button>
+  </form>
+</main>
+
+<div id="vueApp" hidden>
+  <header class="tete">
+    <a class="signature" href="#" aria-label="Accueil des galeries"><span class="logo" aria-hidden="true"><i></i><b></b></span></a>
+    <nav class="onglets"><a href="#" id="ongGaleries">Galeries</a><a href="#profils" id="ongProfils">Profils</a></nav>
+    <div class="jauge" id="jauge" title="Espace utilisé"><span class="jauge__barre"><i id="jaugeRemplie"></i></span><span id="jaugeTexte"></span></div>
+    <button class="btn btn--petit" id="btnLogout" type="button">Déconnexion</button>
+  </header>
+
+  <!-- Liste -->
+  <section class="wrap" id="vueListe" hidden>
+    <div class="titre-ligne">
+      <h1 class="disp">Galeries</h1>
+      <button class="btn btn--sig" id="btnNouvelle" type="button">+ Nouvelle galerie</button>
+    </div>
+    <div class="filtres" role="tablist">
+      <button class="filtre on" data-f="toutes" type="button">Toutes</button>
+      <button class="filtre" data-f="active" type="button">Actives</button>
+      <button class="filtre" data-f="archivee" type="button">Archivées</button>
+      <button class="filtre" data-f="expiree" type="button">Expirées</button>
+    </div>
+    <div class="liste" id="liste"></div>
+  </section>
+
+  <!-- Profils d'entreprise -->
+  <section class="wrap" id="vueProfils" hidden>
+    <div class="titre-ligne">
+      <div>
+        <h1 class="disp">Profils</h1>
+        <p class="muted">Les infos, le logo et la bannière de chaque entreprise, repris à chaque nouvelle galerie.</p>
+      </div>
+      <button class="btn btn--sig" id="btnNouveauProfil" type="button">+ Nouveau profil</button>
+    </div>
+    <div class="liste" id="listeProfils"></div>
+  </section>
+
+  <section class="wrap" id="vueProfil" hidden>
+    <a class="retour" href="#profils">← Tous les profils</a>
+    <div class="profil-banniere" id="pBanniere"><div class="profil-banniere__logo" id="pLogoChip" hidden><img alt=""></div></div>
+    <div class="titre-ligne">
+      <div>
+        <p class="eyebrow muted">Profil d'entreprise</p>
+        <h1 class="disp" id="pNom"></h1>
+      </div>
+      <div class="actions"><button class="btn btn--sig" id="pNouvelleGalerie" type="button">+ Nouvelle galerie</button></div>
+    </div>
+    <div class="colonnes">
+      <div>
+        <form class="bloc" id="formProfil">
+          <h2>Infos de l'entreprise</h2>
+          <div class="grille2">
+            <div class="champ"><label for="pfNom">Nom de l'entreprise</label><input id="pfNom" name="nom" required></div>
+            <div class="champ"><label for="pfContact">Contact</label><input id="pfContact" name="contact" placeholder="Prénom Nom"></div>
+            <div class="champ"><label for="pfEmail">Email</label><input id="pfEmail" name="email" type="email"></div>
+            <div class="champ"><label for="pfTel">Téléphone</label><input id="pfTel" name="telephone" type="tel"></div>
+          </div>
+          <div class="champ"><label for="pfSite">Site ou Instagram</label><input id="pfSite" name="site" placeholder="https://"></div>
+          <div class="champ"><label for="pfNotes">Notes (visibles par toi seul)</label><textarea id="pfNotes" name="notes" rows="3"></textarea></div>
+          <div class="actions"><button class="btn btn--encre" type="submit">Enregistrer</button></div>
+        </form>
+        <div class="fichiers-tete"><h2>Galeries de ce profil</h2><span class="muted" id="pCompte"></span></div>
+        <div class="liste liste--compacte" id="pGaleries"></div>
+      </div>
+      <aside class="cote">
+        <div class="bloc">
+          <h2>Logo</h2>
+          <div class="logo-apercu" id="pLogoApercu"><span class="muted">Aucun logo</span></div>
+          <div class="actions">
+            <label class="btn btn--ghost btn--petit">Choisir un logo<input type="file" id="pInputLogo" accept="image/*" hidden></label>
+            <button class="btn btn--petit" id="pLogoSuppr" type="button" hidden>Retirer</button>
+          </div>
+        </div>
+        <div class="bloc">
+          <h2>Bannière</h2>
+          <p class="muted">Image en haut de chaque galerie de ce client, sauf si tu choisis une photo de couverture dans la galerie.</p>
+          <div class="banniere-apercu" id="pBanApercu"><span class="muted">Aucune bannière</span></div>
+          <div class="actions">
+            <label class="btn btn--ghost btn--petit">Choisir une image<input type="file" id="pInputBan" accept="image/*" hidden></label>
+            <button class="btn btn--petit" id="pBanSuppr" type="button" hidden>Retirer</button>
+          </div>
+        </div>
+        <button class="btn btn--danger" id="pSupprimer" type="button">Supprimer le profil</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Détail -->
+  <section class="wrap" id="vueDetail" hidden>
+    <a class="retour" href="#">← Toutes les galeries</a>
+    <div class="titre-ligne">
+      <div>
+        <p class="eyebrow muted" id="dClient"></p>
+        <h1 class="disp" id="dTitre"></h1>
+        <p id="dEtat"></p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--ghost" id="dVoir" target="_blank" rel="noopener">Voir comme le client</a>
+        <button class="btn btn--sig" id="dCopier" type="button">Copier le lien</button>
+      </div>
+    </div>
+    <p class="lien"><code id="dLien"></code><span id="dMdpInfo"></span></p>
+
+    <div class="colonnes">
+      <div>
+        <div class="depot" id="depot">
+          <input type="file" id="inputFichiers" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" hidden>
+          <p><strong>Glisse tes photos et vidéos ici</strong></p>
+          <p class="muted">JPEG et MP4, sans limite de taille. La version web est créée automatiquement.</p>
+          <button class="btn btn--encre" type="button" id="btnChoisir">Choisir des fichiers</button>
+        </div>
+        <div class="file" id="file" hidden>
+          <div class="file__tete"><strong id="fileTitre"></strong><span id="fileVitesse" class="muted"></span></div>
+          <div class="progression"><i id="fileBarre"></i></div>
+          <ul id="fileListe"></ul>
+        </div>
+        <div class="fichiers-tete"><h2>Fichiers</h2><span class="muted" id="dCompte"></span></div>
+        <div class="fichiers" id="fichiers"></div>
+      </div>
+
+      <aside class="cote">
+        <form class="bloc" id="formReglages">
+          <h2>Réglages</h2>
+          <div class="champ"><label for="rTitre">Titre</label><input id="rTitre" name="titre" required></div>
+          <div class="champ"><label for="rProfil">Profil d'entreprise</label><select id="rProfil" name="profil_id"></select></div>
+          <div class="champ"><label for="rClient">Nom affiché du client</label><input id="rClient" name="client"></div>
+          <div class="champ"><label for="rMdp">Mot de passe (facultatif)</label><input id="rMdp" name="mot_de_passe" placeholder="Laisser vide = lien seul"></div>
+          <label class="case"><input type="checkbox" name="notifier"> M'avertir par email des ouvertures</label>
+          <label class="case"><input type="checkbox" name="archivee"> Archivée (n'expire jamais)</label>
+          <label class="case"><input type="checkbox" name="filigrane"> Filigrane jusqu'au paiement</label>
+          <p class="muted petit" id="filiInfo" hidden></p>
+          <label class="case"><input type="checkbox" name="partage"> Le client peut partager les photos sur ses réseaux</label>
+          <div class="actions">
+            <button class="btn btn--encre" type="submit">Enregistrer</button>
+            <button class="btn btn--ghost btn--petit" id="btnVersProfil" type="button" hidden>Enregistrer comme profil</button>
+            <a class="btn btn--ghost btn--petit" id="lienProfil" hidden>Voir le profil</a>
+          </div>
+        </form>
+        <div class="bloc">
+          <h2>Bannière</h2>
+          <div class="banniere-apercu" id="banApercu"><span class="muted">Aucune</span></div>
+          <p class="muted" id="banSource"></p>
+          <div class="actions">
+            <label class="btn btn--ghost btn--petit">Choisir une image<input type="file" id="inputBan" accept="image/*" hidden></label>
+            <button class="btn btn--petit" id="btnBanSuppr" type="button" hidden>Retirer</button>
+          </div>
+        </div>
+        <div class="bloc">
+          <h2>Logo du client</h2>
+          <div class="logo-apercu" id="logoApercu"><span class="muted">Aucun logo</span></div>
+          <p class="muted" id="logoSource" hidden>Logo du profil d'entreprise. Choisis-en un autre pour cette galerie seulement.</p>
+          <div class="actions">
+            <label class="btn btn--ghost btn--petit">Choisir un logo<input type="file" id="inputLogo" accept="image/*" hidden></label>
+            <button class="btn btn--petit" id="btnLogoSuppr" type="button" hidden>Retirer</button>
+          </div>
+        </div>
+        <div class="bloc">
+          <h2>Durée</h2>
+          <p id="dExpire"></p>
+          <div class="actions">
+            <button class="btn btn--ghost btn--petit" id="btnProlonger" type="button">Prolonger de 90 jours</button>
+          </div>
+        </div>
+        <div class="bloc">
+          <h2>Commentaires</h2>
+          <div id="commentaires"><p class="muted">Aucun pour l'instant.</p></div>
+        </div>
+        <div class="bloc">
+          <h2>Statistiques</h2>
+          <dl class="stats" id="stats"></dl>
+          <div id="statsTop"></div>
+        </div>
+        <div class="bloc" id="blocSelections">
+          <h2>Sélections reçues</h2>
+          <div id="selections"><p class="muted">Aucune pour l'instant.</p></div>
+        </div>
+        <div class="bloc">
+          <h2>Activité</h2>
+          <ul class="activite" id="activite"></ul>
+        </div>
+        <button class="btn btn--danger" id="btnSupprimer" type="button">Supprimer la galerie</button>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- Nouvelle galerie -->
+<div class="modale" id="mNouvelle" hidden>
+  <form class="carte" id="formNouvelle">
+    <h2 class="disp">Nouvelle galerie</h2>
+    <div class="champ"><label for="nTitre">Titre</label><input id="nTitre" name="titre" required placeholder="Shooting produits, novembre 2026"></div>
+    <div class="champ"><label for="nProfil">Profil d'entreprise</label><select id="nProfil" name="profil_id"></select></div>
+    <div class="champ"><label for="nClient">Client</label><input id="nClient" name="client" placeholder="Eva Cosmétiques"></div>
+    <div class="champ"><label for="nMdp">Mot de passe (facultatif)</label><input id="nMdp" name="mot_de_passe" placeholder="Laisser vide = lien seul"></div>
+    <label class="case"><input type="checkbox" name="notifier" checked> M'avertir par email des ouvertures</label>
+    <label class="case"><input type="checkbox" name="archivee"> Archivée (n'expire jamais)</label>
+    <label class="case"><input type="checkbox" name="filigrane"> Filigrane jusqu'au paiement</label>
+    <div class="actions"><button class="btn btn--sig" type="submit">Créer</button><button class="btn" type="button" data-fermer>Annuler</button></div>
+  </form>
+</div>
+
+<!-- Nouveau profil -->
+<div class="modale" id="mProfil" hidden>
+  <form class="carte" id="formNouveauProfil">
+    <h2 class="disp">Nouveau profil</h2>
+    <div class="champ"><label for="npNom">Nom de l'entreprise</label><input id="npNom" name="nom" required placeholder="Camping Audinac"></div>
+    <div class="champ"><label for="npContact">Contact (facultatif)</label><input id="npContact" name="contact"></div>
+    <div class="champ"><label for="npEmail">Email (facultatif)</label><input id="npEmail" name="email" type="email"></div>
+    <p class="muted">Tu ajouteras le logo et la bannière juste après.</p>
+    <div class="actions"><button class="btn btn--sig" type="submit">Créer</button><button class="btn" type="button" data-fermer>Annuler</button></div>
+  </form>
+</div>
+
+<script src="/admin.js" type="module"></script>
+</body>
+</html>

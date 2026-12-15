@@ -4,6 +4,7 @@ name: Publier sur GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore: ['galerie/**']
   workflow_dispatch:
 
 permissions:

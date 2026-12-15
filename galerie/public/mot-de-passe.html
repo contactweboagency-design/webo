@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{TITRE}} · Galerie Webo</title>
+<meta property="og:title" content="{{TITRE}}"><meta property="og:description" content="Galerie privée · Webo"><meta property="og:image" content="{{OG_IMAGE}}">
+<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="ecran">
+  <form class="carte" method="post" action="/g/{{ID}}/acces">
+    <a class="signature" href="https://weboagency.fr"><span class="logo" role="img" aria-label="Webo"><i></i><b></b></span></a>
+    <p class="eyebrow muted">{{CLIENT}}</p>
+    <h1 class="disp">{{TITRE}}</h1>
+    <p>Cette galerie est protégée. Entrez le mot de passe reçu avec le lien.</p>
+    {{ERREUR}}
+    <div class="champ"><label for="mdp">Mot de passe</label><input id="mdp" name="mot_de_passe" type="password" autocomplete="current-password" required autofocus></div>
+    <button class="btn btn--sig" type="submit">Voir les photos</button>
+  </form>
+</main>
+</body>
+</html>

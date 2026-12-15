@@ -1,0 +1,16 @@
+{
+  "name": "webo-galerie",
+  "private": true,
+  "description": "Galeries clients Webo (Cloudflare Worker + R2 + D1)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute webo-galerie --remote --file=schema.sql",
+    "db:init:local": "wrangler d1 execute webo-galerie --local --file=schema.sql"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "wrangler": "^4.171.1"
+  }
+}
