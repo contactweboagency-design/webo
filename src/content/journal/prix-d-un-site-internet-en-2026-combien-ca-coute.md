@@ -1,14 +1,18 @@
 ---
 title: "Prix d'un site internet en 2026 : combien ça coûte vraiment ?"
 seoTitle: "Prix d'un site internet en 2026 : combien ça coûte ?"
-description: "Prix d'un site internet vitrine : ce qui fait varier le devis, les coûts cachés à vérifier et les tarifs Webo, de 790 à 2 490 € HT."
+description: >-
+  Prix d'un site internet vitrine : ce qui fait varier le devis, les coûts
+  cachés à vérifier et les tarifs Webo, de 790 à 2 490 € HT.
 date: 2026-12-07
-categorie: "Site web"
+categorie: Site web
+image: src/assets/journal/01 · Prix d'un site internet.jpg
 offre: site-wordpress
-ancreOffre: "Création de site internet à Strasbourg, dès 790 €"
-lireAussi: [pourquoi-mon-site-napparait-pas-sur-google, seo-local-2026-comment-dominer-google-maps-dans-votre-region]
+ancreOffre: Création de site internet à Strasbourg, dès 790 €
+lireAussi:
+  - pourquoi-mon-site-napparait-pas-sur-google
+  - seo-local-2026-comment-dominer-google-maps-dans-votre-region
 ---
-
 Le prix d'un site internet est la première question que l'on me pose, et la réponse honnête commence par « ça dépend ». Ce n'est pas une esquive. Entre un site fait en un week-end sur un outil gratuit et un site conçu sur mesure, les écarts de prix sont énormes, et ils ont presque toujours une raison.
 
 Voici comment lire un devis, ce qui fait monter ou descendre le **prix d'un site internet**, et les tarifs que j'applique chez Webo, pour que vous sachiez à quoi vous attendre avant de demander quoi que ce soit.
