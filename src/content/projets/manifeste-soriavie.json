@@ -1,0 +1,42 @@
+{
+  "ordre": 130,
+  "slug": "manifeste-soriavie",
+  "numero": "14",
+  "titre": "Le manifeste Soriavie",
+  "client": "Soriavie, phytothérapie",
+  "presta": "Film manifeste : plan, montage et voix off",
+  "categories": [
+    "photo-video"
+  ],
+  "lieu": "France",
+  "annee": "2026",
+  "teinte": "#DDF2E3",
+  "image": "src/assets/projets/soriavie-shooting-03469.jpg",
+  "alt": "Une gélule d'oméga-3 lâchée dans un verre d'eau, à côté du pot de Soriavie",
+  "youtube": "zm59PvzPrao",
+  "lien": "https://soriavie.fr/le-laboratoire/histoire-soriavie",
+  "lienLabel": "Voir la page sur le site de Soriavie",
+  "seoTitle": "Film manifeste d'une marque de phytothérapie : Soriavie",
+  "description": "Film manifeste de 1 min 18 pour Soriavie, distributeur de phytothérapie Soria Natural : le choix des plantes, les contrôles du laboratoire partenaire et l'écoute de l'équipe.",
+  "contexte": [
+    "Soriavie est née en Alsace en 2012 de l'idée de trois pharmaciens. La marque distribue en France les produits du laboratoire espagnol Soria Natural, qui cultive ses plantes à Soria.",
+    "Le site racontait déjà cette histoire en texte. Soriavie voulait la faire passer en images, avec un film court à placer sur la page « Histoire de Soriavie » du laboratoire et à reprendre sur YouTube."
+  ],
+  "prestations": [
+    "Plan du film et écriture du déroulé",
+    "Récupération et sélection des plans",
+    "Montage",
+    "Enregistrement de la voix off avec une voix extérieure",
+    "Intégration du film sur la page « Histoire de Soriavie »"
+  ],
+  "objectifs": [
+    "Raconter en 1 min 18 ce qui guide la marque : le choix des plantes, les contrôles, l'écoute",
+    "Rassurer sur la qualité avec les contrôles réalisés par Soria Natural",
+    "Donner un visage humain à la marque",
+    "Avoir un film réutilisable sur le site, YouTube et les réseaux"
+  ],
+  "approche": [
+    "Je suis parti d'une idée simple : « Le naturel mérite de l'exigence ». Le plan suit ce fil, des plantes jusqu'à l'équipe, sans jargon.",
+    "Le montage s'appuie sur les plans fournis par la marque et le laboratoire. La voix off, enregistrée avec une voix extérieure, porte le texte du manifeste."
+  ]
+}
