@@ -28,6 +28,13 @@ const suivant = labo[(i + 1) % labo.length];
         <div class="cadre"><iframe src={`https://www.youtube-nocookie.com/embed/${l.youtube}`} title={`Vidéo : ${l.titre}`} allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
       </div>
     )}
+    {l.instagram && (
+      <div class="wrap video insta">
+        <p class="eyebrow">La vidéo</p>
+        <div class="reel"><iframe src={`https://www.instagram.com/p/${l.instagram}/embed/`} title={`Vidéo Instagram : ${l.titre}`} loading="lazy" allowfullscreen></iframe></div>
+        <a href={`https://www.instagram.com/p/${l.instagram}/`} target="_blank" rel="noopener">Voir sur Instagram ↗</a>
+      </div>
+    )}
     <section class="wrap recit">
       {l.recit.map((r, n) => (
         <div class="etape">
@@ -54,6 +61,11 @@ const suivant = labo[(i + 1) % labo.length];
   .couverture img { width: 100%; max-height: 80vh; object-fit: contain; background: var(--fond); border-radius: 28px; border: 3px solid var(--encre); }
   .video { margin-top: 56px; display: flex; flex-direction: column; gap: 16px; }
   .cadre { aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; border: 3px solid var(--encre); background: var(--encre); }
+  .insta { align-items: center; }
+  .insta .eyebrow { align-self: flex-start; }
+  .reel { width: min(100%, 400px); aspect-ratio: 9 / 17.5; border-radius: 28px; overflow: hidden; border: 3px solid var(--encre); background: #fff; }
+  .reel iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .insta > a { font-weight: 600; text-underline-offset: 4px; }
   .cadre iframe { width: 100%; height: 100%; border: 0; display: block; }
   .recit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 40px 32px; padding-top: 88px; padding-bottom: 88px; }
   .etape { border-top: 3px solid var(--encre); padding-top: 20px; }
