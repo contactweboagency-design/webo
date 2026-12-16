@@ -1,0 +1,141 @@
+{
+  "ordre": 160,
+  "slug": "hopus",
+  "numero": "17",
+  "titre": "Hopus",
+  "client": "Hopus",
+  "presta": "Photo pour un lieu de danse et d'arts",
+  "categories": [
+    "photo-video"
+  ],
+  "lieu": "Aucamville, près de Toulouse",
+  "annee": "2024",
+  "teinte": "#FFD9E8",
+  "sansPage": false,
+  "image": "src/assets/projets/hopus-couverture.jpg",
+  "alt": "Portrait d'une danseuse accoudée à un baby-foot, devant un mur en damier",
+  "seoTitle": "Hopus : photos de battles, de cours de danse et portraits à Toulouse",
+  "description": "Un an de photos pour Hopus, lieu de danse, de sport et d'arts à Aucamville près de Toulouse : battles de danse, cours, ateliers street art et portraits de l'équipe.",
+  "lien": "https://www.instagram.com/hopus.toulouse/",
+  "lienLabel": "Voir le compte Hopus",
+  "chiffre": {},
+  "contexte": [
+    "Hopus est un lieu de 530 m² à Aucamville, au nord de Toulouse, qui réunit danse, sport, arts plastiques et un café. Tout au long de 2024, j'ai suivi sa vie en photo pour alimenter son site et ses réseaux.",
+    "Il y a eu les battles de danse (Saint-Valentin, 13 avril, 15 juin), les cours de la rentrée (breakdance, hip-hop, house, popping, afro, éveil à la danse), les ateliers street art et une série de portraits de l'équipe et des profs dans le lieu."
+  ],
+  "prestations": [
+    "Reportages photo de trois battles de danse",
+    "Photos des cours et des portes ouvertes de la rentrée",
+    "Ateliers street art avec les enfants et les familles",
+    "Portraits de l'équipe et des professeurs, sweat Hopus compris"
+  ],
+  "objectifs": [
+    "Montrer toute la diversité des activités du lieu",
+    "Donner un visage aux profs et à l'équipe",
+    "Fournir des images régulières pour les réseaux et le site"
+  ],
+  "approche": [],
+  "galerie": [
+    {
+      "src": "src/assets/projets/hopus-battle-bras.jpg",
+      "alt": "Danseur bras écartés au centre d'un battle, sous les lumières rouges et bleues",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-freeze.jpg",
+      "alt": "Breakeuse en équilibre sur une main pendant une intervention",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-portrait-kmi.jpg",
+      "alt": "Professeure souriante en t-shirt Hopus, assise devant un mur orange",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-battle-saut.jpg",
+      "alt": "Danseur en plein saut pendant le battle du 13 avril",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-cours-hiphop.jpg",
+      "alt": "Cours de hip-hop dans le grand studio aux miroirs",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-street-art.jpg",
+      "alt": "Main d'enfant qui dessine au feutre sur une fresque colorée",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-trophee.jpg",
+      "alt": "Le trophée Hopus posé sur la table du jury",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-battle-juin.jpg",
+      "alt": "Danseur en chemise à fleurs pendant le battle du 15 juin",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-cours-break.jpg",
+      "alt": "Cours de breakdance, un élève au sol devant le miroir",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-equipe.jpg",
+      "alt": "Deux membres de l'équipe qui rient ensemble",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-street-art-atelier.jpg",
+      "alt": "Animatrice à genoux sur la bâche pendant l'atelier street art",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-battle-pose.jpg",
+      "alt": "Danseur en bob noir qui défie son adversaire",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-portrait-joanna.jpg",
+      "alt": "Professeure assise sur un baby-foot, en sweat Hopus",
+      "entier": false,
+      "pos": "50% 25%"
+    },
+    {
+      "src": "src/assets/projets/hopus-afro.jpg",
+      "alt": "Élève pendant le cours d'afro dance",
+      "entier": false,
+      "pos": "50% 25%"
+    }
+  ],
+  "galerieMosaique": false,
+  "site": {},
+  "mockup": {},
+  "avantApres": {
+    "avant": {},
+    "apres": {}
+  },
+  "resultats": {
+    "chiffres": []
+  },
+  "instagram": {
+    "reels": [],
+    "visuels": []
+  },
+  "reels": [],
+  "posts": [],
+  "ecrans": []
+}
