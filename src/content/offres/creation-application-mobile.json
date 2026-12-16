@@ -23,7 +23,7 @@
     }
   ],
   "etapes": [
-    "Appel de 30 min pour cadrer l'idée",
+    "Premier échange pour cadrer l'idée",
     "Concept, parcours et maquettes Figma validés ensemble",
     "Développement et tests en bêta (TestFlight, Google Play)",
     "Publication sur les stores et lancement"
@@ -49,7 +49,7 @@
     },
     {
       "q": "Combien coûte une application ?",
-      "r": "Ça dépend du nombre d'écrans et des fonctions (comptes, paiement, notifications…). Après l'appel de 30 min, vous recevez un devis détaillé."
+      "r": "Ça dépend du nombre d'écrans et des fonctions (comptes, paiement, notifications…). Après notre premier échange, vous recevez un devis détaillé."
     },
     {
       "q": "Je pourrai tester l’app avant sa sortie ?",
