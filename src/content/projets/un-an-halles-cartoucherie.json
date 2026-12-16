@@ -1,0 +1,128 @@
+{
+  "ordre": 170,
+  "slug": "un-an-halles-cartoucherie",
+  "numero": "18",
+  "titre": "Les 1 an des Halles de la Cartoucherie",
+  "client": "The Roof Toulouse",
+  "presta": "Reportage photo événementiel",
+  "categories": [
+    "photo-video"
+  ],
+  "lieu": "Halles de la Cartoucherie, Toulouse",
+  "annee": "2024",
+  "teinte": "#D8F1E4",
+  "sansPage": false,
+  "image": "src/assets/projets/halles-couverture.jpg",
+  "alt": "Animatrice qui explique un atelier à un enfant sous les fanions des Halles de la Cartoucherie",
+  "seoTitle": "Les 1 an des Halles de la Cartoucherie : reportage photo à Toulouse",
+  "description": "Reportage photo de la fête des 1 an des Halles de la Cartoucherie à Toulouse, côté The Roof : ateliers dessin, stickers et lettrage pour les familles.",
+  "lien": "https://halles-cartoucherie.fr/",
+  "lienLabel": "Voir le site des Halles",
+  "chiffre": {},
+  "contexte": [
+    "Les Halles de la Cartoucherie ont fêté leur première année en septembre 2024, avec plus de deux millions de visiteurs accueillis depuis l'ouverture. Pour l'occasion, The Roof, la salle d'escalade du lieu, proposait des ateliers gratuits aux familles.",
+    "J'ai suivi la journée en photo : les artistes qui animaient les ateliers de dessin sur table lumineuse, de stickers et de lettrage, les enfants concentrés sur leur création et l'ambiance sous les fanions et les plantes des Halles."
+  ],
+  "prestations": [
+    "Reportage photo de la journée anniversaire",
+    "Portraits des artistes et des animateurs",
+    "Sélection et retouche de 75 photos",
+    "Visuels prêts pour les réseaux du lieu"
+  ],
+  "objectifs": [
+    "Raconter la fête des 1 an à travers les ateliers",
+    "Montrer un lieu ouvert aux familles",
+    "Donner des images pour communiquer sur les prochains événements"
+  ],
+  "approche": [],
+  "galerie": [
+    {
+      "src": "src/assets/projets/halles-dessin-table-lumineuse.jpg",
+      "alt": "Un participant dessine sur une table lumineuse",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/halles-sourire.jpg",
+      "alt": "Artiste souriant au milieu des plantes des Halles",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/halles-atelier-penche.jpg",
+      "alt": "Enfants et parents penchés sur leurs dessins",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/halles-lettrage.jpg",
+      "alt": "Lettrage jaune et noir réalisé pendant l'atelier",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/halles-artiste-stickers.jpg",
+      "alt": "Artiste qui présente ses stickers devant l'entrée de The Roof",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/halles-atelier-jungle.jpg",
+      "alt": "Animateur penché vers les enfants, entouré de bananiers",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/halles-tshirt-contest.jpg",
+      "alt": "Dos d'un t-shirt On The Roof Contest",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/halles-decoupe.jpg",
+      "alt": "Main qui repasse un motif au crayon sur la table lumineuse",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/halles-enfant-atelier.jpg",
+      "alt": "Un petit garçon concentré sur son atelier",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/halles-enfants-dessin.jpg",
+      "alt": "Une artiste montre un dessin à deux fillettes",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/halles-clin-oeil.jpg",
+      "alt": "Une participante fait un signe à l'objectif",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/halles-atelier-tampon.jpg",
+      "alt": "Un animateur aide une fillette pendant l'atelier",
+      "entier": false,
+      "pos": "50% 30%"
+    }
+  ],
+  "galerieMosaique": false,
+  "site": {},
+  "mockup": {},
+  "avantApres": {
+    "avant": {},
+    "apres": {}
+  },
+  "resultats": {
+    "chiffres": []
+  },
+  "instagram": {
+    "reels": [],
+    "visuels": []
+  },
+  "reels": [],
+  "posts": [],
+  "ecrans": []
+}

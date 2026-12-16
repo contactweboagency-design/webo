@@ -1,0 +1,117 @@
+{
+  "ordre": 150,
+  "slug": "be-street-festival",
+  "numero": "16",
+  "titre": "Be Street Festival",
+  "client": "Mind Family",
+  "presta": "Reportage photo événementiel",
+  "categories": [
+    "photo-video"
+  ],
+  "lieu": "Plaisance-du-Touch, près de Toulouse",
+  "annee": "2024",
+  "teinte": "#E9DCFF",
+  "sansPage": false,
+  "image": "src/assets/projets/bs-couverture.jpg",
+  "alt": "Rappeur en maillot violet sur la scène Be Street, les bras ouverts vers le public",
+  "seoTitle": "Be Street Festival : reportage photo d'un festival hip-hop près de Toulouse",
+  "description": "Reportage photo de la première édition du Be Street Festival, festival hip-hop gratuit de Mind Family à Plaisance-du-Touch : concerts, open mic, graff et breakdance.",
+  "lien": "https://shotgun.live/fr/events/be-street",
+  "lienLabel": "Voir la page de l'événement",
+  "chiffre": {},
+  "contexte": [
+    "Be Street est un festival hip-hop gratuit organisé par Mind Family. Sa première édition s'est tenue le 7 septembre 2024 à la guinguette La Petite Touch, au bord du lac de Plaisance-du-Touch, près de Toulouse.",
+    "J'ai couvert l'après-midi et la soirée en photo : les concerts sur la grande scène, l'open mic sous les tentes, les graffeurs, le cercle de breakdance sur le damier, les stands et le public. Plus de 200 photos ont été livrées à l'organisation."
+  ],
+  "prestations": [
+    "Reportage photo de 16 h à la tombée de la nuit",
+    "Scène, open mic, graff, breakdance, stands et public",
+    "Sélection et retouche de plus de 200 photos",
+    "Visuels prêts pour les réseaux et la prochaine édition"
+  ],
+  "objectifs": [
+    "Garder une trace de la toute première édition",
+    "Donner à Mind Family des images pour communiquer sur la suite",
+    "Montrer toutes les disciplines du festival, pas seulement la scène"
+  ],
+  "approche": [],
+  "galerie": [
+    {
+      "src": "src/assets/projets/bs-graff.jpg",
+      "alt": "Graffeur qui bombe une fresque colorée sur un panneau",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/bs-breakdance.jpg",
+      "alt": "Danseur en appui sur une main au milieu du damier noir et blanc",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/bs-lunettes-rouges.jpg",
+      "alt": "Festivalier barbu en lunettes rouges qui sourit à l'objectif",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/bs-open-mic.jpg",
+      "alt": "Rappeur aux cheveux décolorés au micro sous une tente, pendant l'open mic",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/bs-rappeur-scene.jpg",
+      "alt": "Rappeur en pull vert sur la scène Be Street",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/bs-freeze.jpg",
+      "alt": "Danseuse en pleine figure sur le damier, le public autour",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/bs-guitare.jpg",
+      "alt": "Guitariste en t-shirt jaune qui joue sur un stand",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/bs-enfant-bombe.jpg",
+      "alt": "Une petite fille secoue une bombe de peinture",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/bs-tatouage.jpg",
+      "alt": "Tatoueur en gants noirs pendant une séance sur le festival",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/bs-dj.jpg",
+      "alt": "Chanteuse au micro sous les lumières violettes de la scène, en fin de journée",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/bs-danseur.jpg",
+      "alt": "Danseur en sweat noir qui pose les bras écartés",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/bs-cercle-danse.jpg",
+      "alt": "Danseurs réunis autour du damier entre deux passages",
+      "entier": false
+    }
+  ],
+  "galerieMosaique": false,
+  "site": {},
+  "mockup": {},
+  "avantApres": {
+    "avant": {},
+    "apres": {}
+  },
+  "resultats": {
+    "chiffres": []
+  },
+  "instagram": {
+    "reels": [],
+    "visuels": []
+  },
+  "reels": [],
+  "posts": [],
+  "ecrans": []
+}

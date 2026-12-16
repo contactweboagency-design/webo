@@ -1,0 +1,129 @@
+{
+  "ordre": 180,
+  "slug": "la-cabane-des-parents",
+  "numero": "19",
+  "titre": "La Cabane des parents",
+  "client": "La Cabane des parents",
+  "presta": "Photo pour un lieu dédié aux familles",
+  "categories": [
+    "photo-video"
+  ],
+  "lieu": "Halles de la Cartoucherie, Toulouse",
+  "annee": "2024",
+  "teinte": "#FFE9C7",
+  "sansPage": false,
+  "image": "src/assets/projets/cabane-couverture.jpg",
+  "alt": "Cours parent-enfant dans la grande salle lumineuse sous la charpente métallique",
+  "seoTitle": "La Cabane des parents : photos d'ateliers familles à Toulouse",
+  "description": "Photos des ateliers de La Cabane des parents à Toulouse : baby yoga, fit mom, éveil musical et artistique, street art et week-end familles.",
+  "lien": "https://www.instagram.com/lacabanedesparentstoulouse/",
+  "lienLabel": "Voir le compte de La Cabane",
+  "chiffre": {},
+  "contexte": [
+    "La Cabane des parents est un lieu ressource pour les familles, installé à The Roof, aux Halles de la Cartoucherie à Toulouse. On y vient pour le yoga prénatal, le fit mom, l'éveil musical, les ateliers d'arts plastiques ou simplement pour rencontrer d'autres parents.",
+    "En 2024, j'ai photographié ses ateliers au fil des mois : baby yoga, fit mom, éveil musical et artistique, stage de street art, comédie musicale et un week-end portes ouvertes. Le but : montrer l'ambiance des séances à des parents qui hésitent à pousser la porte."
+  ],
+  "prestations": [
+    "Reportages photo d'une dizaine d'ateliers différents",
+    "Photos du week-end portes ouvertes",
+    "Sélection et retouche de plus de 500 photos",
+    "Visuels prêts pour le site et les réseaux"
+  ],
+  "objectifs": [
+    "Rassurer les parents en montrant des séances réelles",
+    "Présenter chaque activité avec ses propres images",
+    "Alimenter les réseaux tout au long de l'année"
+  ],
+  "approche": [],
+  "galerie": [
+    {
+      "src": "src/assets/projets/cabane-baby-yoga.jpg",
+      "alt": "Une maman et son bébé pendant la séance de baby yoga",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/cabane-familles.jpg",
+      "alt": "Parents et enfants assis au milieu des ballons pendant le week-end portes ouvertes",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/cabane-eveil-musical.jpg",
+      "alt": "Un bâton de pluie coloré posé au sol pendant l'éveil musical",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/cabane-street-art.jpg",
+      "alt": "Une animatrice montre une fresque graffée à une fillette",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/cabane-fit-mom.jpg",
+      "alt": "Séance de fit mom avec ballons de gym sous la verrière",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/cabane-kapla.jpg",
+      "alt": "Un enfant construit une tour en bois",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/cabane-baby-yoga-intervenante.jpg",
+      "alt": "L'intervenante de baby yoga montre un geste avec une poupée",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/cabane-graff.jpg",
+      "alt": "Un enfant secoue une bombe de peinture devant un mur coloré",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/cabane-eveil-artistique.jpg",
+      "alt": "Installation de rubans bleus pendant l'éveil artistique",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/cabane-robot-carton.jpg",
+      "alt": "Un petit garçon devant un robot en carton",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/cabane-atelier-bracelet.jpg",
+      "alt": "Une animatrice souriante pendant un atelier bracelets",
+      "entier": false,
+      "pos": "50% 30%"
+    },
+    {
+      "src": "src/assets/projets/cabane-tunnel.jpg",
+      "alt": "Un enfant traverse un tunnel en tissu pendant une séance parent-enfant",
+      "entier": false,
+      "pos": "50% 30%"
+    }
+  ],
+  "galerieMosaique": false,
+  "site": {},
+  "mockup": {},
+  "avantApres": {
+    "avant": {},
+    "apres": {}
+  },
+  "resultats": {
+    "chiffres": []
+  },
+  "instagram": {
+    "reels": [],
+    "visuels": []
+  },
+  "reels": [],
+  "posts": [],
+  "ecrans": []
+}
