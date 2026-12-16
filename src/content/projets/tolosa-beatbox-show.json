@@ -1,0 +1,124 @@
+{
+  "ordre": 140,
+  "slug": "tolosa-beatbox-show",
+  "numero": "15",
+  "titre": "Tolosa Beatbox Show",
+  "client": "Kenôzen",
+  "presta": "Photo et vidéo événementielles",
+  "categories": [
+    "photo-video"
+  ],
+  "lieu": "Toulouse",
+  "annee": "2025",
+  "teinte": "#FFF1B8",
+  "sansPage": false,
+  "image": "src/assets/projets/tbs-couverture.jpg",
+  "alt": "Beatboxer les yeux fermés, micro collé aux lèvres, index levé sous les lumières bleues du bar",
+  "seoTitle": "Tolosa Beatbox Show : photo et vidéo d'une soirée beatbox à Toulouse",
+  "description": "Reportage photo et vidéo du Tolosa Beatbox Show, la soirée beatbox organisée à Toulouse par Kenôzen, champion du monde 2023 et champion de France.",
+  "lien": "https://www.instagram.com/tolosabeatbox/",
+  "lienLabel": "Voir le compte Tolosa Beatbox",
+  "chiffre": {},
+  "contexte": [
+    "Le Tolosa Beatbox Show est une soirée dédiée au beatbox à Toulouse, organisée par Kenôzen, champion du monde 2023 et champion de France de la discipline. Le 30 mai 2025, la scène s'est installée dans un bar du centre, avec un cercle ouvert dans la rue avant le début des battles.",
+    "J'ai couvert la soirée en photo et en vidéo : les démonstrations, les battles, les jeunes qui montaient au micro pour la première fois et les réactions du public. La vidéo a été publiée sur le compte Instagram de l'événement."
+  ],
+  "prestations": [
+    "Reportage photo de toute la soirée : cercle extérieur, battles, public",
+    "Tournage et montage de la vidéo de l'événement",
+    "Sélection et retouche de 330 photos, en couleur et en noir et blanc",
+    "Visuels prêts pour les réseaux de l'organisation"
+  ],
+  "objectifs": [
+    "Montrer l'énergie d'une soirée beatbox de près, au plus près du micro",
+    "Donner à l'organisation des visuels et une vidéo pour les réseaux",
+    "Valoriser autant les champions que les jeunes qui débutent"
+  ],
+  "approche": [],
+  "galerie": [
+    {
+      "src": "src/assets/projets/tbs-cercle-exterieur.jpg",
+      "alt": "Cercle de beatboxers et de spectateurs dans la rue, avant la soirée",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/tbs-jeune-beatboxer.jpg",
+      "alt": "Un jeune garçon beatboxe au micro, entouré d'autres enfants",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/tbs-battle.jpg",
+      "alt": "Beatboxer barbu à lunettes qui pointe son adversaire pendant une battle",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/tbs-micro-noir-blanc.jpg",
+      "alt": "Beatboxer en casquette, mains en coupe sur le micro, en noir et blanc",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/tbs-rires.jpg",
+      "alt": "Le public éclate de rire autour du cercle, en noir et blanc",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/tbs-mains.jpg",
+      "alt": "Beatboxer en t-shirt blanc, une main sur le micro, l'autre en l'air",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/tbs-sourire.jpg",
+      "alt": "Beatboxer souriant au micro sous les lumières bleues",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/tbs-public-reagit.jpg",
+      "alt": "Des spectateurs réagissent en direct à un passage",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/tbs-tshirt-championnat.jpg",
+      "alt": "Beatboxer en t-shirt du championnat de France, en noir et blanc",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/tbs-bras-leve.jpg",
+      "alt": "Beatboxer le bras tendu vers le public",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/tbs-enfant-chemise.jpg",
+      "alt": "Un enfant en chemise à palmiers au micro",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/tbs-face-a-face.jpg",
+      "alt": "Deux beatboxers face à face avant une battle",
+      "entier": false
+    }
+  ],
+  "galerieMosaique": false,
+  "site": {},
+  "mockup": {},
+  "avantApres": {
+    "avant": {},
+    "apres": {}
+  },
+  "resultats": {
+    "chiffres": []
+  },
+  "instagram": {
+    "reels": [],
+    "visuels": []
+  },
+  "reels": [
+    {
+      "label": "La vidéo du Tolosa Beatbox Show",
+      "id": "DKfNkhHMkCT",
+      "integrable": false,
+      "poster": "src/assets/projets/tbs-micro-noir-blanc.jpg"
+    }
+  ],
+  "posts": [],
+  "ecrans": []
+}
