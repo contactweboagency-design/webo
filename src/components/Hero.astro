@@ -1,7 +1,7 @@
 ---
 import Image from './Img.astro';
 import Monogramme from './Monogramme.astro';
-import { BOOKING_URL } from '../data/site';
+import { CONTACT_URL } from '../data/site';
 import { accueil } from '../data/pages';
 import { md } from '../data/contenu';
 const h = accueil.hero ?? {};
@@ -13,7 +13,7 @@ const [p1, p2, p3] = h.photos ?? [];
     <h1 id="hero-titre" class="disp titre" set:html={md(h.titre)} />
     <p class="chapo" set:html={md(h.chapo)} />
     <div class="actions">
-      <a class="btn btn--sig" href={BOOKING_URL}>{h.bouton} <span aria-hidden="true">→</span></a>
+      <a class="btn btn--sig" href={CONTACT_URL}>{h.bouton} <span aria-hidden="true">→</span></a>
       <a class="btn btn--ghost" href="#projets">{h.boutonProjets}</a>
     </div>
     <ul class="preuves" aria-label="En bref">

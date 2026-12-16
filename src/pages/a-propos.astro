@@ -1,7 +1,7 @@
 ---
 import Image from '../components/Img.astro';
 import Base from '../layouts/Base.astro';
-import { BOOKING_URL, SITE_URL, RESEAUX } from '../data/site';
+import { CONTACT_URL, SITE_URL, RESEAUX } from '../data/site';
 import { projets } from '../data/projets';
 import { avis, note, AVIS_URL } from '../data/avis';
 import { aPropos as t } from '../data/pages';
@@ -106,8 +106,7 @@ const jsonld = {
     {fin.src && <Image src={fin.src} alt={fin.alt ?? ''} widths={[800, 1400, 1900]} sizes="100vw" cadre={4 / 3} class="large" />}
     <div class="appel">
       <p class="disp">{fin.titre}</p>
-      <a class="btn btn--sig" href={BOOKING_URL}>{fin.bouton}</a>
-      <a class="btn btn--ghost" href="/contact">{fin.boutonMessage}</a>
+      <a class="btn btn--sig" href={CONTACT_URL}>{fin.bouton}</a>
     </div>
   </section>
 </Base>

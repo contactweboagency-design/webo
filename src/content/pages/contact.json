@@ -1,16 +1,10 @@
 {
   "seo": {
     "titre": "Contact : parlons de votre projet | Webo, par Luc Allain",
-    "description": "Réservez un appel de 30 minutes ou décrivez votre projet : site web, SEO, réseaux, mailing, photo, vidéo ou drone. Réponse sous 48 h ouvrées."
+    "description": "Décrivez votre projet en quelques lignes : site web, SEO, réseaux, mailing, photo, vidéo ou drone. Réponse sous 48 h ouvrées."
   },
   "titre": "On en parle ?",
-  "chapo": "Le plus simple : un appel de 30 minutes en visio, gratuit et sans engagement. Vous préférez écrire ou appeler ? Choisissez ce qui vous arrange, je réponds sous 48 h ouvrées.",
-  "visio": {
-    "surtitre": "Le plus rapide",
-    "titre": "Appel visio de 30 min",
-    "texte": "Choisissez un créneau dans mon agenda. Gratuit, sans engagement.",
-    "bouton": "Réserver →"
-  },
+  "chapo": "Quelques lignes suffisent : ce que vous faites, ce que vous voulez changer. Je lis tout et je vous réponds sous 48 h ouvrées.",
   "telephone": {
     "surtitre": "Téléphone",
     "texte": "Si je suis en tournage, laissez un message, je vous rappelle."
@@ -36,7 +30,7 @@
     "titre": "Et ensuite ?",
     "etapes": [
       "**Je lis et je réponds** sous 48 h ouvrées, avec mes questions s'il m'en manque.",
-      "**On s'appelle 30 min** pour comprendre votre activité et vos objectifs.",
+      "**On échange** (téléphone, visio ou autour d'un café) pour comprendre votre activité et vos objectifs.",
       "**Je vous envoie une proposition** claire : ce que je fais, en combien de temps, pour quel prix.",
       "**On démarre** quand vous êtes prêt, pas avant."
     ]
@@ -50,6 +44,6 @@
   },
   "merci": {
     "titre": "Bien reçu, merci !",
-    "chapo": "Je lis votre message et je vous réponds sous 48 h ouvrées. Si c'est urgent, le plus rapide reste de réserver un créneau."
+    "chapo": "Je lis votre message et je vous réponds sous 48 h ouvrées. Si c'est urgent, appelez-moi directement."
   }
 }

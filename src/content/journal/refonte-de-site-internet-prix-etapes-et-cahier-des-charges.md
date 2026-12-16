@@ -112,4 +112,4 @@ Chaque site a son histoire. Le vôtre a peut-être des pages précieuses à prot
 
 En 30 minutes au téléphone, on passe en revue votre site actuel, je vous dis ce qui vaut la peine d'être gardé, ce qu'il faut refaire, et vous repartez avec un devis clair.
 
-[Réservez un appel](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0DFPblfshh7gqHAaPERGXO981hTFxVVsGeQDRC4nIWQqC0IOnffJogmxuChNGDYugbjt6ot3g0) pour parler de votre refonte.
+[Parlons projet](/contact#formulaire) : quelques lignes sur votre refonte suffisent pour démarrer.

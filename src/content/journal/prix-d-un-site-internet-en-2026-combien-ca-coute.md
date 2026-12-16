@@ -99,4 +99,4 @@ Comptez deux semaines en moyenne pour un site vitrine, et c'est plutôt une four
 
 Un prix de départ, c'est utile pour se repérer. Mais votre projet a ses propres besoins, et un devis précis vaut mieux qu'une moyenne. En 30 minutes au téléphone, on cadre votre besoin, je vous dis ce qui est utile et ce qui ne l'est pas, et vous repartez avec un devis clair.
 
-[Réservez un appel](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0DFPblfshh7gqHAaPERGXO981hTFxVVsGeQDRC4nIWQqC0IOnffJogmxuChNGDYugbjt6ot3g0) : on regarde ensemble ce dont votre site a vraiment besoin, et ce que ça coûte.
+[Parlons projet](/contact#formulaire) : on regarde ensemble ce dont votre site a vraiment besoin, et ce que ça coûte.

@@ -1,13 +1,13 @@
 ---
 import Logo from './Logo.astro';
-import { BOOKING_URL, RESEAUX, TELEPHONE, EMAIL, FICHE_GOOGLE } from '../data/site';
+import { CONTACT_URL, RESEAUX, TELEPHONE, EMAIL, FICHE_GOOGLE } from '../data/site';
 import { offres, secteurs } from '../data/offres';
 import { pied } from '../data/pages';
 ---
 <footer id="contact" class="contact">
   <div class="wrap interieur">
     <p class="intro">{pied.intro}</p>
-    <a class="disp gros" href={BOOKING_URL}>{(pied.bouton ?? '').replace(/ →/, '\u00a0→')}</a>
+    <a class="disp gros" href={CONTACT_URL}>{(pied.bouton ?? '').replace(/ →/, '\u00a0→')}</a>
     <div class="colonnes">
       <div>
         <p class="eyebrow">Offres</p>
