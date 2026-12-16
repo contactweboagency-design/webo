@@ -62,7 +62,19 @@ export interface Projet {
   ecrans?: { titre: string; texte?: string; images: Visuel[] }[];
 }
 
-export const projets = collection<Projet>(import.meta.glob('../content/projets/*.json', { eager: true }));
+/** Années citées dans « annee » (ex. « 2024 → 2026 » donne [2024, 2026]). */
+const annees = (p: Projet) => (p.annee.match(/\d{4}/g) ?? []).map(Number);
+const fin = (p: Projet) => Math.max(0, ...annees(p));
+const debut = (p: Projet) => Math.min(9999, ...annees(p));
+
+/**
+ * Ordre chronologique : le plus récent d'abord (année de fin, puis année de début).
+ * À année égale, le champ « ordre » départage. Le numéro affiché suit cet ordre.
+ */
+export const projets = collection<Projet>(import.meta.glob('../content/projets/*.json', { eager: true }))
+  .map((p, i) => ({ p, i }))
+  .sort((a, b) => fin(b.p) - fin(a.p) || debut(b.p) - debut(a.p) || a.i - b.i)
+  .map(({ p }, i) => ({ ...p, numero: String(i + 1).padStart(2, '0') }));
 
 export const projetsALaUne = fichier<{ projetsALaUne: string[] }>(reglages).projetsALaUne
   .map((s) => projets.find((p) => p.slug === s))

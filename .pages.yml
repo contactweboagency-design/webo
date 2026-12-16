@@ -529,6 +529,7 @@ content:
   - name: numero
     label: Numéro affiché
     type: string
+    description: Calculé automatiquement selon l'ordre chronologique (le plus récent d'abord). L'année fait l'ordre ; « Ordre d'affichage » départage les projets d'une même année.
   - name: titre
     label: Titre
     type: string
