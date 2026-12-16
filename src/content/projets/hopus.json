@@ -16,8 +16,8 @@
   "alt": "Portrait d'une danseuse accoudée à un baby-foot, devant un mur en damier",
   "seoTitle": "Hopus : photos de battles, de cours de danse et portraits à Toulouse",
   "description": "Un an de photos pour Hopus, lieu de danse, de sport et d'arts à Aucamville près de Toulouse : battles de danse, cours, ateliers street art et portraits de l'équipe.",
-  "lien": "https://www.instagram.com/hopus.toulouse/",
-  "lienLabel": "Voir le compte Hopus",
+  "lien": "https://hopustoulouse.fr/",
+  "lienLabel": "Voir le site d'Hopus",
   "chiffre": {},
   "contexte": [
     "Hopus est un lieu de 530 m² à Aucamville, au nord de Toulouse, qui réunit danse, sport, arts plastiques et un café. Tout au long de 2024, j'ai suivi sa vie en photo pour alimenter son site et ses réseaux.",
@@ -136,6 +136,11 @@
     "visuels": []
   },
   "reels": [],
-  "posts": [],
+  "posts": [
+    {
+      "label": "Un carrousel Hopus publié sur Instagram",
+      "url": "https://www.instagram.com/p/C01t36zI023/"
+    }
+  ],
   "ecrans": []
 }
