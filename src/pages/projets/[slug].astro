@@ -7,7 +7,7 @@ import ProjetCorps from '../../components/ProjetCorps.astro';
 import SiteCapture from '../../components/SiteCapture.astro';
 import { projets, categories, type Projet } from '../../data/projets';
 import { offres } from '../../data/offres';
-import { BOOKING_URL, SITE_URL } from '../../data/site';
+import { CONTACT_URL, SITE_URL } from '../../data/site';
 
 export function getStaticPaths() {
   return projets.filter((p) => !p.sansPage).map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -237,7 +237,7 @@ const jsonld = [
     <section class="wrap suite">
       <div class="appel">
         <p class="disp">Un projet comme celui-ci ?</p>
-        <a class="btn btn--sig" href={BOOKING_URL}>Réserver un appel de 30 min →</a>
+        <a class="btn btn--sig" href={CONTACT_URL}>Parlons projet →</a>
         {offresLiees.length > 0 && <p class="liees">Voir aussi : {offresLiees.map((o, i) => <>{i > 0 && ' · '}<a href={`/${o.slug}`}>{o.nomCourt}</a></>)}</p>}
       </div>
       {autres.length > 0 && (

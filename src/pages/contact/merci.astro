@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { BOOKING_URL } from '../../data/site';
 import { contact } from '../../data/pages';
 import { md } from '../../data/contenu';
 const t = contact.merci ?? {};
@@ -9,7 +8,7 @@ const t = contact.merci ?? {};
   <section class="wrap page-tete merci">
     <h1 class="disp" set:html={md(t.titre).replace(/ !/g, '&nbsp;!')} />
     <p class="chapo" set:html={md(t.chapo)} />
-    <div class="actions"><a class="btn btn--sig" href={BOOKING_URL}>Réserver un appel →</a><a class="btn btn--ghost" href="/projets">Voir les projets</a></div>
+    <div class="actions"><a class="btn btn--sig" href="/projets">Voir les projets →</a><a class="btn btn--ghost" href="/">Retour à l'accueil</a></div>
   </section>
 </Base>
 <style>.merci { padding-bottom: 160px; } .actions { display: flex; flex-wrap: wrap; gap: 12px; }</style>

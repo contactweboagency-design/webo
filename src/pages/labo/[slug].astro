@@ -2,7 +2,7 @@
 import Image from '../../components/Img.astro';
 import Base from '../../layouts/Base.astro';
 import { labo, type Experience } from '../../data/labo';
-import { BOOKING_URL } from '../../data/site';
+import { CONTACT_URL } from '../../data/site';
 
 export function getStaticPaths() {
   return labo.map((l) => ({ params: { slug: l.slug }, props: { l } }));
@@ -52,7 +52,7 @@ const suivant = labo[(i + 1) % labo.length];
     )}
     <nav class="wrap pied" aria-label="Navigation du Labo">
       <a class="suivant" href={`/labo/${suivant.slug}`}><span class="eyebrow">Projet suivant</span><span class="disp">{suivant.titre} →</span></a>
-      <p>Envie de ce style pour un vrai projet ? <a href={BOOKING_URL}>Réservez un appel</a>.</p>
+      <p>Envie de ce style pour un vrai projet ? <a href={CONTACT_URL}>Parlons projet</a>.</p>
     </nav>
   </article>
 </Base>

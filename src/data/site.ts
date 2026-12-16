@@ -1,7 +1,11 @@
 // Réglages généraux. Contenu modifiable dans src/content/reglages/site.json.
 import data from '../content/reglages/site.json';
 
+/** Lien de réservation Google Agenda (plus affiché sur le site depuis le 16 déc. 2026). */
 export const BOOKING_URL: string = data.reservation;
+/** Bouton principal du site : le formulaire de la page Contact. */
+export const CONTACT_URL = '/contact#formulaire';
+export const CTA_LABEL = 'Parlons projet';
 export const TELEPHONE: { affiche: string; lien: string } = data.telephone;
 export const EMAIL: string = data.email;
 /** Fiche d'établissement Google (Google Business Profile). */
