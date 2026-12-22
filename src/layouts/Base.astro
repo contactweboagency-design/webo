@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_URL, VERIFICATION } from '../data/site';
+import { SITE_URL, VERIFICATION, GA4 } from '../data/site';
+import Cookies from '../components/Cookies.astro';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 // Polices du premier écran préchargées : le titre (LCP) s'affiche plus tôt et sans saut de mise en page.
@@ -66,6 +67,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
       <slot />
     </main>
     <Footer />
+    {GA4 && <Cookies id={GA4} />}
     <style>
       .skip { position: absolute; left: 16px; top: -60px; background: var(--encre); color: var(--papier); padding: 12px 16px; border-radius: 999px; z-index: 10; }
       .skip:focus { top: 16px; }

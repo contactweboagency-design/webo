@@ -8,7 +8,7 @@ import { md, paragraphes } from '../data/contenu';
   <div class="wrap bas">
     <div class="prose">
       {(t.sections ?? []).map((x) => (<>
-        {x.titre && <h2>{x.titre}</h2>}
+        {x.titre && <h2 id={x.titre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}>{x.titre}</h2>}
         {paragraphes(x.texte).map((para) => <p set:html={md(para)} />)}
       </>))}
     </div>

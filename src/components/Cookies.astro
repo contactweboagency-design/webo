@@ -1,0 +1,74 @@
+---
+// Bandeau de consentement + Google Analytics 4, chargé seulement après « Accepter ».
+// Aucun script Google n'est téléchargé tant que la personne n'a pas accepté (règles CNIL).
+// Le choix est gardé 6 mois, puis redemandé. « Gérer les cookies » (pied de page) rouvre le bandeau.
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<div id="cookies" class="cookies" role="dialog" aria-live="polite" aria-labelledby="cookies-titre" hidden data-ga={id}>
+  <p id="cookies-titre" class="titre">Mesure d'audience</p>
+  <p>J'utilise Google Analytics pour savoir combien de personnes visitent le site et ce qui les intéresse. Rien n'est déposé sans votre accord. <a href="/mentions-legales#cookies">En savoir plus</a></p>
+  <div class="actions">
+    <button type="button" class="btn btn--ghost" data-choix="refus">Refuser</button>
+    <button type="button" class="btn btn--sig" data-choix="ok">Accepter</button>
+  </div>
+</div>
+<style>
+  .cookies { position: fixed; z-index: 50; left: 16px; right: 16px; bottom: 16px; max-width: 440px; margin-left: auto; background: var(--papier); color: var(--encre); border: 3px solid var(--encre); border-radius: 20px; padding: 20px 22px; box-shadow: 6px 6px 0 var(--encre); font-size: 15px; }
+  .cookies[hidden] { display: none; }
+  .cookies p { margin: 0 0 10px; }
+  .titre { font-family: var(--display); font-weight: 800; font-size: 20px; }
+  .cookies a { text-decoration: underline; }
+  .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+</style>
+<script>
+  const CLE = 'webo-consentement';
+  const SIX_MOIS = 1000 * 60 * 60 * 24 * 182;
+  const boite = document.getElementById('cookies') as HTMLElement | null;
+  const id = boite?.dataset.ga;
+  type W = Window & { dataLayer: unknown[]; gtag: (...a: unknown[]) => void };
+  const w = window as unknown as W;
+
+  function charger() {
+    if (!id || document.getElementById('gtag-js')) return;
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () { w.dataLayer.push(arguments); };
+    w.gtag('js', new Date());
+    w.gtag('config', id, { anonymize_ip: true });
+    const s = document.createElement('script');
+    s.id = 'gtag-js';
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+    document.head.appendChild(s);
+    if (location.pathname.startsWith('/contact/merci')) w.gtag('event', 'generate_lead', { method: 'formulaire' });
+  }
+  function lire(): string | null {
+    try {
+      const v = JSON.parse(localStorage.getItem(CLE) || 'null');
+      return v && Date.now() - v.t < SIX_MOIS ? v.choix : null;
+    } catch { return null; }
+  }
+  function choisir(choix: 'ok' | 'refus') {
+    try { localStorage.setItem(CLE, JSON.stringify({ choix, t: Date.now() })); } catch {}
+    if (boite) boite.hidden = true;
+    if (choix === 'ok') charger();
+    else if (document.getElementById('gtag-js')) {
+      // Retrait du consentement : on efface les cookies _ga et on recharge sans Analytics.
+      document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga'))
+        .forEach((n) => { document.cookie = `${n}=; Max-Age=0; path=/; domain=.${location.hostname.replace(/^www\./, '')}`; document.cookie = `${n}=; Max-Age=0; path=/`; });
+      location.reload();
+    }
+  }
+  if (boite && id) {
+    const choix = lire();
+    if (choix === 'ok') charger();
+    else if (!choix) boite.hidden = false;
+    boite.querySelectorAll<HTMLButtonElement>('[data-choix]').forEach((b) => b.addEventListener('click', () => choisir(b.dataset.choix as 'ok' | 'refus')));
+    document.querySelectorAll('[data-gerer-cookies]').forEach((b) => b.addEventListener('click', () => { boite.hidden = false; boite.querySelector('button')?.focus(); }));
+    // Clics sur le téléphone et l'e-mail, comptés comme contacts.
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest('a[href^="tel:"], a[href^="mailto:"]') as HTMLAnchorElement | null;
+      if (a && typeof w.gtag === 'function') w.gtag('event', 'generate_lead', { method: a.href.startsWith('tel:') ? 'telephone' : 'email' });
+    });
+  }
+</script>
