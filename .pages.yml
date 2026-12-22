@@ -898,6 +898,9 @@ content:
     label: Description pour Google
     type: text
     required: true
+  - name: role
+    label: Mon rôle (projet de groupe)
+    type: string
   - name: youtube
     label: Vidéo YouTube (identifiant)
     type: string

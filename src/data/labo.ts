@@ -14,6 +14,8 @@ export interface Experience {
   /** Logo ou visuel large : ne pas recadrer. */
   contain?: boolean;
   description: string;
+  /** Part de Luc dans un projet de groupe. */
+  role?: string;
   recit: { titre: string; texte: string }[];
   galerie?: { src: ImageMetadata; alt: string }[];
   /** Identifiant YouTube d'une vidéo du projet. */
