@@ -132,7 +132,6 @@
     "src": "src/assets/projets/camping-parc-aquatique-vue-drone.jpg",
     "alt": "Vue aérienne au drone d'un camping avec piscines et toboggans, prise par Webo",
     "titre": "On se parle ?",
-    "bouton": "Réserver un appel de 30 min →",
-    "boutonMessage": "Écrire un message"
+    "bouton": "Parlons projet →"
   }
 }

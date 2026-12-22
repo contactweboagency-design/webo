@@ -11,7 +11,7 @@ import { md, paragraphes } from '../data/contenu';
 import { projets } from '../data/projets';
 import { labo } from '../data/labo';
 import Image from '../components/Img.astro';
-import { BOOKING_URL, SITE_URL } from '../data/site';
+import { CONTACT_URL, SITE_URL } from '../data/site';
 
 export function getStaticPaths() {
   return [...offres, ...secteurs].map((o) => ({ params: { offre: o.slug }, props: { o } }));
@@ -43,7 +43,7 @@ const jsonld = [
   },
 ];
 ---
-<Base title={o.seoTitle} description={o.description} jsonld={jsonld}>
+<Base title={o.seoTitle} description={o.description} image={o.visuel.image} jsonld={jsonld}>
   <section class="haut" style={`--fond:${o.fond};--texte:${surBleu ? 'var(--papier)' : 'var(--encre)'}`}>
     <div class="wrap haut-grille">
       <nav class="fil" aria-label="Fil d'Ariane"><a href="/#offres">Offres</a><span aria-hidden="true">/</span><span>{o.pole}</span></nav>
@@ -52,7 +52,7 @@ const jsonld = [
       <div class="haut-txt">
         <p class="chapo">{o.chapo}</p>
         <div class="haut-cta">
-          <a class:list={['btn', surBleu ? 'btn--vert' : 'btn--encre']} href={BOOKING_URL}>Réserver un appel de 30 min →</a>
+          <a class:list={['btn', surBleu ? 'btn--vert' : 'btn--encre']} href={CONTACT_URL}>Parlons projet →</a>
           {(o.tarifs || o.formules) && <a class="lien-tarifs" href="#tarifs">Voir les tarifs ↓</a>}
         </div>
       </div>
@@ -157,7 +157,7 @@ const jsonld = [
       )}
       {o.formulesNote
         ? <p class="fo-note">{o.formulesNote}{o.formulesLien && <> <a class="fo-lien" href={o.formulesLien.href}>{o.formulesLien.texte}</a></>}</p>
-        : <p class="fo-note">Photos, vidéo et drone en option, aux <a href="/photo-video-drone#tarifs">tarifs de la page photo</a>. Le prix exact est fixé sur devis après l'appel.</p>}
+        : <p class="fo-note">Photos, vidéo et drone en option, aux <a href="/photo-video-drone#tarifs">tarifs de la page photo</a>. Le prix exact est fixé sur devis après notre premier échange.</p>}
     </section>
   )}
 
@@ -210,7 +210,7 @@ const jsonld = [
         <ul class="t-cartes">{o.tarifs.options.map((m) => <li><span class="t-nom">{m.titre}</span><span>{m.detail}</span><strong class="disp">{m.prix}</strong></li>)}</ul>
       </div>
       <p class="t-note">{o.tarifs.note}</p>
-      <div><a class="btn btn--encre" href={BOOKING_URL}>Parlons de votre projet →</a></div>
+      <div><a class="btn btn--encre" href={CONTACT_URL}>Parlons projet →</a></div>
     </section>
   )}
 
@@ -334,7 +334,7 @@ const jsonld = [
   .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; padding-top: 72px; padding-bottom: 72px; }
   ol, .duo ul { margin: 0; padding: 0; list-style: none; counter-reset: e; }
   ol li, .duo ul li { padding: 16px 0; border-top: 2px solid var(--encre); font-weight: 600; font-size: 19px; display: flex; gap: 16px; }
-  ol li::before { counter-increment: e; content: counter(e, decimal-leading-zero); color: var(--sig); font-family: var(--display); font-weight: 800; }
+  ol li::before { counter-increment: e; content: counter(e, decimal-leading-zero); color: var(--sig-texte); font-family: var(--display); font-weight: 800; }
   .duo ul li::before { content: '✓'; color: var(--sig); }
   .formules { padding-top: 72px; padding-bottom: 24px; }
   .fo-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; align-items: stretch; }

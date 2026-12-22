@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { BOOKING_URL, NAV } from '../data/site';
+import { CONTACT_URL, CTA_LABEL, NAV } from '../data/site';
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const actif = (href: string) => !href.includes('#') && (path === href || path.startsWith(href + '/'));
 ---
@@ -14,7 +14,7 @@ const actif = (href: string) => !href.includes('#') && (path === href || path.st
     {NAV.map((l) => <a href={l.href} aria-current={actif(l.href) ? 'page' : undefined}>{l.label}</a>)}
   </nav>
   <div class="actions">
-    <a class="btn btn--encre cta" href={BOOKING_URL}>Réserver un appel</a>
+    <a class="btn btn--encre cta" href={CONTACT_URL}>{CTA_LABEL}</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
       <span></span><span></span><span></span>
     </button>
@@ -27,7 +27,7 @@ const actif = (href: string) => !href.includes('#') && (path === href || path.st
     ))}
   </nav>
   <div class="wrap menu-pied">
-    <a class="btn btn--sig" href={BOOKING_URL}>Réserver un appel</a>
+    <a class="btn btn--sig" href={CONTACT_URL}>{CTA_LABEL}</a>
   </div>
 </div>
 </div>

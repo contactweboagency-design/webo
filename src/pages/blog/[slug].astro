@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { BOOKING_URL, SITE_URL } from '../../data/site';
+import { CONTACT_URL, SITE_URL } from '../../data/site';
 import { offres } from '../../data/offres';
 import Couverture from '../../components/Couverture.astro';
 import ArticleCarte from '../../components/ArticleCarte.astro';
@@ -47,7 +47,7 @@ const jsonld = [
   },
 ];
 ---
-<Base title={`${a.data.seoTitle ?? a.data.title} | Webo`} description={a.data.description} type="article" jsonld={jsonld}>
+<Base title={`${a.data.seoTitle ?? a.data.title} | Webo`} description={a.data.description} image={cover} type="article" jsonld={jsonld}>
   <article>
     <header class="wrap page-tete">
       <nav class="fil" aria-label="Fil d'Ariane"><a href="/blog">Journal</a><span aria-hidden="true">/</span><span>{a.data.categorie}</span></nav>
@@ -91,8 +91,8 @@ const jsonld = [
     <aside class="wrap encart">
       <div>
         <p class="disp">Vous voulez qu'on regarde votre cas ?</p>
-        <p>30 minutes en visio pour faire le point, gratuit et sans engagement.</p>
-        <a class="btn btn--encre" href={BOOKING_URL}>Réserver un appel →</a>
+        <p>Quelques lignes dans le formulaire, je vous réponds sous 48 h ouvrées.</p>
+        <a class="btn btn--encre" href={CONTACT_URL}>Parlons projet →</a>
       </div>
     </aside>
   </article>
