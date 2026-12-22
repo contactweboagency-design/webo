@@ -80,7 +80,7 @@ La peur numéro un des gens qui refont leur site : disparaître de Google du jou
 3. **Reprendre les titres et les mots-clés qui marchaient**, quitte à les améliorer, sans repartir d'une page blanche.
 4. **Suivre les résultats après la mise en ligne.** Quelques fluctuations dans les premières semaines sont normales. On les surveille et on corrige.
 
-Pour le camping Parc d'Audinac les Bains, la refonte a été pensée pour la réservation et pour Google dès la conception. Vous pouvez lire [l'étude de cas du camping d'Audinac](/projets/camping-audinac) pour voir comment on a procédé.
+Pour le camping Parc d'Audinac les Bains, la refonte a été pensée pour la réservation et pour Google dès la conception. Vous pouvez lire [l'étude de cas du camping d'Audinac](/projets/camping-audinac) pour voir comment on a procédé. Si vous gérez un camping, la page [création de site internet pour camping](/creation-site-internet-camping) détaille la méthode et les tarifs.
 
 ## Un cahier des charges simple pour votre refonte
 

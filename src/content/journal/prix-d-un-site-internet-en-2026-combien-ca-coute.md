@@ -77,7 +77,7 @@ WordPress est un bon compromis : vous modifiez facilement vos contenus, et le si
 
 Pour le camping Parc d'Audinac les Bains, j'ai refait le site, pensé pour la réservation et pour Google dès la conception. Il est en ligne depuis septembre 2025. Selon la Google Search Console, il a reçu 18 400 clics depuis Google de janvier à septembre 2026, avec une position moyenne passée de 16 à 9,7 par rapport à 2025.
 
-Ce résultat vient aussi du travail sur les photos, les contenus et le suivi, pas seulement du site. Mais il montre l'idée : un site se juge à ce qu'il rapporte, pas seulement à ce qu'il coûte. Vous pouvez lire [l'étude de cas du camping d'Audinac](/projets/camping-audinac) pour le détail.
+Ce résultat vient aussi du travail sur les photos, les contenus et le suivi, pas seulement du site. Mais il montre l'idée : un site se juge à ce qu'il rapporte, pas seulement à ce qu'il coûte. Vous pouvez lire [l'étude de cas du camping d'Audinac](/projets/camping-audinac) pour le détail, et voir mes tarifs de [création de site internet pour camping](/creation-site-internet-camping).
 
 ## Comment préparer votre budget
 

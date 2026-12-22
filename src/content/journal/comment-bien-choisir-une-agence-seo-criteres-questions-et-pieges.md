@@ -22,7 +22,7 @@ Je suis moi-même consultant SEO, donc je ne vais pas prétendre être neutre. M
 
 Avant de comparer des prestataires, clarifiez votre besoin. Le référencement naturel recouvre des métiers assez différents, et une agence peut être excellente sur l'un et moyenne sur l'autre.
 
-- **Vous êtes une entreprise locale** (artisan, thérapeute, commerce, camping) : votre enjeu principal est d'apparaître sur votre ville et sur Google Maps. La fiche Google compte autant que le site.
+- **Vous êtes une entreprise locale** (artisan, [thérapeute](/creation-site-internet-therapeute), commerce, [camping](/creation-site-internet-camping)) : votre enjeu principal est d'apparaître sur votre ville et sur Google Maps. La fiche Google compte autant que le site.
 - **Votre site ne sort nulle part** : il y a peut-être un blocage technique, une page mal indexée, un site trop lent. Un audit d'abord, avant tout le reste.
 - **Vous voulez attirer du monde au-delà de votre ville** : il faudra produire des contenus réguliers sur les questions de vos clients, et c'est un travail de plusieurs mois.
 - **Vous préparez une refonte** : le SEO doit entrer dans le projet dès le début, pour ne pas perdre ce qui marche déjà.

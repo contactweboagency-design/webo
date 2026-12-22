@@ -6,7 +6,7 @@ import ProjetCarte from '../../components/ProjetCarte.astro';
 import ProjetCorps from '../../components/ProjetCorps.astro';
 import SiteCapture from '../../components/SiteCapture.astro';
 import { projets, categories, type Projet } from '../../data/projets';
-import { offres } from '../../data/offres';
+import { offres, secteurs } from '../../data/offres';
 import { CONTACT_URL, SITE_URL } from '../../data/site';
 
 export function getStaticPaths() {
@@ -24,7 +24,9 @@ const autres = projets
   .slice(0, 2)
   .map(({ x }) => x);
 const combine = Boolean(p.image && !p.masquerCouverture);
-const offresLiees = offres.filter((o) => o.projets.includes(p.slug));
+const offresLiees = [...secteurs, ...offres].filter((o) => o.projets.includes(p.slug));
+// Pages métiers qui citent ce projet et proposent un encart (ex. Audinac → site pour camping).
+const encarts = secteurs.filter((o) => o.projets.includes(p.slug) && o.encartProjet);
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -174,6 +176,14 @@ const jsonld = [
       </section>
     )}
 
+    {encarts.map((o) => (
+      <aside class="wrap encart" aria-label={o.encartProjet!.titre}>
+        <p class="disp encart-t">{o.encartProjet!.titre}</p>
+        <p class="encart-txt">{o.encartProjet!.texte}</p>
+        <a class="btn btn--encre" href={`/${o.slug}`}>{o.encartProjet!.lien || `${o.nomCourt} →`}</a>
+      </aside>
+    ))}
+
     {/* Quand le site occupe déjà le haut de page, la vidéo passe ici, à côté d'un texte. */}
     {p.youtube && p.site && (
       <section class="wrap duo duo--inverse video-duo" id="video" aria-labelledby="titre-video">
@@ -268,6 +278,11 @@ const jsonld = [
   .resultats li strong { font-size: clamp(44px, 5vw, 64px); line-height: 1; }
   .resultats li span { font-weight: 600; }
   .resultats .source { margin: 4px 0 0; font-size: 14px; color: var(--encre-2); }
+  .encart { margin-bottom: 88px; background: var(--vert); border: 3px solid var(--encre); border-radius: 32px; box-shadow: 8px 8px 0 var(--encre); padding: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 't btn' 'txt btn'; gap: 12px 40px; align-items: center; }
+  .encart-t { grid-area: t; margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1; }
+  .encart-txt { grid-area: txt; margin: 0; max-width: 60ch; font-weight: 500; }
+  .encart .btn { grid-area: btn; }
+  @media (max-width: 760px) { .encart { grid-template-columns: minmax(0, 1fr); grid-template-areas: 't' 'txt' 'btn'; justify-items: start; box-shadow: 6px 6px 0 var(--encre); margin-right: 6px; } }
   .insta { margin-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
   .insta-tete { display: flex; flex-direction: column; gap: 8px; }
   .insta-tete h2 { margin: 0; font-size: clamp(40px, 5vw, 72px); }
