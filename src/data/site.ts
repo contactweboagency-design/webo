@@ -13,6 +13,9 @@ export const FICHE_GOOGLE: string = (data as { ficheGoogle?: string }).ficheGoog
 /** Codes de vérification Google Search Console et Meta (balises meta), vides si vérifié par DNS. */
 export const VERIFICATION: { google?: string; meta?: string } = (data as { verification?: { google?: string; meta?: string } }).verification ?? {};
 
+/** Identifiant Google Analytics 4 (G-XXXXXXX). Vide : ni Analytics ni bandeau cookies. */
+export const GA4: string = ((data as { analytics?: { ga4?: string } }).analytics?.ga4 ?? '').trim();
+
 export const SITE_URL = 'https://www.weboagency.fr';
 
 export const RESEAUX: { nom: string; url: string }[] = data.reseaux;

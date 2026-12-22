@@ -1826,6 +1826,13 @@ content:
       label: Meta / Facebook (balise meta, le code seul)
       type: string
     description: Inutile si la vérification est faite par le DNS IONOS.
+  - name: analytics
+    label: Mesure d'audience
+    type: object
+    fields:
+    - name: ga4
+      label: Identifiant Google Analytics 4 (G-XXXXXXX). Vide = pas d'Analytics ni de bandeau cookies
+      type: string
   - name: reseaux
     label: Réseaux sociaux
     type: object
