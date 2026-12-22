@@ -1,0 +1,131 @@
+{
+  "ordre": 190,
+  "slug": "auberge-obersolberg",
+  "numero": "20",
+  "titre": "Auberge Obersolberg",
+  "client": "Hôtel-restaurant Obersolberg",
+  "presta": "Photo d'hôtel et de restaurant",
+  "categories": [
+    "photo-video"
+  ],
+  "lieu": "Eschbach-au-Val, vallée de Munster",
+  "annee": "2026",
+  "teinte": "#F6E0CC",
+  "sansPage": false,
+  "image": "src/assets/projets/auberge-couverture.jpg",
+  "alt": "Façade de l'hôtel-restaurant Obersolberg sous un ciel nuageux",
+  "seoTitle": "Auberge Obersolberg : photos d'hôtel et de restaurant en Alsace",
+  "description": "Shooting photo de l'Auberge Obersolberg, hôtel-restaurant de la vallée de Munster : chambres, cuisine du chef, salle et vue sur les Vosges.",
+  "lien": "http://www.obersolberg.fr/",
+  "lienLabel": "Voir le site de l'auberge",
+  "chiffre": {},
+  "contexte": [
+    "L'Auberge Obersolberg est un hôtel-restaurant familial perché au-dessus d'Eschbach-au-Val, dans la vallée de Munster, au milieu de la forêt et face aux Vosges. On y vient pour la vue, le calme et la cuisine du terroir du chef.",
+    "En mars 2026, j'ai photographié l'auberge de fond en comble : cinq chambres, les salles de bain, la salle de restaurant, la cuisine en plein service, les assiettes et les desserts, sans oublier les détails alsaciens qui font son charme et la vue depuis les balcons."
+  ],
+  "prestations": [
+    "Photos des cinq chambres et des salles de bain",
+    "Reportage en cuisine et photos des plats",
+    "Photos de la salle, de l'accueil et des extérieurs",
+    "Retouche de plus de 130 photos pour le site et les plateformes de réservation"
+  ],
+  "objectifs": [
+    "Donner envie de réserver avec des chambres lumineuses et fidèles",
+    "Montrer la cuisine et l'accueil familial",
+    "Mettre en avant la vue et le caractère alsacien du lieu"
+  ],
+  "approche": [],
+  "galerie": [
+    {
+      "src": "src/assets/projets/auberge-chambre-lambris.jpg",
+      "alt": "Chambre sous un plafond en lambris, lit en bois et coussin cœur",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/auberge-vue-fenetre.jpg",
+      "alt": "Lapin décoratif sur le rebord de la fenêtre, face à la vallée",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/auberge-chef.jpg",
+      "alt": "En cuisine, couvercle à la main",
+      "entier": false,
+      "pos": "50% 40%"
+    },
+    {
+      "src": "src/assets/projets/auberge-assiette.jpg",
+      "alt": "Entrée dressée sur une assiette en verre",
+      "entier": false,
+      "pos": "50% 40%"
+    },
+    {
+      "src": "src/assets/projets/auberge-chambre-bureau.jpg",
+      "alt": "Chambre avec bureau, armoire alsacienne et télévision",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/auberge-dessert.jpg",
+      "alt": "Assiette de desserts sur une nappe à cœurs rouges",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/auberge-accueil-bar.jpg",
+      "alt": "Accueil souriant derrière le bar",
+      "entier": false,
+      "pos": "50% 40%"
+    },
+    {
+      "src": "src/assets/projets/auberge-salle.jpg",
+      "alt": "La salle de restaurant décorée de cœurs",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/auberge-broderie.jpg",
+      "alt": "Broderie alsacienne rouge sur un plateau en bois",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/auberge-vue-vallee.jpg",
+      "alt": "Vue sur la vallée de Munster depuis le balcon, sous les nuages",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/auberge-cuisine.jpg",
+      "alt": "Poêle sur le feu pendant le service",
+      "entier": false,
+      "pos": "50% 40%"
+    },
+    {
+      "src": "src/assets/projets/auberge-chambre-twin.jpg",
+      "alt": "Chambre avec deux lits et rideaux rouges",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/auberge-entree.jpg",
+      "alt": "Entrée de l'auberge avec tas de bois et tronc sculpté",
+      "entier": false
+    },
+    {
+      "src": "src/assets/projets/auberge-assiettes-murales.jpg",
+      "alt": "Assiettes alsaciennes peintes accrochées au mur",
+      "entier": false
+    }
+  ],
+  "galerieMosaique": false,
+  "site": {},
+  "mockup": {},
+  "avantApres": {
+    "avant": {},
+    "apres": {}
+  },
+  "resultats": {
+    "chiffres": []
+  },
+  "instagram": {
+    "reels": [],
+    "visuels": []
+  },
+  "reels": [],
+  "posts": [],
+  "ecrans": []
+}
