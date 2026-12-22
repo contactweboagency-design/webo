@@ -12,6 +12,7 @@ export default defineConfig({
   // Les jokers (/work/*, /blog-categories/*) sont traités dans 404.astro.
   redirects: {
     '/work/creation-site-internet-camping-audinac-les-bains': '/projets/camping-audinac',
+    '/work/creation-site-internet-camping-audinac-les-bains-0': '/projets/camping-audinac',
     '/work/creation-site-wordpress-aero-osteo': '/projets/aero-osteo',
     '/work/direction-artistique-evenementiel-strasbourg': '/labo/l-escale',
     '/work/trailer-odonata': '/projets/odonata',
