@@ -2,23 +2,53 @@
   "ordre": 50,
   "slug": "air-france-ysl",
   "titre": "Air France × YSL",
-  "type": "Moodboard, logo, affiches, site, pub vidéo",
-  "cadre": "Projet ISCOM",
-  "annee": "",
+  "type": "Activation de marque, affiches, site, pub vidéo",
+  "cadre": "Challenge national Air France, Master 1 ISCOM, en groupe",
+  "annee": "2025",
   "fond": "var(--bleu)",
   "texte": "var(--papier)",
   "image": "src/assets/labo/airfrance-ysl.jpg",
   "youtube": "5djcrfLKfKc",
   "alt": "Page d'accueil du site Air France × Yves Saint Laurent, une malle de voyage en clair-obscur",
-  "description": "Air France × Yves Saint Laurent, collaboration imaginée à l'ISCOM : moodboard, logo, affiches, site de l'exposition et pub vidéo.",
+  "description": "Air France × Yves Saint Laurent, « Les Sens du Ciel » : une collaboration imaginée pour le challenge national Air France de l'ISCOM. Concept, affiches, billet, site et pub vidéo.",
   "recit": [
     {
       "titre": "Le brief",
-      "texte": "Imaginer une collaboration entre deux icônes françaises autour d'une exposition : l'élégance française prend son envol."
+      "texte": "Air France veut renforcer son pilier mode. La question posée aux étudiants : comment imaginer, avec une maison de luxe française, des activations qui valorisent l'élégance à la française et font rayonner la compagnie à l'international ? Budget : 250 000 €, avec business model et KPIs à l'appui."
     },
     {
-      "titre": "Le résultat",
-      "texte": "Moodboard, logo commun, affiches et page d’accueil du site, dans un clair-obscur feutré."
+      "titre": "L'idée",
+      "texte": "Yves Saint Laurent, et un fil conducteur : le voyage sensoriel. « Les Sens du Ciel » relie la cabine et la couture autour des cinq sens, avec une date symbolique, le 1er août 2026, pour les 90 ans de la naissance du couturier."
+    },
+    {
+      "titre": "Les activations",
+      "texte": "Une expérience en ligne où l'on choisit son « siège-sens » avant de recevoir sa carte d'embarquement à partager. Une expo immersive dans les musées YSL de Paris et Marrakech, avec un dîner signé par les chefs d'Air France. À bord, une trousse en cuirs et tissus dormants YSL et une fragrance exclusive."
+    },
+    {
+      "titre": "Les supports",
+      "texte": "Un logo commun, deux affiches (« Haute altitude. Haute couture. » et « Le voyage qui fait sens. »), un billet d'embarquement et le site de la collaboration, en français et en anglais, avec une page par musée."
+    },
+    {
+      "titre": "La pub vidéo",
+      "texte": "Montée par moi à partir de plans issus de banques d'images et de plans générés par IA : avions au crépuscule, toits de Paris, passerelle d'embarquement, cuir qu'on ouvre."
+    }
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/labo/airfrance-affiches.jpg",
+      "alt": "Deux affiches : « Haute altitude. Haute couture. » sous la tour Eiffel et « Le voyage qui fait sens. » sur fond bleu ciel"
+    },
+    {
+      "src": "src/assets/labo/airfrance-billet.jpg",
+      "alt": "Billet d'embarquement Air France × Yves Saint Laurent, bleu nuit avec une carte du monde"
+    },
+    {
+      "src": "src/assets/labo/airfrance-site.jpg",
+      "alt": "Page d'accueil du site sur un ordinateur portable : « L'élégance française prend son envol »"
+    },
+    {
+      "src": "src/assets/labo/airfrance-musee.jpg",
+      "alt": "Page du musée Yves Saint Laurent Paris sur un ordinateur portable"
     }
   ]
 }

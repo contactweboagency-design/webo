@@ -2,8 +2,8 @@
   "ordre": 30,
   "slug": "volte",
   "titre": "Volte",
-  "type": "App, design system",
-  "cadre": "Projet personnel",
+  "type": "App mobile, logo, design system",
+  "cadre": "Cours Figma, projet de groupe",
   "annee": "",
   "fond": "#0E0D0C",
   "texte": "var(--papier)",
@@ -13,17 +13,41 @@
     {
       "src": "src/assets/labo/volte.jpg",
       "alt": "Planche complète des écrans de l'app Volte"
-    }
-  ],
-  "description": "Volte, concept d'app autour de la voiture : moodboard, arborescence, logo, design system et maquette.",
-  "recit": [
-    {
-      "titre": "Le process",
-      "texte": "Moodboard, arborescence, logo, design system, puis maquette complète. Un exercice pour poser une méthode de bout en bout."
     },
     {
-      "titre": "Le parti pris",
-      "texte": "Une interface sombre, des accents orange, des cartes lisibles d'un coup d'œil sur la route."
+      "src": "src/assets/labo/volte-arborescence.jpg",
+      "alt": "Arborescence de l'app : écrans et liens entre eux, avec code couleur par type d'élément"
+    },
+    {
+      "src": "src/assets/labo/volte-logo.jpg",
+      "alt": "Logo Volte décliné : V orange et noir, versions claire, sombre et pastille"
+    },
+    {
+      "src": "src/assets/labo/volte-composants.jpg",
+      "alt": "Composants : barre de navigation en cinq états et barre de recherche"
+    },
+    {
+      "src": "src/assets/labo/volte-couleurs.jpg",
+      "alt": "Palette : fond presque noir, noir, blanc, orange, deux gris"
+    }
+  ],
+  "description": "Volte, app pour trouver une voiture d'occasion autour de soi, chez un particulier ou en concession : arborescence, logo, design system et maquette complète.",
+  "recit": [
+    {
+      "titre": "Le brief",
+      "texte": "Un projet de cours sur Figma, à plusieurs : imaginer une app qui réunit sur une même carte les voitures des particuliers et celles des concessions, avec la messagerie pour contacter le vendeur sans quitter l'app."
+    },
+    {
+      "titre": "L'arborescence",
+      "texte": "Avant de dessiner, toutes les pages et leurs liens : du splash screen au profil, en passant par la carte, la fiche véhicule, la page concession et la messagerie. Un code couleur distingue boutons, contenus, filtres et contenus sponsorisés."
+    },
+    {
+      "titre": "Le logo",
+      "texte": "Dans le groupe, chacun a proposé son logo. Le mien : un V taillé comme une plaque, en orange et noir, avec le nom en Lalezar. Décliné en version claire, sombre et en pastille pour l'icône d'app."
+    },
+    {
+      "titre": "Le design system",
+      "texte": "Fond presque noir, un seul accent orange, la typo IBM Plex Sans et les composants de base (navigation, recherche, champs, boutons, icônes). La maquette complète, de l'accueil à la messagerie, est assemblée à partir de ces briques."
     }
   ]
 }

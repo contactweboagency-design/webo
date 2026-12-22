@@ -2,14 +2,14 @@
   "ordre": 20,
   "slug": "l-escale",
   "titre": "L'Escale",
-  "type": "Événement, charte, site",
+  "type": "Événement, mascotte, charte, site",
   "cadre": "Workshop ISCOM Strasbourg",
   "annee": "2026",
   "fond": "var(--vert)",
   "texte": "var(--encre)",
   "image": "src/assets/labo/escale-site.jpg",
   "alt": "Page d'accueil du site de L'Escale : « Cet été, Strasbourg devient l'Europe », avec la mascotte en cœur rose",
-  "description": "L'Escale, concept d'événement estival pour Strasbourg imaginé pendant le workshop ISCOM 2026 : direction artistique, mascotte, charte, Europasseport et site.",
+  "description": "L'Escale, concept d'événement estival pour Strasbourg imaginé pendant le challenge local de l'ISCOM 2026 : mascotte, charte graphique, Euro Passeport et site.",
   "recit": [
     {
       "titre": "Le brief",
@@ -24,8 +24,42 @@
       "texte": "Mister Strasbourg, déclinée par pays, pensée pour une campagne de teasing sans texte : des stickers partout en ville avant l'annonce."
     },
     {
+      "titre": "La charte",
+      "texte": "Trois couleurs : un rose vif, un vert menthe et un fond beige. Chewy, ronde et joueuse, pour les titres, Open Sans pour le texte. Le logo associe la mascotte au nom, signé Strasbourg.eu."
+    },
+    {
       "titre": "Le système",
       "texte": "Charte, passeport, affichage, réseaux, goodies, totems en bois local et traces de pas au sol : chaque point de contact fait partie du même univers."
+    },
+    {
+      "titre": "Le site",
+      "texte": "Une page d'accueil qui dit tout : les dates (17 juillet au 28 août 2026), les escales quartier par quartier, les infos pratiques (gratuit, zéro plastique, accessible, passeport à tamponner) et la vision en trois phases, du lancement à un rendez-vous durable relié aux villes jumelles."
+    }
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/labo/escale-mascotte.jpg",
+      "alt": "La mascotte, un cœur rose en baskets, déclinée avec les drapeaux italien, français, espagnol, allemand, suédois et britannique"
+    },
+    {
+      "src": "src/assets/labo/escale-logo.jpg",
+      "alt": "Logo de L'Escale : la mascotte et le nom, en version rose et en version verte"
+    },
+    {
+      "src": "src/assets/labo/escale-couleurs.jpg",
+      "alt": "Couleurs principales : rose FF73A9, vert 00EB90, fond beige FEF7ED"
+    },
+    {
+      "src": "src/assets/labo/escale-escales.jpg",
+      "alt": "Site : la section Nos 6 Escales avec la Petite France, la Neustadt et la Krutenau"
+    },
+    {
+      "src": "src/assets/labo/escale-infos.jpg",
+      "alt": "Site : les infos pratiques, entrée gratuite, festival engagé, passeport de l'été, accessible à tous"
+    },
+    {
+      "src": "src/assets/labo/escale-vision.jpg",
+      "alt": "Site : la vision en trois phases, lancement, rayonnement et ancrage durable"
     }
   ]
 }
