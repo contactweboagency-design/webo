@@ -2,52 +2,76 @@
   "ordre": 10,
   "slug": "dehors",
   "titre": "DEHORS",
-  "type": "App mobile, charte, réseaux",
-  "cadre": "Challenge ISCOM, 5e année",
+  "type": "Campagne, app mobile, charte, réseaux",
+  "cadre": "Challenge 24 Créa, ISCOM 5e année, en groupe",
   "annee": "2026",
   "fond": "#6499EF",
   "texte": "var(--encre)",
   "image": "src/assets/labo/dehors-cover.jpg",
   "alt": "Trois écrans de l'app DEHORS (onboarding, sortie du soir, passeport) sur fond bleu, avec le logo",
-  "description": "DEHORS, concept d'app qui donne envie de sortir : charte graphique, logo, écrans d'app et campagne Instagram pour un jeu concours.",
+  "description": "DEHORS, « Ferme l'appli. Ouvre la porte. » : une campagne imaginée en 24 heures pour faire sortir de chez eux les utilisateurs d'une app de sorties. Analyse, grande idée, événements, réseaux et nouveaux écrans d'app.",
   "recit": [
     {
       "titre": "Le brief",
-      "texte": "Challenge de 5e année à l'ISCOM : imaginer une marque qui pousse les gens à sortir de chez eux et à découvrir ce qui se passe près d'eux."
+      "texte": "24 heures, du jeudi matin au vendredi pitch. Le client, fictif : DEHORS, une app de sorties locales présente dans 12 villes étudiantes. 180 000 téléchargements, mais seulement 9 % des gens l'ouvrent encore après deux mois, et 61 % des réservations gratuites ne sont jamais honorées. La mission : les faire sortir pour de vrai avant les fêtes, avec 60 000 € HT maximum."
     },
     {
-      "titre": "La recherche",
-      "texte": "Un ton direct et joueur, un rouge franc, une typo condensée qui crie un peu. Le logo a été décliné en quatre variantes avant de garder le marcheur."
+      "titre": "L'analyse",
+      "texte": "SWOT, benchmark (Fever, Shotgun, We Are Find, Timeleft), tendances et trois personas. L'insight : « J'ai envie de sortir, je réserve… mais au moment de passer la porte, je reste chez moi à scroller. Il me manque juste le déclic. »"
+    },
+    {
+      "titre": "La grande idée",
+      "texte": "« Le meilleur plan n'est pas forcément sur ton écran, mais DEHORS. » Signature : Ferme l'appli. Ouvre la porte. La porte devient le symbole de toute la campagne, jusque dans le logo, où le D s'ouvre comme une porte."
+    },
+    {
+      "titre": "La campagne",
+      "texte": "Au centre, « Passe la porte de Noël » : deux cafés privatisés pendant les marchés de Noël de Strasbourg et Lyon, des ateliers de couronnes et de boules de Noël, et une porte orange et bleue à franchir. Autour : jeu concours Insta et TikTok (« Ton +1 et toi, derrière la porte »), Meta Ads, pubs sur les stores. Une offre à tiroirs, de 16 606 € à 58 696 € HT."
     },
     {
       "titre": "L'app",
-      "texte": "Sept écrans : onboarding, swipe des sorties, passeport à tamponner, notifications push et Live Activity. Le passeport transforme chaque sortie en petite victoire."
+      "texte": "De nouveaux écrans pour l'engagement du jour J : notifications « la porte du jeudi est ouverte », Live Activity avec compte à rebours, passeport à tamponner, points de fidélité après chaque sortie et code de parrainage."
     },
     {
-      "titre": "Les réseaux",
-      "texte": "Posts et stories Instagram pour lancer un jeu concours : « Gagne ta place derrière la porte »."
+      "titre": "La charte",
+      "texte": "Un petit marcheur qui file vers le D, ouvert comme une porte. Quatre pistes de personnage cherchées en rouge, puis la version finale passée en bleu DEHORS, avec le crème et une touche d'orange pour la porte. Big Shoulders Display en majuscules pour les messages forts (« SORS CE SOIR »), DM Sans pour le texte."
     }
   ],
   "galerie": [
     {
+      "src": "src/assets/labo/dehors-logo-recherches.jpg",
+      "alt": "Recherches de logo en rouge : quatre versions du marcheur devant le D-porte"
+    },
+    {
       "src": "src/assets/labo/dehors-logo.png",
-      "alt": "Logo DEHORS en lettres rouges, avec un personnage qui marche"
+      "alt": "Logo final DEHORS en bleu sur crème : le marcheur et le D en forme de porte"
     },
     {
-      "src": "src/assets/labo/dehors-onboarding.png",
-      "alt": "Écran d'onboarding de l'app DEHORS : choix d'un avatar et des centres d'intérêt"
-    },
-    {
-      "src": "src/assets/labo/dehors-swipe.png",
-      "alt": "Écran de swipe d'une sortie : courses de Noël"
-    },
-    {
-      "src": "src/assets/labo/dehors-passeport.png",
-      "alt": "Écran du passeport DEHORS avec les sorties tamponnées"
+      "src": "src/assets/labo/dehors-couleurs.jpg",
+      "alt": "Charte : bleu DEHORS, crème, orange, nuit et bleu profond, avec la répartition à l'écran"
     },
     {
       "src": "src/assets/labo/dehors-post.png",
       "alt": "Post Instagram du jeu concours, une porte orange sur fond bleu"
+    },
+    {
+      "src": "src/assets/labo/dehors-notifications.png",
+      "alt": "Notifications sur écran verrouillé : « La porte du jeudi est ouverte »"
+    },
+    {
+      "src": "src/assets/labo/dehors-live.png",
+      "alt": "Live Activity : compte à rebours avant que la porte se referme sur la soirée"
+    },
+    {
+      "src": "src/assets/labo/dehors-swipe.png",
+      "alt": "Écran de swipe d'une sortie"
+    },
+    {
+      "src": "src/assets/labo/dehors-passeport.png",
+      "alt": "Passeport DEHORS avec les sorties tamponnées et le parrainage"
+    },
+    {
+      "src": "src/assets/labo/dehors-recompense.png",
+      "alt": "Écran « Porte franchie ! » avec les points de fidélité gagnés"
     }
   ]
 }
