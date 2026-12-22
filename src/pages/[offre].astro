@@ -43,7 +43,7 @@ const jsonld = [
   },
 ];
 ---
-<Base title={o.seoTitle} description={o.description} jsonld={jsonld}>
+<Base title={o.seoTitle} description={o.description} image={o.visuel.image} jsonld={jsonld}>
   <section class="haut" style={`--fond:${o.fond};--texte:${surBleu ? 'var(--papier)' : 'var(--encre)'}`}>
     <div class="wrap haut-grille">
       <nav class="fil" aria-label="Fil d'Ariane"><a href="/#offres">Offres</a><span aria-hidden="true">/</span><span>{o.pole}</span></nav>
@@ -334,7 +334,7 @@ const jsonld = [
   .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; padding-top: 72px; padding-bottom: 72px; }
   ol, .duo ul { margin: 0; padding: 0; list-style: none; counter-reset: e; }
   ol li, .duo ul li { padding: 16px 0; border-top: 2px solid var(--encre); font-weight: 600; font-size: 19px; display: flex; gap: 16px; }
-  ol li::before { counter-increment: e; content: counter(e, decimal-leading-zero); color: var(--sig); font-family: var(--display); font-weight: 800; }
+  ol li::before { counter-increment: e; content: counter(e, decimal-leading-zero); color: var(--sig-texte); font-family: var(--display); font-weight: 800; }
   .duo ul li::before { content: '✓'; color: var(--sig); }
   .formules { padding-top: 72px; padding-bottom: 24px; }
   .fo-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; align-items: stretch; }

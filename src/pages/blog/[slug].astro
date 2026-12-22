@@ -47,7 +47,7 @@ const jsonld = [
   },
 ];
 ---
-<Base title={`${a.data.seoTitle ?? a.data.title} | Webo`} description={a.data.description} type="article" jsonld={jsonld}>
+<Base title={`${a.data.seoTitle ?? a.data.title} | Webo`} description={a.data.description} image={cover} type="article" jsonld={jsonld}>
   <article>
     <header class="wrap page-tete">
       <nav class="fil" aria-label="Fil d'Ariane"><a href="/blog">Journal</a><span aria-hidden="true">/</span><span>{a.data.categorie}</span></nav>
