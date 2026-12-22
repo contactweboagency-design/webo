@@ -507,6 +507,10 @@ content:
     type: string
     required: true
     description: Ex. camping-audinac. Ne pas changer après publication, sinon l'ancien lien casse.
+  - name: enTete
+    label: Épingler en tête de la page Projets
+    type: boolean
+    description: Coché = affiché avant tous les autres, quelle que soit la date.
   - name: numero
     label: Numéro affiché
     type: string
