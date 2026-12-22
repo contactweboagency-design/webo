@@ -6,6 +6,7 @@ description: >-
   les questions à poser avant de signer et les pièges à éviter.
 date: 2026-12-21
 categorie: SEO
+image: src/assets/journal/08 · Bien choisir son agence SEO.jpg
 offre: services-audit-seo
 ancreOffre: Audit et référencement local avec Webo
 lireAussi:
