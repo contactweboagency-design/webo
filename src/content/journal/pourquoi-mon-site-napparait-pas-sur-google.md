@@ -2,11 +2,11 @@
 title: >-
   Pourquoi mon site n'apparaît pas sur Google ? Les vraies raisons (et comment y
   remédier)
-seoTitle: Pourquoi mon site n'apparaît pas sur Google ? 7 causes et solutions
+seoTitle: Pourquoi mon site n'apparaît pas sur Google ? 7 causes
 description: >-
   Site trop récent, robots.txt, noindex, contenu, erreurs techniques,
-  popularité, pénalité : les 7 causes qui empêchent un site d'apparaître sur
-  Google, et quoi faire.
+  popularité, pénalité : les 7 causes qui cachent un site sur Google, et quoi
+  faire.
 date: 2026-03-29
 categorie: SEO
 image: src/assets/journal/03 · Mon site n'apparaît pas sur Google.jpg
