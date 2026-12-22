@@ -2,9 +2,8 @@
 title: "Réseaux sociaux 2026 : quels formats privilégier sur chaque plateforme"
 seoTitle: "Format réseaux sociaux 2026 : tailles et durées par plateforme"
 description: >-
-  Reels, TikTok, carrousels LinkedIn, Shorts : les formats, dimensions et durées
-  qui fonctionnent en 2026 sur chaque réseau, et comment décliner un contenu
-  sans tout refaire.
+  Reels, TikTok, carrousels LinkedIn, Shorts : formats, dimensions et durées
+  qui marchent en 2026 sur chaque réseau, et comment décliner un contenu.
 date: 2026-01-16
 categorie: Réseaux sociaux
 image: src/assets/journal/07 · Formats réseaux sociaux 2026.jpg

@@ -11,7 +11,7 @@ const { l } = Astro.props as { l: Experience };
 const i = labo.findIndex((x) => x.slug === l.slug);
 const suivant = labo[(i + 1) % labo.length];
 ---
-<Base title={`${l.titre}, projet fictif du Labo | Webo`} description={l.description}>
+<Base title={`${l.titre}, projet fictif du Labo | Webo`} description={l.description} image={l.image}>
   <article>
     <header class="wrap page-tete">
       <nav class="fil" aria-label="Fil d'Ariane"><a href="/labo">Labo</a><span aria-hidden="true">/</span><span>{l.titre}</span></nav>

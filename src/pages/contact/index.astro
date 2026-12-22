@@ -1,14 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { TELEPHONE, EMAIL, RESEAUX } from '../../data/site';
+import { TELEPHONE, EMAIL, RESEAUX, SITE_URL } from '../../data/site';
 import { note, AVIS_URL } from '../../data/avis';
 import { offres } from '../../data/offres';
 import { contact as t } from '../../data/pages';
 import { md } from '../../data/contenu';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  url: `${SITE_URL}/contact`,
+  name: t.seo?.titre,
+  about: { '@id': `${SITE_URL}/#webo` },
+};
 ---
 <Base
   title={t.seo?.titre}
   description={t.seo?.description}
+  jsonld={jsonld}
 >
   <section class="wrap page-tete">
     <h1 class="disp">{t.titre}</h1>

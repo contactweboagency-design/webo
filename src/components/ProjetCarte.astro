@@ -1,8 +1,9 @@
 ---
 import Image from './Img.astro';
 import type { Projet } from '../data/projets';
-interface Props { p: Projet; ratio?: string; sizes?: string; style?: string; titre?: 'h2' | 'h3'; }
-const { p, ratio = '4 / 3', sizes = '(max-width: 760px) 92vw, 50vw', style = '', titre = 'h3' } = Astro.props;
+interface Props { p: Projet; ratio?: string; sizes?: string; style?: string; titre?: 'h2' | 'h3'; /** Première carte visible : image chargée tout de suite (LCP). */ prioritaire?: boolean; }
+const { p, ratio = '4 / 3', sizes = '(max-width: 760px) 92vw, 50vw', style = '', titre = 'h3', prioritaire = false } = Astro.props;
+const charge = prioritaire ? { loading: 'eager' as const, fetchpriority: 'high' as const } : {};
 const Titre = titre;
 const [rw, rh] = ratio.split('/').map((n) => parseFloat(n));
 const portrait = rh > rw;
@@ -12,11 +13,11 @@ const Tag = href ? 'a' : 'div';
 <Tag class:list={['carte', { inactive: !href }]} href={href} style={`--ar:${ratio};--teinte:${p.teinte};${style}`} data-cat={p.categories.join(' ')}>
   <div class="visuel">
     {p.image
-      ? <Image src={p.image} alt={p.alt ?? `Aperçu du projet ${p.titre}`} sizes={sizes} cadre={rw / rh} />
+      ? <Image src={p.image} alt={p.alt ?? `Aperçu du projet ${p.titre}`} sizes={sizes} cadre={rw / rh} {...charge} />
       : p.mockup
-      ? <Image class="mockup" src={portrait ? p.mockup.port : p.mockup.land} alt={p.mockup.alt} sizes={sizes} cadre={rw / rh} />
+      ? <Image class="mockup" src={portrait ? p.mockup.port : p.mockup.land} alt={p.mockup.alt} sizes={sizes} cadre={rw / rh} {...charge} />
       : p.site
-      ? <div class="ecran"><span class="barre" aria-hidden="true"><i></i><i></i><i></i></span><Image src={p.site.src} alt={p.site.alt} widths={[400, 800]} sizes={sizes} /></div>
+      ? <div class="ecran"><span class="barre" aria-hidden="true"><i></i><i></i><i></i></span><Image src={p.site.src} alt={p.site.alt} widths={[400, 800]} sizes={sizes} {...charge} /></div>
       : <div class="vide"><span class="disp">{p.titre}</span><span class="eyebrow">{p.statut ?? 'Capture du site à venir'}</span></div>}
     {p.statut && p.image && <span class="statut">{p.statut}</span>}
     {(p.youtube || p.reels) && !p.statut && <span class="statut video">▶ Vidéo</span>}

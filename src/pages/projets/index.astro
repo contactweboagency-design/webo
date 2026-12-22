@@ -18,12 +18,12 @@ import { md } from '../../data/contenu';
     </div>
   </section>
   <section class="wrap grille" aria-label="Liste des projets">
-    {projets.map((p, i) => <div class="cellule" data-cat={p.categories.join(' ')}><ProjetCarte p={p} ratio={!p.image || i % 2 === 0 ? '16 / 11' : '4 / 5'} sizes="(max-width: 760px) 92vw, (max-width: 1100px) 45vw, 30vw" titre="h2" /></div>)}
+    {projets.map((p, i) => <div class="cellule" data-cat={p.categories.join(' ')}><ProjetCarte p={p} ratio={!p.image || i % 2 === 0 ? '16 / 11' : '4 / 5'} sizes="(max-width: 760px) 92vw, (max-width: 1100px) 45vw, 30vw" titre="h2" prioritaire={i === 0} /></div>)}
   </section>
   <p class="wrap vide-filtre" hidden>Aucun projet dans cette catégorie pour l’instant.</p>
 </Base>
 <style>
-  sup { font-size: 0.28em; color: var(--sig); vertical-align: top; }
+  sup { font-size: 0.28em; color: var(--sig-texte); vertical-align: top; }
   .filtres { display: flex; flex-wrap: wrap; gap: 10px; }
   .filtres button { font: inherit; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 999px; border: 2px solid var(--encre); background: transparent; color: var(--encre); cursor: pointer; }
   .filtres button[aria-pressed='true'] { background: var(--encre); color: var(--papier); }

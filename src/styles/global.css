@@ -9,6 +9,8 @@
   --encre: #141210;
   --encre-2: #3A3633;
   --sig: #FF4B23;
+  /* Vermillon assombri pour le petit texte sur papier (contraste AA 4,6:1). */
+  --sig-texte: #C8340F;
   --eclat: #FFB03A;
   --bleu: #2B2BD9;
   --vert: #C8F04B;
