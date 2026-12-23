@@ -4,7 +4,7 @@
     "description": "Offre de fin d'année : un audit gratuit de toute votre communication (site, Google, réseaux, emailing, visuels) pour bien démarrer 2027. Sans engagement."
   },
   "popupActif": true,
-  "fin": "",
+  "fin": "2027-01-31",
   "surtitre": "Offre de fin d'année",
   "titre": "Un audit ==gratuit== de toute votre communication",
   "chapo": "Pour bien démarrer 2027, je passe en revue **toute la communication de votre entreprise** : site, Google, réseaux, emailing, photos et vidéos. Vous repartez avec une liste claire de ce qui marche, de ce qui coince et de ce qu'il faut faire en premier.\n\nC'est gratuit et sans engagement. Profitez-en, et faites-en profiter toute votre entreprise.",
@@ -40,7 +40,7 @@
   },
   "popup": {
     "titre": "Audit gratuit de votre communication",
-    "texte": "Offre de fin d'année : je passe en revue votre site, Google et vos réseaux pour bien démarrer 2027. Gratuit, sans engagement.",
+    "texte": "Offre de fin d'année : je passe en revue votre site, Google et vos réseaux pour bien démarrer 2027. Gratuit, sans engagement, jusqu'au 31 janvier.",
     "bouton": "J'en profite"
   }
 }
