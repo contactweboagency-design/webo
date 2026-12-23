@@ -8,7 +8,7 @@ import { offres, secteurs } from '../data/offres';
 export const GET: APIRoute = async () => {
   const articles = await getCollection('journal');
   const urls: { loc: string; lastmod?: string }[] = [
-    { loc: '/' }, { loc: '/projets' }, { loc: '/labo' }, { loc: '/blog' }, { loc: '/a-propos' }, { loc: '/contact' }, { loc: '/mentions-legales' },
+    { loc: '/' }, { loc: '/projets' }, { loc: '/labo' }, { loc: '/blog' }, { loc: '/a-propos' }, { loc: '/contact' }, { loc: '/audit-gratuit' }, { loc: '/mentions-legales' },
     ...offres.map((o) => ({ loc: `/${o.slug}` })),
     ...secteurs.map((o) => ({ loc: `/${o.slug}` })),
     ...projets.filter((p) => !p.sansPage).map((p) => ({ loc: `/projets/${p.slug}` })),

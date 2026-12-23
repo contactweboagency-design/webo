@@ -8,6 +8,7 @@ import laboJson from '../content/pages/labo.json';
 import journalJson from '../content/pages/journal.json';
 import mentionsJson from '../content/pages/mentions-legales.json';
 import piedJson from '../content/pages/pied-de-page.json';
+import auditJson from '../content/pages/audit-gratuit.json';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Page = any;
@@ -21,3 +22,4 @@ export const pageLabo = lire(laboJson);
 export const pageJournal = lire(journalJson);
 export const mentions = lire(mentionsJson);
 export const pied = lire(piedJson);
+export const auditGratuit = lire(auditJson);

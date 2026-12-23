@@ -1,0 +1,64 @@
+{
+  "seo": {
+    "titre": "Audit gratuit de votre communication | Webo, par Luc Allain",
+    "description": "Offre de fin d'année : un audit gratuit de toute votre communication (site, Google, réseaux, emailing, visuels) pour bien démarrer 2027. Sans engagement."
+  },
+  "popupActif": true,
+  "fin": "2027-01-31",
+  "surtitre": "Offre de fin d'année",
+  "titre": "Un audit ==gratuit== de toute votre communication",
+  "chapo": "Pour bien démarrer 2027, je passe en revue **toute la communication de votre entreprise** : site, Google, réseaux, emailing, photos et vidéos. Vous repartez avec une liste claire de ce qui marche, de ce qui coince et de ce qu'il faut faire en premier.\n\nC'est gratuit et sans engagement. Profitez-en, et faites-en profiter toute votre entreprise.",
+  "bouton": "Je demande mon audit",
+  "audite": {
+    "titre": "Ce que je regarde",
+    "points": [
+      {
+        "titre": "Votre site",
+        "texte": "Vitesse, affichage sur mobile, clarté des textes, et surtout : est-ce qu'il donne envie de vous contacter ou de réserver ?"
+      },
+      {
+        "titre": "Google",
+        "texte": "Vos positions sur les recherches qui comptent pour vous, votre fiche Google, vos avis et ce que vos concurrents font mieux."
+      },
+      {
+        "titre": "Réseaux sociaux",
+        "texte": "Régularité, formats, ton, et ce que vos publications rapportent vraiment."
+      },
+      {
+        "titre": "Emailing",
+        "texte": "Votre fichier clients, vos envois, et les occasions que vous laissez passer."
+      },
+      {
+        "titre": "Photos et vidéos",
+        "texte": "Qualité, cohérence, et les visuels qui manquent pour mieux vous montrer."
+      },
+      {
+        "titre": "Image de marque",
+        "texte": "Logo, couleurs, ton : est-ce qu'on vous reconnaît partout pareil, du site à la carte de visite ?"
+      }
+    ]
+  },
+  "deroule": {
+    "titre": "Comment ça se passe",
+    "etapes": [
+      "**Vous remplissez le formulaire** ci-dessous avec votre site et vos réseaux.",
+      "**J'analyse** votre communication de A à Z, sans rien vous demander de plus.",
+      "**Je vous présente les résultats** de vive voix (téléphone, visio ou autour d'un café), avec un compte rendu écrit.",
+      "**Vous décidez** : appliquer vous-même les conseils, ou me confier une partie. Aucune obligation."
+    ]
+  },
+  "pourQui": {
+    "titre": "Pour qui ?",
+    "texte": "Tout le monde, que vous soyez déjà client de Webo ou non. L'offre s'adresse surtout aux TPE, indépendants, campings, lieux touristiques et professionnels de la santé et du bien-être, à Strasbourg comme ailleurs en France. Que vous ayez déjà un site ou que vous partiez de zéro."
+  },
+  "formulaire": {
+    "titre": "Demander mon audit",
+    "texte": "Quelques informations suffisent. Je vous réponds sous 48 h ouvrées pour caler la suite.",
+    "merci": "Bien reçu, merci ! Je regarde votre demande et je reviens vers vous sous 48 h ouvrées."
+  },
+  "popup": {
+    "titre": "Audit gratuit de votre communication",
+    "texte": "Offre de fin d'année, clients ou non : je passe en revue votre site, Google et vos réseaux pour bien démarrer 2027. Gratuit, sans engagement, jusqu'au 31 janvier.",
+    "bouton": "J'en profite"
+  }
+}

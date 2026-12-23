@@ -388,6 +388,104 @@ content:
       label: Texte
       type: text
       description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+- name: page-audit-gratuit
+  label: 'Offre : audit gratuit'
+  type: file
+  path: src/content/pages/audit-gratuit.json
+  format: json
+  fields:
+  - *id001
+  - name: popupActif
+    label: Afficher le popup sur le site
+    type: boolean
+    description: Décocher pour retirer le popup. La page /audit-gratuit reste en ligne.
+  - name: fin
+    label: Date de fin de l'offre
+    type: date
+    description: Facultatif. Affichée sur la page ; le popup s'arrête tout seul après cette date.
+  - name: surtitre
+    label: Pastille au-dessus du titre
+    type: string
+  - name: titre
+    label: Grand titre
+    type: text
+    description: Mettre ==entre deux signes égal== la partie surlignée en vert.
+  - name: chapo
+    label: Introduction
+    type: text
+    description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+  - name: bouton
+    label: Bouton du haut de page
+    type: string
+  - name: audite
+    label: Ce qui est audité
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: points
+      label: Points
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.titre}'
+      fields:
+      - name: titre
+        label: Titre
+        type: string
+      - name: texte
+        label: Texte
+        type: text
+  - name: deroule
+    label: Comment ça se passe
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: etapes
+      label: Étapes
+      type: text
+      list: true
+      description: 'Mise en forme : **gras**, ==surligné==, [texte du lien](/adresse). Ligne vide = nouveau paragraphe.'
+  - name: pourQui
+    label: Pour qui ?
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+  - name: formulaire
+    label: Formulaire
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte d'introduction
+      type: text
+    - name: merci
+      label: Message après envoi
+      type: text
+  - name: popup
+    label: Popup
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    - name: bouton
+      label: Bouton
+      type: string
 - name: page-projets
   label: 'Page : liste des projets'
   type: file
