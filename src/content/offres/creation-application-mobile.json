@@ -4,7 +4,7 @@
   "pole": "Application",
   "nomCourt": "Application mobile",
   "seoTitle": "Création d'application mobile iOS et Android (Flutter) | Webo",
-  "description": "Création d'application mobile iPhone et Android avec Flutter : concept, maquettes, développement, publication sur les stores. Devis sur mesure à Strasbourg.",
+  "description": "Création d'application mobile iPhone et Android avec Flutter : concept, maquettes, développement, publication sur les stores. Dès 3 100 € HT.",
   "titre": "Votre idée, dans la poche de vos clients.",
   "chapo": "Du concept à la publication sur les stores : maquettes, design, développement pour iPhone et Android, puis lancement. Un seul interlocuteur du début à la fin.",
   "pourQui": "Entrepreneurs, associations, TPE et créateurs qui ont une idée d'app (jeu, outil, réservation, fidélité) et veulent la voir aboutir sans multiplier les prestataires.",
@@ -49,7 +49,7 @@
     },
     {
       "q": "Combien coûte une application ?",
-      "r": "Ça dépend du nombre d'écrans et des fonctions (comptes, paiement, notifications…). Après notre premier échange, vous recevez un devis détaillé."
+      "r": "À partir de 3 100 € HT. Le prix exact dépend du nombre d'écrans et des fonctions (comptes, paiement, notifications…) : après notre premier échange, vous recevez un devis détaillé."
     },
     {
       "q": "Je pourrai tester l’app avant sa sortie ?",
@@ -74,5 +74,19 @@
     "Vous voulez une app sur iPhone et sur Android, sans payer deux fois.",
     "Une fois l'app faite, il faudra encore la faire connaître."
   ],
-  "fond": "var(--grad)"
+  "fond": "var(--grad)",
+  "formules": [
+    {
+      "nom": "Application iPhone et Android",
+      "prix": "3 100 €",
+      "pour": "Le prix de départ d'une application, de l'idée aux stores.",
+      "inclus": [
+        "Maquettes Figma de tous les écrans",
+        "Une application pour iPhone et Android (Flutter)",
+        "Tests en bêta",
+        "Publication sur l’App Store et Google Play"
+      ]
+    }
+  ],
+  "formulesNote": "Prix hors taxes. Le montant exact est fixé sur devis après notre premier échange."
 }
