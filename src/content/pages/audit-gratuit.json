@@ -12,12 +12,30 @@
   "audite": {
     "titre": "Ce que je regarde",
     "points": [
-      { "titre": "Votre site", "texte": "Vitesse, affichage sur mobile, clarté des textes, et surtout : est-ce qu'il donne envie de vous contacter ou de réserver ?" },
-      { "titre": "Google", "texte": "Vos positions sur les recherches qui comptent pour vous, votre fiche Google, vos avis et ce que vos concurrents font mieux." },
-      { "titre": "Réseaux sociaux", "texte": "Régularité, formats, ton, et ce que vos publications rapportent vraiment." },
-      { "titre": "Emailing", "texte": "Votre fichier clients, vos envois, et les occasions que vous laissez passer." },
-      { "titre": "Photos et vidéos", "texte": "Qualité, cohérence, et les visuels qui manquent pour mieux vous montrer." },
-      { "titre": "Image de marque", "texte": "Logo, couleurs, ton : est-ce qu'on vous reconnaît partout pareil, du site à la carte de visite ?" }
+      {
+        "titre": "Votre site",
+        "texte": "Vitesse, affichage sur mobile, clarté des textes, et surtout : est-ce qu'il donne envie de vous contacter ou de réserver ?"
+      },
+      {
+        "titre": "Google",
+        "texte": "Vos positions sur les recherches qui comptent pour vous, votre fiche Google, vos avis et ce que vos concurrents font mieux."
+      },
+      {
+        "titre": "Réseaux sociaux",
+        "texte": "Régularité, formats, ton, et ce que vos publications rapportent vraiment."
+      },
+      {
+        "titre": "Emailing",
+        "texte": "Votre fichier clients, vos envois, et les occasions que vous laissez passer."
+      },
+      {
+        "titre": "Photos et vidéos",
+        "texte": "Qualité, cohérence, et les visuels qui manquent pour mieux vous montrer."
+      },
+      {
+        "titre": "Image de marque",
+        "texte": "Logo, couleurs, ton : est-ce qu'on vous reconnaît partout pareil, du site à la carte de visite ?"
+      }
     ]
   },
   "deroule": {
@@ -31,7 +49,7 @@
   },
   "pourQui": {
     "titre": "Pour qui ?",
-    "texte": "Les TPE, indépendants, campings, lieux touristiques et professionnels de la santé et du bien-être, à Strasbourg comme ailleurs en France. Que vous ayez déjà un site ou que vous partiez de zéro."
+    "texte": "Tout le monde, que vous soyez déjà client de Webo ou non. L'offre s'adresse surtout aux TPE, indépendants, campings, lieux touristiques et professionnels de la santé et du bien-être, à Strasbourg comme ailleurs en France. Que vous ayez déjà un site ou que vous partiez de zéro."
   },
   "formulaire": {
     "titre": "Demander mon audit",
@@ -40,7 +58,7 @@
   },
   "popup": {
     "titre": "Audit gratuit de votre communication",
-    "texte": "Offre de fin d'année : je passe en revue votre site, Google et vos réseaux pour bien démarrer 2027. Gratuit, sans engagement, jusqu'au 31 janvier.",
+    "texte": "Offre de fin d'année, clients ou non : je passe en revue votre site, Google et vos réseaux pour bien démarrer 2027. Gratuit, sans engagement, jusqu'au 31 janvier.",
     "bouton": "J'en profite"
   }
 }
