@@ -41,6 +41,8 @@ export interface Offre {
   delai?: string;
   /** Blocs de texte (titre + texte mis en forme avec md, paragraphes séparés par une ligne vide), pour le SEO. */
   contenu?: { titre: string; texte: string }[];
+  /** Pages métiers : encart affiché sur les études de cas listées dans `projets`, avec un lien vers la page. */
+  encartProjet?: { titre: string; texte: string; lien?: string };
   /** Formules à prix de départ (HT). */
   formules?: { nom: string; prix: string; pour: string; inclus: string[]; reco?: boolean; periode?: string; fixe?: boolean }[];
   /** Prestations à l'unité et note sous les formules. */

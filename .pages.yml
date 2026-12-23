@@ -1641,6 +1641,20 @@ content:
   - name: laboTexte
     label: Texte de la section Labo
     type: text
+  - name: encartProjet
+    label: Encart sur l'étude de cas
+    description: Affiché sur les projets listés plus haut, avec un lien vers cette page.
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+    - name: texte
+      label: Texte
+      type: text
+    - name: lien
+      label: Texte du bouton
+      type: string
   - name: contenu
     label: Blocs de texte (SEO)
     description: 'Titre + texte. Ligne vide = nouveau paragraphe. **gras**, [lien](/adresse).'
