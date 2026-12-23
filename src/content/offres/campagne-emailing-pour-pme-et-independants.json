@@ -38,6 +38,10 @@
   ],
   "faq": [
     {
+      "q": "Combien ça coûte ?",
+      "r": "Dès 150 € HT la campagne, ou 190 € HT par mois pour deux envois."
+    },
+    {
       "q": "Quel outil ?",
       "r": "Celui que vous avez déjà si possible (Brevo, Mailchimp…). Sinon je vous conseille le plus simple pour vous."
     },
@@ -72,5 +76,33 @@
     "auteur": "Esteban Brunet",
     "extrait": "Je recommande à 100% l'agence Webo pour vos projets de communication !"
   },
-  "fond": "var(--eclat)"
+  "fond": "var(--eclat)",
+  "formules": [
+    {
+      "nom": "Une campagne",
+      "prix": "150 €",
+      "periode": "HT / campagne",
+      "pour": "Un envoi ponctuel : offre, nouveauté, événement.",
+      "inclus": [
+        "Objet et rédaction",
+        "Design lisible sur mobile",
+        "Programmation et envoi",
+        "Bilan des résultats"
+      ]
+    },
+    {
+      "nom": "Suivi mensuel",
+      "prix": "190 €",
+      "periode": "HT / mois",
+      "fixe": true,
+      "pour": "Rester présent dans la boîte de vos clients.",
+      "inclus": [
+        "2 envois par mois",
+        "Rédaction et design",
+        "Programmation et envoi",
+        "Bilan mensuel"
+      ]
+    }
+  ],
+  "formulesNote": "Le prix exact est fixé sur devis après notre premier échange."
 }
