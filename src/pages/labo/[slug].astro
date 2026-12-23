@@ -18,6 +18,7 @@ const suivant = labo[(i + 1) % labo.length];
       <p class="etiquette">Projet fictif · {l.cadre}{l.annee && ` · ${l.annee}`}</p>
       <h1 class="disp">{l.titre}</h1>
       <p class="chapo">{l.description}</p>
+      {l.role && <p class="role"><strong>Mon rôle :</strong> {l.role}</p>}
     </header>
     <figure class="wrap couverture" style={`--fond:${l.fond}`}>
       <Image src={l.image} alt={l.alt} widths={[800, 1300, 1900]} sizes="(max-width: 1360px) 100vw, 1360px" cadre={16 / 9} loading="eager" />
@@ -58,6 +59,7 @@ const suivant = labo[(i + 1) % labo.length];
 </Base>
 <style>
   .etiquette { margin: 0; align-self: flex-start; background: var(--bleu); color: var(--papier); font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 999px; }
+  .role { margin: 0; max-width: 60ch; }
   .couverture { margin: 0 auto; }
   .couverture img { width: 100%; max-height: 80vh; object-fit: contain; background: var(--fond); border-radius: 28px; border: 3px solid var(--encre); }
   .video { margin-top: 56px; display: flex; flex-direction: column; gap: 16px; }

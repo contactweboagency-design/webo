@@ -2,22 +2,69 @@
   "ordre": 40,
   "slug": "vallee-de-munster",
   "titre": "Vallée de Munster",
-  "type": "Charte, contenus",
-  "cadre": "Projet école",
-  "annee": "",
+  "type": "Identité, affiches, carte, site, réseaux",
+  "cadre": "Challenge ISCOM Strasbourg, en groupe",
+  "annee": "2026",
   "fond": "var(--encre)",
   "texte": "var(--papier)",
   "image": "src/assets/labo/munster.jpg",
   "alt": "Visuel MunsterCard sur fond vert, avec une vache en filigrane",
-  "description": "Vallée de Munster : moodboard, charte graphique, contenus et diaporama pour une carte touristique, la MunsterCard.",
+  "description": "MunsterCard, la carte hôte de la Vallée de Munster : nouvelle identité, carte, affiches, flyer, page web et stratégie pour convaincre les hébergeurs et donner aux visiteurs une vraie raison de la scanner.",
+  "role": "direction artistique : identité, carte, affiches, flyer, maquettes du site et stories.",
   "recit": [
     {
       "titre": "Le brief",
-      "texte": "Donner envie de découvrir la vallée de Munster avec une carte touristique, la MunsterCard."
+      "texte": "L'Office de Tourisme de la Vallée de Munster offre une carte de réductions aux visiteurs qui dorment au moins une nuit chez un hébergeur partenaire. Trois demandes : refaire l'identité de la MunsterCard, bâtir une stratégie de communication pour les touristes, et imaginer un événement pour les hébergeurs et futurs partenaires."
     },
     {
-      "titre": "Le résultat",
-      "texte": "Un vert profond, des courbes qui rappellent les sentiers, un ton chaleureux. Charte, contenus et diaporama de présentation."
+      "titre": "L'identité",
+      "texte": "Un M tout en souplesse, qui se glisse partout dans la vallée, jusque sur la tête des vaches, et des tracés qui serpentent comme les sentiers. Vert sapin, vert vif, orange et beige. Madimi One, toute ronde, pour les titres, DM Sans pour le texte. Le contour de la vallée et un cœur bretzel complètent la boîte à outils."
+    },
+    {
+      "titre": "Les supports",
+      "texte": "La carte et son QR code, trois affiches (« Séjour dans la vallée = réductions exclusives »), un flyer dépliant, une vitrophanie, des stories Instagram et une page web sur ordinateur et mobile. Pour les hébergeurs : un kit de bienvenue et un kit de communication."
+    },
+    {
+      "titre": "La stratégie",
+      "texte": "Un programme d'ambassadeurs en trois niveaux pour les hébergeurs, et « L'Expérience MunsterCard », une soirée en ferme-auberge où chacun apporte sa spécialité. Objectif visé : doubler les scans du QR code, jusqu'à 4 000 par an. Le tout chiffré à 2 500 €, grâce aux partenariats."
+    }
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/labo/munster-carte.jpg",
+      "alt": "La MunsterCard tenue en main devant un lac"
+    },
+    {
+      "src": "src/assets/labo/munster-affiches.jpg",
+      "alt": "Trois affiches MunsterCard encadrées : luge, vélo et ski, avec le contour de la vallée"
+    },
+    {
+      "src": "src/assets/labo/munster-flyer.jpg",
+      "alt": "Le flyer dépliant de la MunsterCard, ouvert et fermé"
+    },
+    {
+      "src": "src/assets/labo/munster-logos.jpg",
+      "alt": "Les logotypes MunsterCard : versions longues et pastilles avec le M"
+    },
+    {
+      "src": "src/assets/labo/munster-couleurs.jpg",
+      "alt": "La palette : vert, orange, vert clair, noir et beige"
+    },
+    {
+      "src": "src/assets/labo/munster-site.jpg",
+      "alt": "La page MunsterCard affichée sur un ordinateur portable"
+    },
+    {
+      "src": "src/assets/labo/munster-story-1.jpg",
+      "alt": "Story Instagram : « Séjour dans la vallée = réductions exclusives »"
+    },
+    {
+      "src": "src/assets/labo/munster-story-2.jpg",
+      "alt": "Story Instagram : « La Munstercard, c'est simple »"
+    },
+    {
+      "src": "src/assets/labo/munster-story-3.jpg",
+      "alt": "Story Instagram : « Pas encore la Munstercard ? »"
     }
   ]
 }
