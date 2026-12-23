@@ -2,18 +2,52 @@
   "ordre": 70,
   "slug": "worldparc",
   "titre": "Worldparc",
-  "type": "Template de blog",
-  "cadre": "Projet personnel",
-  "annee": "",
-  "fond": "var(--vert)",
-  "texte": "var(--encre)",
+  "type": "Site éditorial, UI design",
+  "cadre": "Partiel, Digital Campus",
+  "annee": "2024",
+  "fond": "#5719B8",
+  "texte": "var(--papier)",
   "image": "src/assets/labo/worldparc.jpg",
   "alt": "Vignette violette du template de blog Worldparc, avec des aperçus de pages",
-  "description": "Worldparc, template de blog sur les parcs du monde : wireframes, maquette et vignette.",
+  "description": "Worldparcs, un blog sur les parcs d'attractions du monde entier : wireframes, maquette de la page d'accueil et vignette de présentation, dessinés sur Figma.",
   "recit": [
     {
-      "titre": "Le process",
-      "texte": "Wireframes, maquette puis vignette de présentation pour un template de blog voyage."
+      "titre": "Le brief",
+      "texte": "Un partiel de deuxième année à Digital Campus : concevoir sur Figma la page d'accueil d'un blog consacré aux parcs d'attractions."
+    },
+    {
+      "titre": "Le parti pris",
+      "texte": "Du violet et du jaune, comme une fête foraine à la tombée de la nuit. De grandes photos de manèges, des angles arrondis et des boutons impossibles à rater."
+    },
+    {
+      "titre": "La page",
+      "texte": "Un grand visuel d'accueil, les nouveautés, les cinq attractions du moment, puis les derniers articles classés par pays. À la fin, l'équipe, sa mission et une invitation à la rejoindre."
+    }
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/labo/worldparc-1.jpg",
+      "alt": "Haut de page : « Bienvenue sur le blog des parcs d'attractions », devant une grande roue"
+    },
+    {
+      "src": "src/assets/labo/worldparc-2.jpg",
+      "alt": "Section sur les nouveautés des parcs, avec un couple à la fête foraine"
+    },
+    {
+      "src": "src/assets/labo/worldparc-3.jpg",
+      "alt": "Les attractions du moment, en blocs violets et jaunes"
+    },
+    {
+      "src": "src/assets/labo/worldparc-4.jpg",
+      "alt": "Les articles récents, classés par pays"
+    },
+    {
+      "src": "src/assets/labo/worldparc-5.jpg",
+      "alt": "L'équipe et la mission du blog, sur fond violet"
+    },
+    {
+      "src": "src/assets/labo/worldparc-6.jpg",
+      "alt": "Invitation à rejoindre l'équipe et pied de page"
     }
   ]
 }
