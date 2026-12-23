@@ -27,8 +27,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # Liens relatifs : le site marche sous /webo/ comme sur un domaine.
-      - run: python3 scripts/liens-relatifs.py dist
+      # Pas de scripts/liens-relatifs.py ici : il ajoute « .html » aux liens internes,
+      # et ces adresses en double sont redirigées (301) par Cloudflare.
       - run: rm -f dist/_redirects && touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
