@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL, SITE_URL } from '../data/site';
+import { auditGratuit as t } from '../data/pages';
+import { AUDIT_FIN, dateLongue } from '../data/audit';
+import { md, paragraphes } from '../data/contenu';
+const fin = AUDIT_FIN ? dateLongue(AUDIT_FIN) : '';
+const points: { titre: string; texte: string }[] = t.audite?.points ?? [];
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Offer',
+  name: 'Audit gratuit de votre communication',
+  description: t.seo?.description,
+  url: `${SITE_URL}/audit-gratuit`,
+  price: '0',
+  priceCurrency: 'EUR',
+  ...(AUDIT_FIN ? { validThrough: AUDIT_FIN } : {}),
+  offeredBy: { '@id': `${SITE_URL}/#webo` },
+};
+---
+<Base title={t.seo?.titre} description={t.seo?.description} jsonld={jsonld}>
+  <section class="wrap page-tete audit-tete">
+    <p class="pastille">{t.surtitre}{fin && <> · jusqu'au {fin}</>}</p>
+    <h1 class="disp" set:html={md(t.titre)} />
+    <div class="chapo">{paragraphes(t.chapo).map((p) => <p set:html={md(p)} />)}</div>
+    <a class="btn btn--sig" href="#demande">{t.bouton ?? 'Je demande mon audit'} →</a>
+  </section>
+
+  <section class="wrap bloc-audite" aria-labelledby="audite-t">
+    <h2 id="audite-t" class="disp">{t.audite?.titre}</h2>
+    <ol class="grille">
+      {points.map((p, i) => (
+        <li><span class="num disp">{String(i + 1).padStart(2, '0')}</span><h3 class="disp">{p.titre}</h3><p set:html={md(p.texte)} /></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap duo">
+    <div class="case">
+      <h2 class="disp">{t.deroule?.titre}</h2>
+      <ol>{(t.deroule?.etapes ?? []).map((e: string) => <li set:html={md(e)} />)}</ol>
+    </div>
+    <div class="case">
+      <h2 class="disp">{t.pourQui?.titre}</h2>
+      {paragraphes(t.pourQui?.texte).map((p) => <p set:html={md(p)} />)}
+    </div>
+  </section>
+
+  <section class="wrap demande" id="demande">
+    <form id="form-audit" data-email={EMAIL} method="POST" action="https://formspree.io/f/meagylll" class="formulaire">
+      <input type="hidden" name="_subject" value="Demande d'audit gratuit (offre de fin d'année)" />
+      <input type="hidden" name="offre" value="Audit gratuit" />
+      <p class="cache"><label>Ne pas remplir <input name="_gotcha" tabindex="-1" autocomplete="off" /></label></p>
+      <div>
+        <h2 class="disp">{t.formulaire?.titre}</h2>
+        <p class="intro" set:html={md(t.formulaire?.texte)} />
+      </div>
+      <div class="deux">
+        <label class="champ">Votre nom<input name="nom" autocomplete="name" required /></label>
+        <label class="champ">Votre email<input type="email" name="email" autocomplete="email" required /></label>
+        <label class="champ">Votre entreprise<input name="entreprise" autocomplete="organization" required /></label>
+        <label class="champ">Votre téléphone (facultatif)<input type="tel" name="telephone" autocomplete="tel" /></label>
+        <label class="champ">Votre site (si vous en avez un)<input type="url" name="site" placeholder="https://" inputmode="url" /></label>
+        <label class="champ">Vos réseaux (facultatif)<input name="reseaux" placeholder="Instagram, Facebook, LinkedIn…" /></label>
+      </div>
+      <fieldset>
+        <legend>À regarder en priorité</legend>
+        <div class="choix">
+          {points.map((p) => <label class="puce"><input type="checkbox" name="priorite" value={p.titre} /><span>{p.titre}</span></label>)}
+          <label class="puce"><input type="checkbox" name="priorite" value="Tout" /><span>Tout</span></label>
+        </div>
+      </fieldset>
+      <label class="champ">Un mot sur votre activité (facultatif)<textarea name="message" rows="4" placeholder="Ce que vous faites, ce que vous aimeriez améliorer en 2027."></textarea></label>
+      <p class="rgpd">Vos réponses servent uniquement à préparer l'audit et à vous recontacter. Voir les <a href="/mentions-legales">mentions légales</a>.</p>
+      <p class="statut" id="statut-audit" role="status" aria-live="polite" hidden></p>
+      <button class="btn btn--encre" type="submit">Envoyer ma demande →</button>
+    </form>
+    <div class="merci-audit" id="merci-audit" hidden tabindex="-1">
+      <h2 class="disp">Demande envoyée</h2>
+      <p set:html={md(t.formulaire?.merci)} />
+    </div>
+  </section>
+</Base>
+<script>
+  // Envoi par Formspree sans quitter la page. En cas d'échec, la messagerie s'ouvre avec la demande prête.
+  const f = document.getElementById('form-audit') as HTMLFormElement | null;
+  const statut = document.getElementById('statut-audit');
+  const merci = document.getElementById('merci-audit');
+  if (f) {
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = f.querySelector('button[type=submit]') as HTMLButtonElement;
+      btn.disabled = true;
+      const d = new FormData(f);
+      const l = (k: string) => d.getAll(k).filter(Boolean).join(', ') || '—';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error('envoi refusé');
+        f.hidden = true;
+        if (merci) { merci.hidden = false; merci.focus(); }
+        try { localStorage.setItem('webo-audit-popup', JSON.stringify({ t: Date.now(), demande: true })); } catch {}
+        const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+        if (typeof w.gtag === 'function') w.gtag('event', 'generate_lead', { method: 'audit_gratuit' });
+      } catch {
+        const corps = [`Nom : ${l('nom')}`, `Email : ${l('email')}`, `Entreprise : ${l('entreprise')}`, `Téléphone : ${l('telephone')}`, `Site : ${l('site')}`, `Réseaux : ${l('reseaux')}`, `Priorités : ${l('priorite')}`, '', l('message')].join('\n');
+        if (statut) { statut.hidden = false; statut.textContent = "L'envoi n'a pas abouti. Votre messagerie va s'ouvrir avec la demande prête à envoyer."; }
+        btn.disabled = false;
+        location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent('Audit gratuit : ' + l('entreprise'))}&body=${encodeURIComponent(corps)}`;
+      }
+    });
+  }
+</script>
+<style>
+  .audit-tete { padding-bottom: 72px; }
+  .audit-tete h1 { max-width: 14ch; }
+  .audit-tete h1 :global(mark) { background: var(--vert); color: inherit; padding: 0 .06em; }
+  .audit-tete .chapo { max-width: 720px; }
+  .audit-tete .chapo p { margin: 0 0 12px; }
+  .audit-tete .btn { align-self: flex-start; }
+  .pastille { margin: 0; align-self: flex-start; background: var(--grad); color: var(--encre); font-weight: 700; font-size: 15px; padding: 10px 18px; border: 2px solid var(--encre); border-radius: 999px; }
+  .bloc-audite { padding-bottom: 96px; }
+  .bloc-audite > h2, .duo h2, .demande h2 { margin: 0 0 24px; font-size: clamp(40px, 5vw, 72px); }
+  .grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+  .grille li { border: 3px solid var(--encre); border-radius: var(--radius); padding: 24px; background: #fffdf9; display: flex; flex-direction: column; gap: 8px; }
+  .grille li:nth-child(3n+1) { box-shadow: 6px 6px 0 var(--sig); }
+  .grille li:nth-child(3n+2) { box-shadow: 6px 6px 0 var(--bleu); }
+  .grille li:nth-child(3n) { box-shadow: 6px 6px 0 var(--vert); }
+  .num { font-size: 22px; color: var(--sig-texte); }
+  .grille h3 { margin: 0; font-size: 34px; }
+  .grille p { margin: 0; color: var(--encre-2); }
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; padding-bottom: 96px; }
+  .case { border-top: 3px solid var(--encre); padding-top: 20px; }
+  .case h2 { font-size: clamp(32px, 3.6vw, 48px) !important; margin-bottom: 16px !important; }
+  .case ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 12px; color: var(--encre-2); }
+  .case p { margin: 0; color: var(--encre-2); font-size: 18px; }
+  .case :global(strong) { color: var(--encre); }
+  .demande { scroll-margin-top: 110px; padding-bottom: 128px; }
+  .formulaire, .merci-audit { max-width: 880px; display: flex; flex-direction: column; gap: 28px; border: 3px solid var(--encre); border-radius: 32px; padding: clamp(24px, 4vw, 48px); background: #fffdf9; }
+  .formulaire[hidden], .merci-audit[hidden] { display: none; }
+  .merci-audit { background: var(--vert); }
+  .merci-audit h2 { margin: 0 !important; }
+  .merci-audit p { margin: 0; font-size: 19px; }
+  .formulaire h2 { margin: 0 0 8px !important; }
+  .intro { margin: 0; color: var(--encre-2); }
+  .cache { position: absolute; left: -9999px; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font-family: var(--display); font-weight: 800; font-stretch: 75%; font-size: 30px; margin-bottom: 14px; }
+  .choix { display: flex; flex-wrap: wrap; gap: 10px; }
+  .puce { position: relative; }
+  .puce input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .puce span { display: inline-block; padding: 10px 16px; border: 2px solid var(--encre); border-radius: 999px; font-weight: 600; font-size: 15px; }
+  .puce input:checked + span { background: var(--vert); }
+  .puce input:focus-visible + span { outline: 3px solid var(--bleu); outline-offset: 2px; }
+  .deux { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+  .champ { display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 15px; }
+  input:not([type='checkbox']):not([type='radio']), textarea { font: inherit; font-weight: 400; font-size: 17px; padding: 14px 16px; border: 2px solid var(--encre); border-radius: 14px; background: var(--papier); color: var(--encre); width: 100%; }
+  textarea { resize: vertical; }
+  .rgpd { margin: 0; font-size: 14px; color: var(--encre-2); }
+  .statut { margin: 0; font-weight: 600; }
+  button.btn { align-self: flex-start; cursor: pointer; font: inherit; font-weight: 600; }
+</style>

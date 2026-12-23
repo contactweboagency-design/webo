@@ -1,0 +1,81 @@
+---
+// Popup de l'offre « audit gratuit ». Discret (pas de fond assombri), en bas à gauche.
+// Il n'apparaît qu'une fois le bandeau cookies fermé, pour ne jamais le recouvrir,
+// après 8 secondes ou la moitié de la page lue. Fermé : plus montré pendant 14 jours.
+// Se désactive dans Pages CMS (« Offre : audit gratuit » > « Afficher le popup ») ou à la date de fin.
+import { auditGratuit as t } from '../data/pages';
+import { AUDIT_URL, AUDIT_FIN } from '../data/audit';
+const p = t.popup ?? {};
+---
+<aside id="popup-audit" class="popup-audit" role="dialog" aria-modal="false" aria-labelledby="popup-audit-titre" hidden data-fin={AUDIT_FIN}>
+  <button type="button" class="fermer" aria-label="Fermer" data-fermer>×</button>
+  <p class="surtitre">{t.surtitre}</p>
+  <p id="popup-audit-titre" class="titre disp">{p.titre}</p>
+  <p class="texte">{p.texte}</p>
+  <a class="btn btn--sig" href={`${AUDIT_URL}#demande`} data-lien>{p.bouton ?? "J'en profite"} →</a>
+</aside>
+<style>
+  .popup-audit { position: fixed; z-index: 49; left: 16px; bottom: 16px; width: min(380px, calc(100vw - 32px)); background: var(--papier); color: var(--encre); border: 3px solid var(--encre); border-radius: 22px; padding: 22px 22px 20px; box-shadow: 6px 6px 0 var(--encre); animation: monte .45s cubic-bezier(.2,.8,.2,1); }
+  .popup-audit[hidden] { display: none; }
+  .surtitre { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sig-texte); }
+  .titre { margin: 0 32px 10px 0; font-size: 32px; }
+  .texte { margin: 0 0 16px; font-size: 15px; color: var(--encre-2); }
+  .popup-audit .btn { padding: 14px 22px; font-size: 16px; }
+  .fermer { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--encre); background: var(--papier); color: var(--encre); font-size: 22px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+  .fermer:hover { background: var(--encre); color: var(--papier); }
+  @keyframes monte { from { transform: translateY(24px); opacity: 0; } }
+</style>
+<script>
+  const CLE = 'webo-audit-popup';
+  const PAUSE = 1000 * 60 * 60 * 24 * 14;
+  const pop = document.getElementById('popup-audit') as HTMLElement | null;
+  const exclus = ['/audit-gratuit', '/contact', '/galerie', '/mentions-legales'];
+  const ici = location.pathname;
+
+  function dejaVu(): boolean {
+    try {
+      const v = JSON.parse(localStorage.getItem(CLE) || 'null');
+      return !!v && (v.demande || Date.now() - v.t < PAUSE);
+    } catch { return false; }
+  }
+  function terminee(fin?: string): boolean {
+    if (!fin) return false;
+    const d = new Date(`${fin}T23:59:59`);
+    return !Number.isNaN(d.getTime()) && Date.now() > d.getTime();
+  }
+
+  if (pop && !exclus.some((x) => ici === x || ici.startsWith(x + '/')) && !terminee(pop.dataset.fin) && !dejaVu()) {
+    const cookies = document.getElementById('cookies');
+    let pret = false;
+    let ferme = false;
+    const cookiesOuverts = () => !!cookies && !cookies.hidden;
+    const maj = () => { pop.hidden = ferme || !pret || cookiesOuverts(); };
+    const declencher = () => { if (pret) return; pret = true; maj(); window.removeEventListener('scroll', auScroll); };
+    const auScroll = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      if (h > 0 && scrollY / h > 0.5) declencher();
+    };
+    setTimeout(declencher, 8000);
+    window.addEventListener('scroll', auScroll, { passive: true });
+    // Le bandeau cookies passe toujours avant : le popup attend qu'il soit fermé, et s'efface s'il est rouvert.
+    if (cookies) new MutationObserver(maj).observe(cookies, { attributes: true, attributeFilter: ['hidden'] });
+    const fermer = () => {
+      ferme = true; maj();
+      try { localStorage.setItem(CLE, JSON.stringify({ t: Date.now() })); } catch {}
+    };
+    pop.querySelector('[data-fermer]')?.addEventListener('click', fermer);
+    pop.querySelector('[data-lien]')?.addEventListener('click', () => {
+      try { localStorage.setItem(CLE, JSON.stringify({ t: Date.now() })); } catch {}
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) fermer(); });
+  }
+</script>
+<style>
+  @media (max-width: 600px) {
+    .popup-audit { padding: 16px 16px 16px; border-radius: 18px; box-shadow: 4px 4px 0 var(--encre); }
+    .popup-audit .titre { font-size: 24px; margin-bottom: 6px; }
+    .popup-audit .texte { font-size: 14px; margin-bottom: 12px; }
+    .popup-audit .btn { padding: 12px 18px; font-size: 15px; }
+    .popup-audit .fermer { width: 32px; height: 32px; top: 10px; right: 10px; }
+  }
+</style>
