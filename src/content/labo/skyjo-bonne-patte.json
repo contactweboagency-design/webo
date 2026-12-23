@@ -1,0 +1,70 @@
+{
+  "ordre": 25,
+  "slug": "skyjo-bonne-patte",
+  "titre": "Skyjo Bonne Patte",
+  "type": "Jeu de cartes, packaging, campagne",
+  "cadre": "24h Créa, ISCOM Strasbourg",
+  "annee": "2025",
+  "fond": "#A5CFB4",
+  "texte": "var(--encre)",
+  "image": "src/assets/labo/skyjo-cover.jpg",
+  "alt": "Illustration : deux mains tiennent les cartes araignée, ours et renard de Skyjo Bonne Patte",
+  "description": "Skyjo Bonne Patte, le jeu de cartes Skyjo redessiné en 24 heures : cinq animaux drôles et engagés, une boîte, un livret de règles en forme de patte et une campagne de précommande.",
+  "role": "direction artistique : univers, cartes, boîte, livret, tapis de jeu et visuels de campagne.",
+  "recit": [
+    {
+      "titre": "Le brief",
+      "texte": "Les 24h Créa de l'ISCOM Strasbourg : une journée et une nuit pour refondre le jeu Skyjo, avec une direction artistique totalement libre."
+    },
+    {
+      "titre": "L'idée",
+      "texte": "« Le jeu qui fait rire… et qui protège les animaux. » Les règles ne changent pas, c'est la peau qui change. Le projet imagine un partenariat avec une association de protection animale : 3,50 € reversés par boîte."
+    },
+    {
+      "titre": "Les cartes",
+      "texte": "Cinq animaux dans des situations très humaines : une tortue chargée de sacs, un poussin devant ses nuggets, un renard en skate, un ours en fourrure, une araignée en plein ménage. On rigole d'abord, on réalise ensuite. Chaque famille de chiffres a sa couleur."
+    },
+    {
+      "titre": "Du jeu à la campagne",
+      "texte": "Une boîte avec son gabarit prêt à découper, un livret de règles en forme de patte qui se déplie étape par étape, un tapis de jeu, puis la campagne : infographie, posts et packs de précommande de 20 à 50 €."
+    }
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/labo/skyjo-cartes-1.jpg",
+      "alt": "Trois cartes : la tortue, l'ours en fourrure et l'araignée"
+    },
+    {
+      "src": "src/assets/labo/skyjo-cartes-2.jpg",
+      "alt": "Trois cartes : la tortue, le renard en skate et le poussin"
+    },
+    {
+      "src": "src/assets/labo/skyjo-boite.jpg",
+      "alt": "Le jeu complet sur une table : cartes, boîte violette et livret en forme de patte"
+    },
+    {
+      "src": "src/assets/labo/skyjo-tapis.jpg",
+      "alt": "Tapis de jeu orange avec douze cartes en place"
+    },
+    {
+      "src": "src/assets/labo/skyjo-livret.jpg",
+      "alt": "Livret « Règles du jeu » découpé en forme de patte"
+    },
+    {
+      "src": "src/assets/labo/skyjo-campagne.jpg",
+      "alt": "Infographie de campagne : le jeu, les joueurs et les cinq animaux"
+    },
+    {
+      "src": "src/assets/labo/skyjo-enfant.jpg",
+      "alt": "Illustration pour les enfants : des cartes tenues en main"
+    },
+    {
+      "src": "src/assets/labo/skyjo-parents.jpg",
+      "alt": "Illustration pour les adultes : une partie en cours"
+    },
+    {
+      "src": "src/assets/labo/skyjo-gabarit.jpg",
+      "alt": "Gabarit à plat de la boîte, avec les traits de découpe"
+    }
+  ]
+}
