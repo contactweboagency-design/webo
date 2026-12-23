@@ -2,18 +2,56 @@
   "ordre": 60,
   "slug": "confo",
   "titre": "Confo",
-  "type": "Maquette de site",
-  "cadre": "Projet personnel",
-  "annee": "",
+  "type": "Repositionnement de marque, site e-commerce",
+  "cadre": "Exercice de cours, ISCOM",
+  "annee": "2025",
   "fond": "var(--papier-2)",
   "texte": "var(--encre)",
   "image": "src/assets/labo/confo.jpg",
   "alt": "Page d'accueil du site Confo : « Vivre mieux, chez soi », un salon en bois clair",
-  "description": "Confo, maquette de site e-commerce de mobilier : « Vivre mieux, chez soi ».",
+  "description": "Confo, une nouvelle vision pour Conforama : sortir de l'image discount et faire du magasin une expérience où l'on se projette chez soi. Direction artistique et maquette de la page d'accueil.",
   "recit": [
     {
-      "titre": "Le parti pris",
-      "texte": "Des photos d’intérieur qui respirent, une typo fine, beaucoup de blanc : une boutique qui vend une ambiance avant un produit."
+      "titre": "Le brief",
+      "texte": "Un exercice de cours : moderniser l'image de Conforama et sortir du tout-discount, un positionnement qui finit par cannibaliser la marque."
+    },
+    {
+      "titre": "L'idée",
+      "texte": "On va chez Confo pour un meuble, mais aussi pour l'expérience. Le magasin devient l'endroit où l'on se projette dans son futur intérieur, avant d'acheter."
+    },
+    {
+      "titre": "Le lookbook interactif",
+      "texte": "On scanne le QR code d'un meuble et on envoie une photo ou le plan de son appartement. Sur la tablette du magasin, les meubles Confo s'installent dans la pièce : on teste des ambiances et on compose son projet. « Imaginez, testez, emportez. »"
+    },
+    {
+      "titre": "Le site",
+      "texte": "Une page d'accueil qui vend une ambiance avant un prix : grandes photos d'intérieur, marron chaud, bleu nuit et beaucoup de blanc. Produits phares, lookbook, histoires de clients et conseils déco, sous une signature : « Vivre mieux, chez soi. »"
+    }
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/labo/confo-intro.jpg",
+      "alt": "Section « Du design pour le quotidien », entourée de photos d'intérieurs"
+    },
+    {
+      "src": "src/assets/labo/confo-ambiance.jpg",
+      "alt": "Photo de salle à manger avec deux fiches produit posées dessus"
+    },
+    {
+      "src": "src/assets/labo/confo-details.jpg",
+      "alt": "Section « Chaque détail compte » : accessoires et objets de décoration"
+    },
+    {
+      "src": "src/assets/labo/confo-lookbook.jpg",
+      "alt": "Section « Lookbook interactif » : scanner un QR code et envoyer une photo de son intérieur"
+    },
+    {
+      "src": "src/assets/labo/confo-produits.jpg",
+      "alt": "Produits phares : canapé, table basse, lampe et fauteuil avec leurs prix"
+    },
+    {
+      "src": "src/assets/labo/confo-logo.jpg",
+      "alt": "Pied de page bleu nuit avec le logo Confo, un fauteuil, et la signature « Vivre mieux chez soi »"
     }
   ]
 }
