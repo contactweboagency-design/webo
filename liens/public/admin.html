@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin liens · Webo</title>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<main class="ecran" id="vueLogin" hidden>
+  <form class="carte" id="formLogin">
+    <span class="signature"><span class="logo" role="img" aria-label="Webo"><i></i><b></b></span></span>
+    <h1 class="disp">Mes liens</h1>
+    <div class="champ"><label for="lId">Identifiant</label><input id="lId" name="identifiant" autocomplete="username" required></div>
+    <div class="champ"><label for="lMdp">Mot de passe</label><input id="lMdp" name="mot_de_passe" type="password" autocomplete="current-password" required></div>
+    <p class="erreur" id="loginErreur" role="alert" hidden></p>
+    <button class="btn btn--sig" type="submit">Se connecter</button>
+  </form>
+</main>
+
+<div id="vueApp" hidden>
+  <header class="tete">
+    <a class="signature" href="#" aria-label="Toutes les pages"><span class="logo" aria-hidden="true"><i></i><b></b></span></a>
+    <button class="btn btn--petit" id="btnLogout" type="button">Déconnexion</button>
+  </header>
+
+  <main class="wrap" id="vueListe" hidden>
+    <div class="titre-ligne">
+      <h1 class="disp">Pages de liens</h1>
+      <button class="btn btn--sig" id="btnNouvelle" type="button">+ Nouvelle page</button>
+    </div>
+    <div class="liste" id="liste"></div>
+  </main>
+
+  <main class="wrap" id="vuePage" hidden>
+    <a class="retour" href="#">← Toutes les pages</a>
+    <div class="titre-ligne">
+      <div>
+        <h1 class="disp" id="pNom"></h1>
+        <p class="lien-public"><a id="pLien" target="_blank" rel="noopener"></a> <button class="btn btn--ghost btn--petit" id="btnCopier" type="button">Copier</button></p>
+      </div>
+      <div class="actions enreg">
+        <label class="case"><input type="checkbox" id="pPubliee"> En ligne</label>
+        <button class="btn btn--sig" id="btnEnregistrer" type="button">Enregistrer</button>
+      </div>
+    </div>
+    <div class="onglets" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-liens" aria-controls="o-liens" type="button">Liens</button>
+      <button role="tab" id="tab-apparence" aria-controls="o-apparence" type="button">Profil et apparence</button>
+      <button role="tab" id="tab-stats" aria-controls="o-stats" type="button">Statistiques</button>
+    </div>
+    <div class="editeur">
+      <div>
+        <section id="o-liens" role="tabpanel" aria-labelledby="tab-liens">
+          <div class="actions">
+            <button class="btn btn--encre" id="btnLien" type="button">+ Ajouter un lien</button>
+            <button class="btn btn--ghost" id="btnTitre" type="button">+ Titre de section</button>
+          </div>
+          <div class="liens" id="liens"></div>
+        </section>
+
+        <section id="o-apparence" role="tabpanel" aria-labelledby="tab-apparence" hidden>
+          <div class="bloc">
+            <h2>Profil</h2>
+            <div class="champ"><label for="fNom">Nom affiché</label><input id="fNom" maxlength="80"></div>
+            <div class="champ"><label for="fBio">Présentation</label><textarea id="fBio" rows="3" maxlength="400"></textarea></div>
+            <div class="champ"><label for="fSlug">Adresse de la page</label><div class="prefixe"><span id="fSite"></span><input id="fSlug" maxlength="50" spellcheck="false" autocapitalize="off"></div></div>
+            <div class="grille2">
+              <div class="champ"><span class="etiquette">Photo ou logo</span><div data-image="avatar"></div></div>
+              <div class="champ"><span class="etiquette">Bannière</span><div data-image="banniere"></div></div>
+            </div>
+          </div>
+          <div class="bloc">
+            <h2>Réseaux et contact</h2>
+            <div id="reseaux"></div>
+            <div class="actions"><select id="ajoutReseau" aria-label="Ajouter un réseau"></select></div>
+          </div>
+          <div class="bloc">
+            <h2>Style</h2>
+            <div class="themes" id="themes"></div>
+            <div class="couleurs" id="couleurs"></div>
+            <p class="muted">Le texte passe tout seul en noir ou en blanc pour rester lisible.</p>
+            <div class="grille2">
+              <div class="champ"><label for="fPolice">Titres</label><select id="fPolice"></select></div>
+              <div class="champ"><label for="fForme">Forme des boutons</label><select id="fForme"></select></div>
+            </div>
+            <label class="case"><input type="checkbox" id="fMention"> Afficher « Page créée par Webo » en bas</label>
+          </div>
+          <div class="actions">
+            <button class="btn btn--ghost" id="btnAccueil" type="button">Utiliser comme page d'accueil</button>
+            <button class="btn btn--danger" id="btnSupprimer" type="button">Supprimer la page</button>
+          </div>
+        </section>
+
+        <section id="o-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+          <div class="champ periode"><label for="periode">Période</label><select id="periode"><option value="7">7 jours</option><option value="30" selected>30 jours</option><option value="90">90 jours</option></select></div>
+          <div id="stats"></div>
+        </section>
+      </div>
+      <aside class="apercu" id="apercu">
+        <iframe id="cadre" title="Aperçu de la page" sandbox="allow-same-origin"></iframe>
+      </aside>
+    </div>
+    <button class="btn btn--encre" id="btnApercu" type="button">Voir l'aperçu</button>
+  </main>
+</div>
+
+<div class="modale" id="mNouvelle" role="dialog" aria-modal="true" aria-labelledby="mTitre" hidden>
+  <form class="carte" id="formNouvelle">
+    <h2 class="disp" id="mTitre">Nouvelle page</h2>
+    <div class="champ"><label for="nNom">Nom du client ou de la marque</label><input id="nNom" name="nom" required maxlength="80" placeholder="Camping des Pins"></div>
+    <div class="champ"><label for="nDepuis">Partir de</label><select id="nDepuis" name="depuis"></select></div>
+    <p class="erreur" id="nErreur" role="alert" hidden></p>
+    <div class="actions"><button class="btn btn--sig" type="submit">Créer</button><button class="btn" type="button" id="btnAnnuler">Annuler</button></div>
+  </form>
+</div>
+<script src="/admin.js" type="module"></script>
+</body>
+</html>

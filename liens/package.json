@@ -1,0 +1,16 @@
+{
+  "name": "webo-liens",
+  "private": true,
+  "type": "module",
+  "description": "Gestionnaire de liens Webo et clients (Cloudflare Worker + D1)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test",
+    "db:init": "wrangler d1 execute webo-liens --remote --file=schema.sql",
+    "db:init:local": "wrangler d1 execute webo-liens --local --file=schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}

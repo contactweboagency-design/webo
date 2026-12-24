@@ -1,0 +1,5 @@
+ADMIN_USER=luc
+ADMIN_PASSWORD=test1234
+SESSION_SECRET=dev-secret-local
+# Compte aussi les navigateurs automatiques (tests seulement, jamais en production)
+MESURER_TOUT=1
