@@ -7,6 +7,7 @@ Remplace Linktree : une page de liens par marque, à l'adresse `liens.weboagency
 - **Liens** : image ou icône, texte secondaire, mise en avant, titres de section,
   ordre par glisser-déposer ou flèches, dates d'affichage et de masquage (heure de Paris).
 - **Formats de lien** : bouton, tuile photo (deux par ligne), petit bouton (langues, etc.).
+- **Présentation des liens** : en boutons, ou en bandeaux photo et liste sur toute la largeur, sans boutons (page du Camping d’Audinac).
 - **Apparence** : photo, bannière, réseaux, huit thèmes ou couleurs libres, trois styles
   de titres, trois formes de boutons, haut de page simple ou grande photo plein écran. Le texte passe seul en noir ou en blanc.
 - **Nouvelle page client** : vide, ou copie d'une page existante. Elle reste en brouillon

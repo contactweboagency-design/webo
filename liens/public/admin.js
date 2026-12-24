@@ -270,6 +270,7 @@ $('#fSlug').oninput = (e) => { page.slug = e.target.value; modifie(); };
 $('#fMention').onchange = (e) => { page.contenu.mention = e.target.checked; modifie(); };
 $('#fPolice').onchange = (e) => { page.contenu.theme.police = e.target.value; modifie(); };
 $('#fForme').onchange = (e) => { page.contenu.theme.forme = e.target.value; modifie(); };
+$('#fDisposition').onchange = (e) => { page.contenu.theme.disposition = e.target.value; modifie(); };
 $('#fEntete').onchange = (e) => { page.contenu.theme.entete = e.target.value; modifie(); };
 
 function afficherReseaux() {
@@ -284,7 +285,7 @@ function afficherReseaux() {
 function afficherStyle() {
   const t = page.contenu.theme;
   const liste = (o, v) => o.map(([k, n]) => `<option value="${k}"${k === v ? ' selected' : ''}>${n}</option>`).join('');
-  $('#fPolice').innerHTML = liste(choix.polices, t.police); $('#fForme').innerHTML = liste(choix.formes, t.forme); $('#fEntete').innerHTML = liste(choix.entetes, t.entete);
+  $('#fPolice').innerHTML = liste(choix.polices, t.police); $('#fForme').innerHTML = liste(choix.formes, t.forme); $('#fEntete').innerHTML = liste(choix.entetes, t.entete); $('#fDisposition').innerHTML = liste(choix.dispositions, t.disposition);
   $('#themes').innerHTML = THEMES.map(([nom, fond, bouton, accent], i) => `<button type="button" data-t="${i}" style="background:${fond};color:${encre(fond)}">${nom}<i style="background:${accent}"></i><i style="background:${bouton}"></i></button>`).join('');
   $('#themes').onclick = (e) => {
     const b = e.target.closest('[data-t]'); if (!b) return;

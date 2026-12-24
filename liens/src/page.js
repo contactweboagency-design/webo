@@ -9,8 +9,9 @@ export const POLICES = {
 };
 export const FORMES = { pilule: ['Pilule', '999px'], doux: ['Arrondi', '18px'], carre: ['Carré', '0px'] };
 export const ENTETES = { simple: 'Bannière et profil', photo: 'Grande photo plein écran' };
+export const DISPOSITIONS = { boutons: 'Boutons', bandeaux: 'Bandeaux photo et liste, sans boutons' };
 export const FORMATS = { bouton: 'Bouton', tuile: 'Tuile photo (deux par ligne)', puce: 'Petit bouton (plusieurs par ligne)' };
-export const THEME_DEFAUT = { fond: '#F4EFE6', bouton: '#141210', accent: '#FF4B23', accent2: '#FFB03A', police: 'impact', forme: 'doux', entete: 'simple' };
+export const THEME_DEFAUT = { fond: '#F4EFE6', bouton: '#141210', accent: '#FF4B23', accent2: '#FFB03A', police: 'impact', forme: 'doux', entete: 'simple', disposition: 'boutons' };
 
 const ENCRE = '#141210', BLANC = '#FFFFFF';
 
@@ -63,6 +64,7 @@ export function normaliser(c = {}) {
       accent: couleur(t.accent, THEME_DEFAUT.accent), accent2: couleur(t.accent2, ''),
       police: parmi(t.police, POLICES, THEME_DEFAUT.police), forme: parmi(t.forme, FORMES, THEME_DEFAUT.forme),
       entete: parmi(t.entete, ENTETES, THEME_DEFAUT.entete),
+      disposition: parmi(t.disposition, DISPOSITIONS, THEME_DEFAUT.disposition),
     },
     reseaux: (Array.isArray(c.reseaux) ? c.reseaux : []).slice(0, 12)
       .filter((r) => Object.hasOwn(RESEAUX, r?.type ?? '')).map((r) => ({ type: r.type, url: adresse(r.url) })),
@@ -122,6 +124,12 @@ function rendreLien(l) {
   return `<a class="lien${l.une ? ' une' : ''}${visuel ? '' : ' nu'}" data-c="${l.id}" href="${echapper(l.url)}"${cible(l.url)}>${visuel}<span class="mots"><strong>${echapper(l.titre)}</strong>${l.sous ? `<small>${echapper(l.sous)}</small>` : ''}</span><span class="fleche">${FLECHE}</span></a>`;
 }
 
+/** Les petits boutons qui se suivent partagent une même ligne. */
+const rendreListe = (liens) => liens.map((l, i) => {
+  const puce = (x) => x?.format === 'puce';
+  return `${puce(l) && !puce(liens[i - 1]) ? '<div class="puces">' : ''}${rendreLien(l)}${puce(l) && !puce(liens[i + 1]) ? '</div>' : ''}`;
+}).join('\n');
+
 /** Page HTML complète. `apercu` : sans mesure d'audience, pour l'admin. */
 export function rendre(contenu, { url = '', site = '', jour = jourParis(), apercu = false } = {}) {
   const c = normaliser(contenu), t = c.theme, p = POLICES[t.police];
@@ -130,7 +138,7 @@ export function rendre(contenu, { url = '', site = '', jour = jourParis(), aperc
     '--fond': t.fond, '--texte': lisible(t.fond), '--bouton': t.bouton, '--bouton-texte': lisible(t.bouton),
     '--accent': t.accent2 ? `linear-gradient(35deg, ${t.accent2} 0%, ${t.accent} 75%)` : t.accent,
     '--accent-plat': t.accent, '--accent-texte': lisible(...accents),
-    '--voile': voile(t.bouton),
+    '--voile': voile(t.disposition === 'bandeaux' ? t.fond : t.bouton),
     '--bord': contraste(t.fond, t.bouton) < 1.25 ? 'color-mix(in srgb, var(--texte) 22%, transparent)' : 'transparent',
     '--rayon': FORMES[t.forme][1], '--titre': p.famille, '--graisse': p.graisse, '--largeur': p.largeur,
     '--approche': p.approche, '--echelle': p.echelle,
@@ -153,7 +161,7 @@ ${og ? `<meta property="og:image" content="${echapper(site + og)}">` : ''}
 <link rel="stylesheet" href="/page.css">
 </head>
 <body style="${echapper(css)}">
-<main class="forme-${t.forme}">
+<main class="forme-${t.forme} ${t.disposition}">
 <header class="${photo ? 'plein' : c.banniere ? 'avec-banniere' : ''}">
 ${c.banniere ? `<img class="banniere" src="${echapper(c.banniere)}" alt="">` : ''}
 ${c.avatar ? `<img class="avatar" src="${echapper(c.avatar)}" alt="">` : ''}
@@ -163,7 +171,7 @@ ${c.bio ? `<p class="bio">${echapper(c.bio).replace(/\n/g, '<br>')}</p>` : ''}
 ${reseaux.length ? `<ul class="reseaux">${reseaux.map((r) => `<li><a data-c="r-${r.type}" href="${echapper(r.url)}"${cible(r.url)} aria-label="${RESEAUX[r.type][0]}">${svg(RESEAUX[r.type][1])}</a></li>`).join('')}</ul>` : ''}
 </header>
 <nav aria-label="Liens">
-${visibles(c.liens, jour).map(rendreLien).join('\n')}
+${rendreListe(visibles(c.liens, jour))}
 </nav>
 ${c.mention ? '<footer><a href="https://www.weboagency.fr" target="_blank" rel="noopener" data-c="webo">Page créée par <span class="logo" role="img" aria-label="Webo"><i></i><b></b></span></a></footer>' : ''}
 </main>
