@@ -1,0 +1,15 @@
+{
+  "name": "webo-prospection",
+  "private": true,
+  "type": "module",
+  "description": "Suivi des prospections et des refontes de Webo (Cloudflare Worker + D1)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test",
+    "db:init:local": "wrangler d1 execute webo-prospection --local --file=schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}

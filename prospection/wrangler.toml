@@ -1,0 +1,25 @@
+# Suivi des prospections de Webo (prospection.weboagency.fr)
+# Guide : voir README.md dans ce dossier.
+name = "webo-prospection"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "webo-prospection"
+database_id = "A_REMPLACER_PAR_L_ID_DONNE_PAR_WRANGLER"
+
+# Connexion : le mot de passe est vérifié par l'admin des pages de liens.
+[[services]]
+binding = "LIENS"
+service = "webo-liens"
+
+[vars]
+SITE_URL = "https://prospection.weboagency.fr"
+# Secrets (jamais dans le dépôt) : SESSION_SECRET, créé par le workflow.
+# ADMIN_PASSWORD est facultatif : il remplace alors le mot de passe des pages de liens.

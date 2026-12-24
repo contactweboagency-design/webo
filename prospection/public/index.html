@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prospection · Webo</title>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main class="ecran" id="vueLogin" hidden>
+  <form class="carte" id="formLogin">
+    <span class="signature"><span class="logo" role="img" aria-label="Webo"><i></i><b></b></span></span>
+    <h1 class="disp">Prospection</h1>
+    <div class="champ"><label for="lId">Identifiant</label><input id="lId" name="identifiant" autocomplete="username" required></div>
+    <div class="champ"><label for="lMdp">Mot de passe</label><input id="lMdp" name="mot_de_passe" type="password" autocomplete="current-password" required></div>
+    <p class="muted">Les mêmes que pour tes pages de liens.</p>
+    <p class="erreur" id="loginErreur" role="alert" hidden></p>
+    <button class="btn btn--sig" type="submit">Se connecter</button>
+  </form>
+</main>
+
+<div id="vueApp" hidden>
+  <header class="tete">
+    <a class="signature" href="#aujourdhui" aria-label="Webo, aujourd'hui"><span class="logo" aria-hidden="true"><i></i><b></b></span></a>
+    <nav class="nav" aria-label="Vues">
+      <a href="#aujourdhui">Aujourd'hui</a><a href="#kanban">Kanban</a><a href="#tableau">Tableau</a><a href="#conversion">Conversion</a><a href="#messages">Messages</a>
+    </nav>
+    <div class="tete__fin">
+      <select id="secteur" aria-label="Secteur" hidden></select>
+      <button class="btn btn--sig btn--petit" id="btnAjouter" type="button">+ Prospect</button>
+      <button class="btn btn--petit" id="btnLogout" type="button">Déconnexion</button>
+    </div>
+  </header>
+  <main class="wrap" id="vue" tabindex="-1"></main>
+</div>
+
+<dialog class="fiche" id="fiche" aria-labelledby="fTitre"></dialog>
+<dialog class="boite" id="boite" aria-labelledby="bTitre"></dialog>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
