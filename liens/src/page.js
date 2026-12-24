@@ -8,7 +8,9 @@ export const POLICES = {
   classique: { nom: 'Classique', famille: "Georgia, 'Times New Roman', serif", graisse: 400, largeur: '100%', approche: '-0.02em', echelle: 0.7 },
 };
 export const FORMES = { pilule: ['Pilule', '999px'], doux: ['Arrondi', '18px'], carre: ['Carré', '0px'] };
-export const THEME_DEFAUT = { fond: '#F4EFE6', bouton: '#141210', accent: '#FF4B23', accent2: '#FFB03A', police: 'impact', forme: 'doux' };
+export const ENTETES = { simple: 'Bannière et profil', photo: 'Grande photo plein écran' };
+export const FORMATS = { bouton: 'Bouton', tuile: 'Tuile photo (deux par ligne)', puce: 'Petit bouton (plusieurs par ligne)' };
+export const THEME_DEFAUT = { fond: '#F4EFE6', bouton: '#141210', accent: '#FF4B23', accent2: '#FFB03A', police: 'impact', forme: 'doux', entete: 'simple' };
 
 const ENCRE = '#141210', BLANC = '#FFFFFF';
 
@@ -50,16 +52,17 @@ export function normaliser(c = {}) {
     if (l?.type === 'titre') return { ...commun, type: 'titre' };
     return {
       ...commun, type: 'lien', sous: texte(l?.sous, 160), url: adresse(l?.url), image: image(l?.image),
-      icone: parmi(l?.icone, ICONES, ''), une: !!l?.une, debut: date(l?.debut), fin: date(l?.fin),
+      icone: parmi(l?.icone, ICONES, ''), une: !!l?.une, format: parmi(l?.format, FORMATS, 'bouton'), debut: date(l?.debut), fin: date(l?.fin),
     };
   });
   return {
-    nom: texte(c.nom, 80), bio: texte(c.bio, 400), avatar: image(c.avatar), banniere: image(c.banniere),
+    nom: texte(c.nom, 80), accroche: texte(c.accroche, 80), bio: texte(c.bio, 400), avatar: image(c.avatar), banniere: image(c.banniere),
     mention: c.mention !== false,
     theme: {
       fond: couleur(t.fond, THEME_DEFAUT.fond), bouton: couleur(t.bouton, THEME_DEFAUT.bouton),
       accent: couleur(t.accent, THEME_DEFAUT.accent), accent2: couleur(t.accent2, ''),
       police: parmi(t.police, POLICES, THEME_DEFAUT.police), forme: parmi(t.forme, FORMES, THEME_DEFAUT.forme),
+      entete: parmi(t.entete, ENTETES, THEME_DEFAUT.entete),
     },
     reseaux: (Array.isArray(c.reseaux) ? c.reseaux : []).slice(0, 12)
       .filter((r) => Object.hasOwn(RESEAUX, r?.type ?? '')).map((r) => ({ type: r.type, url: adresse(r.url) })),
@@ -85,6 +88,13 @@ export function lisible(...fonds) {
   return pire(ENCRE) >= pire(BLANC) ? ENCRE : BLANC;
 }
 
+/** Voile posé sur la grande photo : la couleur des boutons, assombrie jusqu'à porter du texte blanc. */
+export function voile(hex) {
+  let c = hex;
+  while (contraste(BLANC, c) < 7) c = `#${[1, 3, 5].map((i) => Math.floor(parseInt(c.slice(i, i + 2), 16) * 0.9).toString(16).padStart(2, '0')).join('')}`;
+  return c;
+}
+
 /** Date du jour à Paris, AAAA-MM-JJ. */
 export const jourParis = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(d);
 
@@ -103,6 +113,10 @@ const cible = (url) => (url.startsWith('http') ? ' target="_blank" rel="noopener
 
 function rendreLien(l) {
   if (l.type === 'titre') return `<h2>${echapper(l.titre)}</h2>`;
+  if (l.format === 'puce') return `<a class="puce" data-c="${l.id}" href="${echapper(l.url)}"${cible(l.url)}>${echapper(l.titre)}</a>`;
+  if (l.format === 'tuile' && l.image) {
+    return `<a class="tuile" data-c="${l.id}" href="${echapper(l.url)}"${cible(l.url)}><img src="${echapper(l.image)}" alt=""><span><strong>${echapper(l.titre)}</strong>${l.sous ? `<small>${echapper(l.sous)}</small>` : ''}</span></a>`;
+  }
   const visuel = l.image ? `<img class="visuel" src="${echapper(l.image)}" alt="">`
     : l.icone ? `<span class="visuel">${svg(ICONES[l.icone][1])}</span>` : '';
   return `<a class="lien${l.une ? ' une' : ''}${visuel ? '' : ' nu'}" data-c="${l.id}" href="${echapper(l.url)}"${cible(l.url)}>${visuel}<span class="mots"><strong>${echapper(l.titre)}</strong>${l.sous ? `<small>${echapper(l.sous)}</small>` : ''}</span><span class="fleche">${FLECHE}</span></a>`;
@@ -116,6 +130,7 @@ export function rendre(contenu, { url = '', site = '', jour = jourParis(), aperc
     '--fond': t.fond, '--texte': lisible(t.fond), '--bouton': t.bouton, '--bouton-texte': lisible(t.bouton),
     '--accent': t.accent2 ? `linear-gradient(35deg, ${t.accent2} 0%, ${t.accent} 75%)` : t.accent,
     '--accent-plat': t.accent, '--accent-texte': lisible(...accents),
+    '--voile': voile(t.bouton),
     '--bord': contraste(t.fond, t.bouton) < 1.25 ? 'color-mix(in srgb, var(--texte) 22%, transparent)' : 'transparent',
     '--rayon': FORMES[t.forme][1], '--titre': p.famille, '--graisse': p.graisse, '--largeur': p.largeur,
     '--approche': p.approche, '--echelle': p.echelle,
@@ -123,6 +138,7 @@ export function rendre(contenu, { url = '', site = '', jour = jourParis(), aperc
   const css = Object.entries(style).map(([k, v]) => `${k}:${v}`).join(';');
   const reseaux = c.reseaux.filter((r) => r.url);
   const og = c.banniere || c.avatar;
+  const photo = t.entete === 'photo' && !!c.banniere;
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -138,10 +154,11 @@ ${og ? `<meta property="og:image" content="${echapper(site + og)}">` : ''}
 </head>
 <body style="${echapper(css)}">
 <main class="forme-${t.forme}">
-<header class="${c.banniere ? 'avec-banniere' : ''}">
+<header class="${photo ? 'plein' : c.banniere ? 'avec-banniere' : ''}">
 ${c.banniere ? `<img class="banniere" src="${echapper(c.banniere)}" alt="">` : ''}
 ${c.avatar ? `<img class="avatar" src="${echapper(c.avatar)}" alt="">` : ''}
 <h1>${echapper(c.nom)}</h1>
+${c.accroche ? `<p class="accroche">${echapper(c.accroche)}</p>` : ''}
 ${c.bio ? `<p class="bio">${echapper(c.bio).replace(/\n/g, '<br>')}</p>` : ''}
 ${reseaux.length ? `<ul class="reseaux">${reseaux.map((r) => `<li><a data-c="r-${r.type}" href="${echapper(r.url)}"${cible(r.url)} aria-label="${RESEAUX[r.type][0]}">${svg(RESEAUX[r.type][1])}</a></li>`).join('')}</ul>` : ''}
 </header>

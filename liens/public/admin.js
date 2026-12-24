@@ -132,9 +132,9 @@ function afficherEntete() {
 function afficherPage() {
   const c = page.contenu;
   afficherEntete(); afficherLiens(); afficherReseaux(); afficherStyle();
-  $('#fNom').value = c.nom; $('#fBio').value = c.bio; $('#fSlug').value = page.slug;
+  $('#fNom').value = c.nom; $('#fAccroche').value = c.accroche; $('#fBio').value = c.bio; $('#fSlug').value = page.slug;
   $('#fSite').textContent = `${sansProtocole(site)}/`; $('#fMention').checked = c.mention;
-  for (const el of document.querySelectorAll('#o-apparence [data-image]')) champImage(el, c, el.dataset.image, el.dataset.image === 'banniere' ? [1200, 750] : [400, 400]);
+  for (const el of document.querySelectorAll('#o-apparence [data-image]')) champImage(el, c, el.dataset.image, el.dataset.image === 'banniere' ? [1800, 1200] : [400, 400]);
   essayer(apercu)();
 }
 function onglet(nom) {
@@ -168,7 +168,7 @@ $('#btnSupprimer').onclick = essayer(async () => {
 // ---------- Liens ----------
 const nouvelId = () => Math.random().toString(36).slice(2, 9);
 const ajouter = (l) => { page.contenu.liens.unshift({ id: nouvelId(), actif: true, titre: '', ...l }); afficherLiens(); modifie(); $('#liens input').focus(); };
-$('#btnLien').onclick = () => ajouter({ type: 'lien', url: '', sous: '', image: '', icone: '', une: false, debut: '', fin: '' });
+$('#btnLien').onclick = () => ajouter({ type: 'lien', url: '', sous: '', image: '', icone: '', une: false, format: 'bouton', debut: '', fin: '' });
 $('#btnTitre').onclick = () => ajouter({ type: 'titre' });
 
 function deplacer(de, vers) {
@@ -221,6 +221,7 @@ function options(l) {
   const d = document.createElement('div');
   d.className = 'item__plus';
   d.innerHTML = `<label class="case"><input type="checkbox" data-k="une"${l.une ? ' checked' : ''}> Mettre en avant (grand bouton coloré)</label>
+    <div class="champ"><label for="m-${l.id}">Format</label><select id="m-${l.id}" data-k="format">${choix.formats.map(([k, n]) => `<option value="${k}"${k === l.format ? ' selected' : ''}>${n}</option>`).join('')}</select></div>
     <div class="champ"><label for="s-${l.id}">Texte secondaire</label><input id="s-${l.id}" data-k="sous" maxlength="160" value="${esc(l.sous)}"></div>
     <div class="grille2"><div class="champ"><label for="d-${l.id}">Afficher à partir du</label><input id="d-${l.id}" type="date" data-k="debut" value="${l.debut}"></div>
     <div class="champ"><label for="f-${l.id}">Masquer après le</label><input id="f-${l.id}" type="date" data-k="fin" value="${l.fin}"></div></div>
@@ -263,11 +264,13 @@ function champImage(el, objet, cle, taille) {
 
 // ---------- Profil et apparence ----------
 $('#fNom').oninput = (e) => { page.contenu.nom = e.target.value; $('#pNom').textContent = e.target.value; modifie(); };
+$('#fAccroche').oninput = (e) => { page.contenu.accroche = e.target.value; modifie(); };
 $('#fBio').oninput = (e) => { page.contenu.bio = e.target.value; modifie(); };
 $('#fSlug').oninput = (e) => { page.slug = e.target.value; modifie(); };
 $('#fMention').onchange = (e) => { page.contenu.mention = e.target.checked; modifie(); };
 $('#fPolice').onchange = (e) => { page.contenu.theme.police = e.target.value; modifie(); };
 $('#fForme').onchange = (e) => { page.contenu.theme.forme = e.target.value; modifie(); };
+$('#fEntete').onchange = (e) => { page.contenu.theme.entete = e.target.value; modifie(); };
 
 function afficherReseaux() {
   const liste = page.contenu.reseaux, nom = Object.fromEntries(choix.reseaux);
@@ -281,7 +284,7 @@ function afficherReseaux() {
 function afficherStyle() {
   const t = page.contenu.theme;
   const liste = (o, v) => o.map(([k, n]) => `<option value="${k}"${k === v ? ' selected' : ''}>${n}</option>`).join('');
-  $('#fPolice').innerHTML = liste(choix.polices, t.police); $('#fForme').innerHTML = liste(choix.formes, t.forme);
+  $('#fPolice').innerHTML = liste(choix.polices, t.police); $('#fForme').innerHTML = liste(choix.formes, t.forme); $('#fEntete').innerHTML = liste(choix.entetes, t.entete);
   $('#themes').innerHTML = THEMES.map(([nom, fond, bouton, accent], i) => `<button type="button" data-t="${i}" style="background:${fond};color:${encre(fond)}">${nom}<i style="background:${accent}"></i><i style="background:${bouton}"></i></button>`).join('');
   $('#themes').onclick = (e) => {
     const b = e.target.closest('[data-t]'); if (!b) return;

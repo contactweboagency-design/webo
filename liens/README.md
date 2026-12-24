@@ -6,8 +6,9 @@ Remplace Linktree : une page de liens par marque, à l'adresse `liens.weboagency
 - **Admin** : `/admin`, un seul compte (Luc). Aperçu en direct dans l'éditeur.
 - **Liens** : image ou icône, texte secondaire, mise en avant, titres de section,
   ordre par glisser-déposer ou flèches, dates d'affichage et de masquage (heure de Paris).
+- **Formats de lien** : bouton, tuile photo (deux par ligne), petit bouton (langues, etc.).
 - **Apparence** : photo, bannière, réseaux, huit thèmes ou couleurs libres, trois styles
-  de titres, trois formes de boutons. Le texte passe seul en noir ou en blanc.
+  de titres, trois formes de boutons, haut de page simple ou grande photo plein écran. Le texte passe seul en noir ou en blanc.
 - **Nouvelle page client** : vide, ou copie d'une page existante. Elle reste en brouillon
   jusqu'à la case « En ligne ».
 - **Statistiques** : visites, clics par lien, provenance, appareils. Des compteurs par
@@ -22,7 +23,8 @@ Remplace Linktree : une page de liens par marque, à l'adresse `liens.weboagency
 ## Mise en ligne
 
 Un push sur `main` qui touche `liens/**` lance `.github/workflows/liens.yml` : base,
-Worker, secret de session et domaine. `seed.sql` crée la page de Webo si la base est vide.
+Worker, secret de session et domaine. `seed.sql` crée la page de Webo si la base est
+vide, et une seule fois la page `/audinac` (Camping Parc d'Audinac les Bains, sans mention de Webo).
 Une seule étape à la main, dans Cloudflare : Workers > webo-liens > Paramètres >
 Variables et secrets, ajouter le secret `ADMIN_PASSWORD`. Sans lui, la connexion est refusée.
 

@@ -25,3 +25,7 @@ CREATE TABLE IF NOT EXISTS mesures (
   n INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (page_id, jour, quoi, cle)
 );
+-- Pages déjà créées par seed.sql, pour ne pas recréer celles que Luc supprime.
+CREATE TABLE IF NOT EXISTS semis (
+  id TEXT PRIMARY KEY
+);
