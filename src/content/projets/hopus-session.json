@@ -1,0 +1,125 @@
+{
+  "ordre": 155,
+  "slug": "hopus-session",
+  "numero": "17",
+  "titre": "Hopus Session",
+  "client": "Hopus",
+  "presta": "Refonte d'une app mobile",
+  "categories": [
+    "web"
+  ],
+  "lieu": "Toulouse",
+  "annee": "2023 → 2024",
+  "teinte": "#FFE3A3",
+  "image": "src/assets/projets/hopus-session-couverture.jpg",
+  "alt": "Trois écrans de l'app Hopus Session : le logo, le menu des catégories et la fiche d'un workshop",
+  "seoTitle": "Hopus Session : refonte d'une application de danse",
+  "description": "Refonte de l'application OpenTraining, devenue Hopus Session : nouveau design, maquettes Figma et visuels de lancement pour les danseurs de Toulouse.",
+  "contexte": [
+    "OpenTraining permettait aux danseurs de trouver un entraînement libre près de chez eux, ou d'annoncer le leur. L'application a fermé et Hopus Session a pris la suite, avec un nouveau nom, une nouvelle identité et une interface entièrement redessinée.",
+    "Le passage de l'une à l'autre a donné lieu à une soirée, le Friday Afterwork, prévue le 2 février 2024 au Social Hub de Toulouse, avec showcase et DJ mix."
+  ],
+  "prestations": [
+    "Arborescence et parcours de l'app",
+    "Maquettes Figma des écrans",
+    "Composants réutilisables : boutons, champs, calendrier, navigation",
+    "Vidéo de présentation de l'app",
+    "Visuels de lancement : invitation, posts et stories"
+  ],
+  "objectifs": [
+    "Trouver un entraînement ou un événement en quelques gestes",
+    "Permettre à chacun de publier le sien",
+    "Donner à l'app une identité reconnaissable, liée à Hopus"
+  ],
+  "approche": [
+    "Tout est parti d'un croquis sur un carnet, puis d'une arborescence dans Figma. L'ancienne app affichait une longue liste sur fond blanc. La nouvelle s'ouvre sur deux grandes entrées en images, Training et Event, puis sur une liste que l'on filtre par date et par ville.",
+    "Le fond noir met en avant les photos de danse, et l'orange signale les actions. Chaque fiche réunit la date, le lieu sur la carte, le prix et le bouton pour réserver."
+  ],
+  "ecrans": [
+    {
+      "titre": "Avant, après",
+      "texte": "D'abord l'ancienne app OpenTraining, puis l'accueil et la liste des événements de Hopus Session.",
+      "images": [
+        {
+          "src": "src/assets/projets/hopus-session-avant.png",
+          "alt": "Avant : la liste des entraînements dans l'app OpenTraining, sur fond blanc"
+        },
+        {
+          "src": "src/assets/projets/hopus-session-menu.png",
+          "alt": "Après : le menu de Hopus Session avec les entrées Training et Event"
+        },
+        {
+          "src": "src/assets/projets/hopus-session-liste.png",
+          "alt": "Après : la liste des événements, avec recherche et filtres par date et par ville"
+        }
+      ]
+    },
+    {
+      "titre": "Réserver et publier",
+      "texte": "La fiche d'un événement, puis le formulaire pour annoncer le sien.",
+      "images": [
+        {
+          "src": "src/assets/projets/hopus-session-accueil.png",
+          "alt": "Écran de chargement avec le logo Hopus Session"
+        },
+        {
+          "src": "src/assets/projets/hopus-session-evenement.png",
+          "alt": "Fiche d'un workshop avec photo, description, prix et bouton Réserver"
+        },
+        {
+          "src": "src/assets/projets/hopus-session-friday.png",
+          "alt": "Fiche du Friday Afterwork, la soirée de lancement"
+        },
+        {
+          "src": "src/assets/projets/hopus-session-ajout-1.png",
+          "alt": "Formulaire d'ajout d'un événement : catégorie, titre, description, date et heure"
+        },
+        {
+          "src": "src/assets/projets/hopus-session-ajout-2.png",
+          "alt": "Suite du formulaire : lieu, visuel et bouton Publier"
+        }
+      ]
+    },
+    {
+      "titre": "La version 2, en maquette",
+      "texte": "La suite imaginée dans Figma : six catégories, des profils de danseurs et une formule par abonnement.",
+      "images": [
+        {
+          "src": "src/assets/projets/hopus-session-v2-menu.png",
+          "alt": "Accueil de la version 2 avec six catégories : Training, Event, Battle, Workshop, École et Spectacle"
+        },
+        {
+          "src": "src/assets/projets/hopus-session-v2-ajout.png",
+          "alt": "Formulaire de la version 2 avec le choix entre six catégories"
+        },
+        {
+          "src": "src/assets/projets/hopus-session-v2-profil.png",
+          "alt": "Profil d'une danseuse avec ses abonnés et ses événements"
+        },
+        {
+          "src": "src/assets/projets/hopus-session-v2-abonnement.png",
+          "alt": "Choix de la formule : gratuit, limité ou illimité"
+        }
+      ]
+    }
+  ],
+  "galerie": [
+    {
+      "src": "src/assets/projets/hopus-session-video.jpg",
+      "alt": "Image de la vidéo de présentation : trois téléphones avec les écrans de l'app"
+    },
+    {
+      "src": "src/assets/projets/hopus-session-invitation.jpg",
+      "alt": "Invitation au Friday Afterwork du 2 février au Social Hub de Toulouse",
+      "pos": "50% 8%"
+    },
+    {
+      "src": "src/assets/projets/hopus-session-cartes.jpg",
+      "alt": "Mockup de cartes de visite Hopus Session"
+    },
+    {
+      "src": "src/assets/projets/hopus-session-stickers.jpg",
+      "alt": "Mockup de stickers ronds avec le logo Hopus"
+    }
+  ]
+}
