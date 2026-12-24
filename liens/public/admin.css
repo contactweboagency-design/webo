@@ -30,7 +30,7 @@
   #btnApercu { display: inline-flex; position: fixed; left: 50%; bottom: 18px; translate: -50% 0; z-index: 31; }
 }
 
-.bloc { background: #fff; border-radius: 22px; padding: 22px; display: grid; gap: 16px; margin-bottom: 16px; }
+.bloc { background: #fff; border-radius: 22px; padding: 22px; display: grid; align-content: start; gap: 16px; margin-bottom: 16px; }
 .bloc h2 { margin: 0; font-family: var(--display); font-stretch: 80%; font-weight: 800; font-size: 26px; line-height: 1; }
 .bloc p { margin: 0; }
 .grille2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

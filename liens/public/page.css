@@ -36,7 +36,7 @@ span.visuel { background: var(--accent-plat); color: var(--accent-texte); }
 .lien:hover .fleche svg { transform: translate(2px, -2px); }
 
 /* Lien mis en avant */
-.une { background: var(--accent); color: var(--accent-texte); border-color: transparent; border-radius: min(var(--rayon), 26px); padding: 18px; align-items: flex-end; flex-wrap: wrap; }
+.une { background: var(--accent); color: var(--accent-texte); border: 0; border-radius: min(var(--rayon), 26px); padding: 18px; align-items: flex-end; flex-wrap: wrap; }
 .une.nu { padding-left: 18px; }
 .une img.visuel { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: max(0px, calc(min(var(--rayon), 26px) - 8px)); }
 .une span.visuel { display: none; }
