@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { adresse, normaliser, lisible, contraste, visibles, rendre, jourParis } from '../src/page.js';
+import { adresse, normaliser, lisible, contraste, visibles, rendre, jourParis, voile } from '../src/page.js';
 
 test('adresse : complète les saisies courantes et refuse les protocoles dangereux', () => {
   assert.equal(adresse('weboagency.fr/projets'), 'https://weboagency.fr/projets');
@@ -47,4 +47,24 @@ test('rendre : échappe les textes et retire la mesure dans l\'aperçu', () => {
 
 test('jourParis : minuit à Paris, pas en UTC', () => {
   assert.equal(jourParis(new Date('2026-12-31T23:30:00Z')), '2027-01-01');
+});
+
+test('rendre : grande photo, tuiles et petits boutons, sans aucune trace de Webo', () => {
+  const page = { nom: 'Camping', accroche: 'La <nature>', avatar: '/img/a.png', banniere: '/img/b.jpg', mention: false, theme: { entete: 'photo' }, liens: [
+    { id: 't', titre: 'Tuile', url: 'a.fr', format: 'tuile', image: '/img/c.jpg' }, { id: 's', titre: 'Sans image', url: 'b.fr', format: 'tuile' },
+    { id: 'p', titre: 'English', url: 'c.fr', format: 'puce' }, { id: 'x', titre: 'Inconnu', url: 'd.fr', format: 'constructor' },
+  ] };
+  const h = rendre(page, { jour: '2026-12-24' });
+  assert.match(h, /<header class="plein">/);
+  assert.match(h, /class="accroche">La &lt;nature&gt;</);
+  assert.match(h, /class="tuile" data-c="t"/);
+  assert.match(h, /class="lien nu" data-c="s"/);
+  assert.match(h, /class="puce" data-c="p"/);
+  assert.match(h, /class="lien nu" data-c="x"/);
+  assert.doesNotMatch(h, /webo|favicon\.png/i);
+  assert.doesNotMatch(rendre({ ...page, banniere: '' }), /"plein"/);
+});
+
+test('voile : le texte blanc reste lisible sur la grande photo', () => {
+  for (const f of ['#345E40', '#FFFFFF', '#FF4B23', '#000000']) assert.ok(contraste('#FFFFFF', voile(f)) >= 7, f);
 });

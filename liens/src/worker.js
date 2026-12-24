@@ -1,6 +1,6 @@
 // Gestionnaire de liens Webo : un Worker Cloudflare et une base D1.
 // Une page publique par marque (liens.weboagency.fr/nom) et un admin commun.
-import { normaliser, rendre, jourParis, POLICES, FORMES } from './page.js';
+import { normaliser, rendre, jourParis, POLICES, FORMES, ENTETES, FORMATS } from './page.js';
 import { ICONES, RESEAUX } from './icones.js';
 
 const JOUR = 86400000;
@@ -142,6 +142,8 @@ const CHOIX = {
   reseaux: Object.entries(RESEAUX).map(([k, [nom, trace]]) => [k, nom, trace]),
   polices: Object.entries(POLICES).map(([k, v]) => [k, v.nom]),
   formes: Object.entries(FORMES).map(([k, v]) => [k, v[0]]),
+  entetes: Object.entries(ENTETES),
+  formats: Object.entries(FORMATS),
 };
 
 async function slugLibre(env, souhait, saufId = '') {
