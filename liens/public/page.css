@@ -1,0 +1,53 @@
+@font-face { font-family: 'Bricolage'; src: url(/fonts/bricolage.woff2) format('woff2'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: 'Instrument'; src: url(/fonts/instrument-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Instrument'; src: url(/fonts/instrument-600.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background: var(--fond); color: var(--texte); font: 400 16px/1.45 'Instrument', system-ui, sans-serif; }
+main { width: min(100%, 540px); min-height: 100vh; margin: 0 auto; padding: 20px 16px 28px; display: flex; flex-direction: column; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--texte); outline-offset: 3px; }
+
+.banniere { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: min(var(--rayon), 26px); }
+.avatar { display: block; width: 92px; height: 92px; object-fit: cover; border-radius: min(var(--rayon), 50%); background: var(--fond); margin: 20px 0 0; }
+.forme-pilule .avatar { border-radius: 50%; }
+.avec-banniere .avatar { position: relative; margin: -52px 0 0 14px; border: 5px solid var(--fond); }
+h1 { font-family: var(--titre); font-weight: var(--graisse); font-stretch: var(--largeur); letter-spacing: var(--approche); font-size: calc(clamp(56px, 18vw, 92px) * var(--echelle)); line-height: .9; margin: 16px 0 0; overflow-wrap: anywhere; text-wrap: balance; }
+.bio { margin: 14px 0 0; max-width: 46ch; text-wrap: pretty; }
+.reseaux { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: 12px 0 0 -11px; }
+.reseaux a { display: grid; place-items: center; width: 44px; height: 44px; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+.reseaux a:hover { transform: translateY(-2px); }
+.reseaux svg { width: 22px; height: 22px; }
+
+nav { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+h2 { font-family: var(--titre); font-weight: var(--graisse); font-stretch: var(--largeur); letter-spacing: var(--approche); font-size: 26px; line-height: 1; margin: 18px 0 2px; }
+.lien { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 8px 18px 8px 8px; background: var(--bouton); color: var(--bouton-texte); border: 1px solid var(--bord); border-radius: var(--rayon); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.lien.nu { padding-left: 20px; }
+.lien:hover { transform: translateX(5px); }
+.lien:active { transform: scale(.985); }
+.visuel { flex: none; width: 52px; height: 52px; object-fit: cover; border-radius: max(0px, calc(var(--rayon) - 8px)); display: grid; place-items: center; }
+span.visuel { background: var(--accent-plat); color: var(--accent-texte); }
+.visuel svg { width: 25px; height: 25px; }
+.mots { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mots strong { display: block; font-weight: 600; line-height: 1.25; }
+.mots small { display: block; font-size: 14px; line-height: 1.35; opacity: .78; margin-top: 2px; }
+.fleche { flex: none; line-height: 0; }
+.fleche svg { width: 20px; height: 20px; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.lien:hover .fleche svg { transform: translate(2px, -2px); }
+
+/* Lien mis en avant */
+.une { background: var(--accent); color: var(--accent-texte); border-color: transparent; border-radius: min(var(--rayon), 26px); padding: 18px; align-items: flex-end; flex-wrap: wrap; }
+.une.nu { padding-left: 18px; }
+.une img.visuel { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: max(0px, calc(min(var(--rayon), 26px) - 8px)); }
+.une span.visuel { display: none; }
+.une strong { font-family: var(--titre); font-weight: var(--graisse); font-stretch: var(--largeur); letter-spacing: var(--approche); font-size: calc(38px * max(var(--echelle), .74)); line-height: .95; text-wrap: balance; }
+.une small { font-size: 15px; opacity: 1; margin-top: 8px; }
+.une .fleche svg { width: 30px; height: 30px; }
+
+footer { margin-top: auto; padding-top: 34px; font-size: 13px; }
+footer a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
+.logo { position: relative; display: inline-block; width: 46px; aspect-ratio: 684 / 506; }
+.logo > i, .logo > b { position: absolute; inset: 0; background: linear-gradient(35deg, #FFB03A 8%, #FF4B23 72%); -webkit-mask: url(/img/logo-w.png) center / contain no-repeat; mask: url(/img/logo-w.png) center / contain no-repeat; }
+.logo > b { background: currentColor; -webkit-mask-image: url(/img/logo-ebo.png); mask-image: url(/img/logo-ebo.png); }
+@media (min-width: 640px) { main { padding-top: 40px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

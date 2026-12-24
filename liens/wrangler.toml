@@ -1,0 +1,20 @@
+# Gestionnaire de liens de Webo (liens.weboagency.fr)
+# Guide : voir README.md dans ce dossier.
+name = "webo-liens"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "webo-liens"
+database_id = "A_REMPLACER_PAR_L_ID_DONNE_PAR_WRANGLER"
+
+[vars]
+SITE_URL = "https://liens.weboagency.fr"
+# Secrets à définir dans Cloudflare (jamais dans le dépôt) :
+# ADMIN_PASSWORD, SESSION_SECRET (et ADMIN_USER, « luc » par défaut)
