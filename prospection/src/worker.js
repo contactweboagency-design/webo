@@ -41,18 +41,21 @@ async function estAdmin(env, request) {
   if (!exp || !sig || !env.SESSION_SECRET || !(Number(exp) > Date.now())) return false;
   return egal(sig, await signer(env, exp));
 }
-/** Même identifiant que les pages de liens, sauf si un mot de passe propre est défini ici. */
+/** Même compte que la galerie ou les pages de liens, sauf si un mot de passe propre est défini ici. */
 async function motDePasseOk(env, identifiant, motDePasse) {
   if (env.ADMIN_PASSWORD) {
     const nom = egal(identifiant.trim().toLowerCase(), String(env.ADMIN_USER || 'luc').toLowerCase());
     return egal(motDePasse, env.ADMIN_PASSWORD) && nom;
   }
-  if (!env.LIENS) return false;
-  const r = await env.LIENS.fetch('https://liens.weboagency.fr/api/admin/login', {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ identifiant, mot_de_passe: motDePasse }),
-  });
-  await r.body?.cancel();
-  return r.status === 200;
+  const verifier = async (service, site) => {
+    if (!service) return false;
+    const r = await service.fetch(`https://${site}.weboagency.fr/api/admin/login`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ identifiant, mot_de_passe: motDePasse }),
+    });
+    await r.body?.cancel();
+    return r.status === 200;
+  };
+  return (await Promise.all([verifier(env.GALERIE, 'galerie'), verifier(env.LIENS, 'liens')])).includes(true);
 }
 async function connexion(env, request) {
   if (!env.SESSION_SECRET) return erreur('L\'espace n\'est pas encore configuré.', 503);

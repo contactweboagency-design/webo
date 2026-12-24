@@ -53,13 +53,17 @@ jobs:
             openssl rand -hex 32 | npx wrangler secret put SESSION_SECRET
           fi
 
-      - name: Mot de passe (celui des pages de liens, vérifié par webo-liens)
+      - name: Mot de passe (vérifié par webo-galerie ou webo-liens)
         run: |
-          if npx wrangler secret list --name webo-liens --format json | jq -e '.[] | select(.name=="ADMIN_PASSWORD")' >/dev/null; then
-            echo "Mot de passe défini sur webo-liens."
-          else
-            echo "::warning::ADMIN_PASSWORD absent de webo-liens : personne ne peut se connecter."
-          fi
+          trouve=
+          for w in webo-prospection webo-galerie webo-liens; do
+            if npx wrangler secret list --name $w --format json | jq -e '.[] | select(.name=="ADMIN_PASSWORD")' >/dev/null; then
+              echo "Mot de passe défini sur $w."; trouve=1
+            else
+              echo "Pas de mot de passe sur $w."
+            fi
+          done
+          [ -n "$trouve" ] || echo "::warning::Aucun ADMIN_PASSWORD : personne ne peut se connecter."
 
       - name: Domaine prospection.weboagency.fr
         run: |

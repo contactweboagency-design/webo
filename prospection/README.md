@@ -27,8 +27,8 @@ les tests, ni dans un fichier SQL. Les listes s'importent depuis l'espace, une f
 Un push sur `main` qui touche `prospection/**` lance `.github/workflows/prospection.yml` :
 base, Worker, secret de session et domaine. Secret GitHub requis : `CLOUDFLARE_API_TOKEN`.
 
-La connexion utilise l'identifiant et le mot de passe des pages de liens, vérifiés par le Worker
-`webo-liens`. Pour un mot de passe à part, ajouter le secret `ADMIN_PASSWORD` sur
+La connexion utilise l'identifiant et le mot de passe de la galerie ou des pages de liens,
+vérifiés par les Workers `webo-galerie` et `webo-liens`. Pour un mot de passe à part, ajouter le secret `ADMIN_PASSWORD` sur
 `webo-prospection` dans Cloudflare. Dix erreurs bloquent les essais un quart d'heure.
 
 ## Développement local
