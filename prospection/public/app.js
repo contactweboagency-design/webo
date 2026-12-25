@@ -90,6 +90,7 @@ document.addEventListener('click', (e) => {
   const f = e.target.closest('[data-fiche]');
   if (f) ouvrirFiche(f.dataset.fiche, f.dataset.type);
   else if (e.target.closest('[data-importer]')) ouvrirImport();
+  else if (e.target.closest('[data-auto]')) essayer(ouvrirAuto)();
 });
 
 // ---------- Aujourd'hui ----------
@@ -176,7 +177,7 @@ function dessinerKanban() {
 // ---------- Tableau ----------
 const COLONNES = [['nom', 'Prospect'], ['priorite', 'Priorité'], ['km', 'Km'], ['etape', 'Contact'], ['refonte', 'Refonte'], ['derniere', 'Dernier échange'], ['prochaine_date', 'Prochaine action'], ['prix', 'Dès (HT)']];
 function vueTableau() {
-  $('#vue').innerHTML = `<div class="titre"><h1 class="disp">Tableau</h1><div class="actions"><button class="btn btn--ghost btn--petit" type="button" data-importer>Importer</button><button class="btn btn--ghost btn--petit" type="button" id="btnSauver">Télécharger une sauvegarde</button></div></div>
+  $('#vue').innerHTML = `<div class="titre"><h1 class="disp">Tableau</h1><div class="actions"><button class="btn btn--ghost btn--petit" type="button" data-auto>Mise à jour automatique</button><button class="btn btn--ghost btn--petit" type="button" data-importer>Importer</button><button class="btn btn--ghost btn--petit" type="button" id="btnSauver">Télécharger une sauvegarde</button></div></div>
     <div class="filtres">${barreFiltres(['etape', 'refonte', 'priorite', 'departement'])}<span class="muted" id="compte" role="status"></span></div>
     <div class="defile"><table><thead><tr>${COLONNES.map(([k, n]) => `<th scope="col" data-th="${k}"><button type="button">${n}</button></th>`).join('')}</tr></thead><tbody id="corps"></tbody></table></div>`;
   $('#btnSauver').onclick = sauvegarder;
@@ -457,5 +458,37 @@ function ouvrirImport() {
   };
   boite.showModal();
 }
+
+const quand = (ms) => new Date(ms).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+async function ouvrirAuto(nouvelle = '') {
+  const { cle, journal } = await api('cle');
+  boite.innerHTML = `<form><h1 class="disp" id="bTitre">Mise à jour automatique</h1>
+    <p>Avec cette clé, Claude ajoute ici les nouveaux prospects, les prix et les maquettes, sans fichier à importer. Il ne remplace jamais ce que tu as corrigé, ne touche ni à tes étapes de contact ni à tes relances, et ne peut rien supprimer.</p>
+    ${nouvelle ? `<div class="champ"><label for="cCle">Ta clé, affichée une seule fois</label><input id="cCle" readonly value="${esc(nouvelle)}"></div><p class="muted">Colle-la dans les réglages du projet Claude, jamais dans une conversation.</p>`
+    : `<p><strong>${cle ? `Clé active, créée le ${quand(cle.cree_le)}.` : 'Aucune clé active.'}</strong> ${cle ? (cle.vue_le ? `Utilisée pour la dernière fois le ${quand(cle.vue_le)}.` : 'Pas encore utilisée.') : ''}</p>`}
+    <div class="actions">${nouvelle ? '<button class="btn btn--sig" type="button" id="cCopier">Copier la clé</button>' : `<button class="btn ${cle ? 'btn--ghost' : 'btn--sig'}" type="button" id="cCreer">${cle ? 'Remplacer la clé' : 'Créer la clé'}</button>${cle ? '<button class="btn btn--danger" type="button" id="cCouper">Désactiver</button>' : ''}`}<button class="btn" type="button" data-fermer>Fermer</button></div>
+    ${journal.length ? `<h2>Dernières mises à jour</h2><ul class="histo">${journal.map((j) => `<li><time>${dateFr(jourParis(new Date(j.cree_le)))}</time><div>${esc(j.resume)}<span class="sous">${[j.ajoutes && pluriel(j.ajoutes, 'ajout'), j.modifies && `${pluriel(j.modifies, 'fiche')} à jour`].filter(Boolean).join(', ')}</span></div></li>`).join('')}</ul>` : ''}</form>`;
+  $('form', boite).onsubmit = (e) => e.preventDefault();
+  if (nouvelle) $('#cCopier').onclick = essayer(async () => { await navigator.clipboard.writeText(nouvelle); toast('Clé copiée'); });
+  else {
+    $('#cCreer').onclick = essayer(async () => {
+      if (cle && !confirm('L\'ancienne clé cessera de marcher. Continuer ?')) return;
+      await ouvrirAuto((await api('cle', { method: 'POST' })).cle);
+    });
+    if (cle) $('#cCouper').onclick = essayer(async () => { await api('cle', { method: 'DELETE' }); await ouvrirAuto(); });
+  }
+  if (!boite.open) boite.showModal();
+}
+
+// La page se rafraîchit seule, sauf pendant une saisie.
+async function rafraichir() {
+  const occupe = () => document.hidden || $('#vueApp').hidden || $('dialog[open]') || vueActive() === 'messages' || document.activeElement?.matches('input, select, textarea') || $('.glisse');
+  if (occupe()) return;
+  const d = await api('donnees').catch(() => null);
+  if (!d || occupe() || JSON.stringify(d) === JSON.stringify({ prospects, actions, modeles })) return;
+  ({ prospects, actions, modeles } = d); afficher();
+}
+setInterval(rafraichir, 60000);
+document.addEventListener('visibilitychange', rafraichir);
 
 essayer(charger)();

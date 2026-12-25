@@ -119,6 +119,28 @@ const simple = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/
 export const cleDoublon = (p) => `${simple(p.nom)}|${simple(p.ville)}`;
 export const contient = (p, recherche) => simple([p.nom, p.ville, p.departement, p.contact, p.email, p.type].join(' ')).includes(simple(recherche));
 
+// ---------- Mise à jour automatique ----------
+// L'étape de contact, les relances et l'historique restent à Luc.
+const RESERVES = ['etape', 'prochaine_action', 'prochaine_date'];
+/**
+ * Ce qu'une mise à jour automatique peut changer sur une fiche existante.
+ * Une valeur saisie par Luc n'est jamais remplacée, une valeur vide n'efface rien.
+ */
+export function fusionner(ancien, recu, manuels = []) {
+  const plus = {}, proteges = [];
+  for (const [k, v] of Object.entries(recu)) {
+    if (RESERVES.includes(k) || k === 'nom' || k === 'ville' || v === '' || v === null) continue;
+    if (k === 'liens') {
+      const neufs = v.filter((l) => !ancien.liens.some((x) => x.url === l.url) && !manuels.includes(`lien ${l.url}`));
+      if (neufs.length) plus.liens = [...ancien.liens, ...neufs].slice(0, 20);
+    } else if (v !== ancien[k]) {
+      const vide = ancien[k] === '' || ancien[k] === null || ancien[k] === undefined;
+      if (manuels.includes(k) && !vide) proteges.push(k); else plus[k] = v;
+    }
+  }
+  return { plus, proteges };
+}
+
 // ---------- CSV ----------
 export function lireCsv(texte) {
   const t = texte.replace(/^\uFEFF/, '');

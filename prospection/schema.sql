@@ -56,3 +56,28 @@ CREATE TABLE IF NOT EXISTS essais (
   n INTEGER NOT NULL,
   depuis INTEGER NOT NULL
 );
+-- Mise à jour automatique : clé (empreinte seulement), journal, et ce que Luc a corrigé lui-même.
+CREATE TABLE IF NOT EXISTS cles (
+  empreinte TEXT PRIMARY KEY,
+  cree_le INTEGER NOT NULL,
+  vue_le INTEGER
+);
+CREATE TABLE IF NOT EXISTS journal (
+  id TEXT PRIMARY KEY,
+  resume TEXT NOT NULL,
+  ajoutes INTEGER NOT NULL,
+  modifies INTEGER NOT NULL,
+  cree_le INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS manuels (
+  prospect_id TEXT NOT NULL,
+  champ TEXT NOT NULL,
+  PRIMARY KEY (prospect_id, champ)
+);
+CREATE TABLE IF NOT EXISTS supprimes (cle TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS reprises (nom TEXT PRIMARY KEY);
+-- Une seule fois : les fiches déjà modifiées avant le suivi des corrections sont protégées en entier.
+INSERT OR IGNORE INTO manuels (prospect_id, champ)
+  SELECT p.id, c.value FROM prospects p, json_each('["secteur","nom","ville","departement","code_postal","km","type","etoiles","emplacements","note_google","avis_google","contact","telephone","email","site","priorite","constat","accroche","offre","offre_suite","prix","mensuel","refonte","notes"]') c
+  WHERE p.maj_le > p.cree_le AND NOT EXISTS (SELECT 1 FROM reprises WHERE nom = 'manuels');
+INSERT OR IGNORE INTO reprises (nom) VALUES ('manuels');

@@ -15,6 +15,18 @@ les tests, ni dans un fichier SQL. Les listes s'importent depuis l'espace, une f
 - **Conversion** : de la liste au client, avec le taux de passage entre paliers.
 - **Secteurs** : chaque prospect en a un (« Campings » au départ). Le filtre apparaît dès le deuxième.
 
+## Mise à jour automatique
+
+Tableau > Mise à jour automatique crée une clé (seule son empreinte est gardée). Elle s'envoie dans
+l'en-tête `Authorization: Bearer <clé>` et n'ouvre que deux routes, sans suppression possible :
+
+- `GET /api/auto/etat` : prospects, historique, dernières mises à jour.
+- `POST /api/auto/maj` : `{ "resume": "…", "essai": true, "prospects": [{ "nom", "ville", … }] }`.
+  `essai` montre le résultat sans rien écrire. Le couple nom et ville identifie la fiche.
+
+Les champs corrigés à la main, les étapes de contact, les relances et les fiches supprimées ne
+sont jamais modifiés ni recréés.
+
 | Brique | Rôle |
 | --- | --- |
 | `public/regles.js` | Étapes, relances, paliers, validation, CSV (testé par `npm test`) |

@@ -1,5 +1,5 @@
 // Suivi des prospections de Webo : un Worker Cloudflare et une base D1, réservés à Luc.
-import { nettoyer, cleDoublon, jourParis, jourValide, TYPES, RESULTATS } from '../public/regles.js';
+import { nettoyer, fusionner, cleDoublon, jourParis, jourValide, TYPES, RESULTATS } from '../public/regles.js';
 
 const JOUR = 86400000;
 const ESSAIS_MAX = 10, ESSAIS_DUREE = 15 * 60000;
@@ -140,10 +140,64 @@ async function importer(env, c) {
   return json({ ajoutes, completes, ignores });
 }
 
+// ---------- Mise à jour automatique ----------
+async function empreinte(cle) {
+  const h = await crypto.subtle.digest('SHA-256', enc.encode(cle));
+  return Array.from(new Uint8Array(h), (x) => x.toString(16).padStart(2, '0')).join('');
+}
+async function cleOk(env, request) {
+  const cle = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  if (!/^webo_[a-z0-9]{40}$/.test(cle)) return false;
+  const r = await env.DB.prepare('UPDATE cles SET vue_le = ? WHERE empreinte = ?').bind(Date.now(), await empreinte(cle)).run();
+  return r.meta.changes > 0;
+}
+/** La clé donne droit à deux choses : lire le suivi et proposer une mise à jour. Jamais supprimer. */
+async function apiAuto(env, request, seg) {
+  if (!(await cleOk(env, request))) return erreur('Clé refusée.', 401);
+  if (seg[1] === 'etat' && request.method === 'GET') {
+    const [p, a, j] = await env.DB.batch([
+      env.DB.prepare('SELECT * FROM prospects ORDER BY nom'), env.DB.prepare('SELECT * FROM actions ORDER BY jour DESC, cree_le DESC'),
+      env.DB.prepare('SELECT * FROM journal ORDER BY cree_le DESC LIMIT 20'),
+    ]);
+    return json({ prospects: p.results.map(lire), actions: a.results, journal: j.results });
+  }
+  if (seg[1] !== 'maj' || request.method !== 'POST') return erreur('Route inconnue.', 404);
+  const c = await request.json().catch(() => null);
+  if (!Array.isArray(c?.prospects) || c.prospects.length > 500) return erreur('Envoie une liste « prospects » de 500 lignes au maximum.');
+  const [tous, corriges, retires] = (await env.DB.batch([
+    env.DB.prepare('SELECT * FROM prospects'), env.DB.prepare('SELECT * FROM manuels'), env.DB.prepare('SELECT cle FROM supprimes'),
+  ])).map((r) => r.results);
+  const connus = new Map(tous.map((l) => [cleDoublon(l), lire(l)]));
+  const supprimes = new Set(retires.map((r) => r.cle));
+  const requetes = [], bilan = { ajoutes: [], modifies: [], proteges: [], retires: [], refuses: 0 };
+  for (const brut of c.prospects) {
+    const p = nettoyer(brut || {});
+    if (!p.nom) { bilan.refuses++; continue; }
+    const cle = cleDoublon(p), ancien = connus.get(cle);
+    if (ancien) {
+      const { plus, proteges } = fusionner(ancien, p, corriges.filter((m) => m.prospect_id === ancien.id).map((m) => m.champ));
+      if (proteges.length) bilan.proteges.push({ nom: p.nom, champs: proteges });
+      if (Object.keys(plus).length) { requetes.push(modification(env, ancien.id, plus)); Object.assign(ancien, plus); bilan.modifies.push({ nom: p.nom, champs: Object.keys(plus) }); }
+    } else if (supprimes.has(cle)) bilan.retires.push(p.nom);
+    else {
+      const { etape, prochaine_action, prochaine_date, ...neuf } = p;
+      const { id, requete } = insertion(env, neuf);
+      requetes.push(requete); connus.set(cle, { ...neuf, id, liens: neuf.liens || [] }); bilan.ajoutes.push(p.nom);
+    }
+  }
+  if (requetes.length && !c.essai) {
+    requetes.push(env.DB.prepare('INSERT INTO journal (id, resume, ajoutes, modifies, cree_le) VALUES (?, ?, ?, ?, ?)')
+      .bind(idAleatoire(), String(c.resume || 'Mise à jour').trim().slice(0, 300), bilan.ajoutes.length, bilan.modifies.length, Date.now()));
+    await env.DB.batch(requetes);
+  }
+  return json({ essai: !!c.essai, ...bilan });
+}
+
 // ---------- API ----------
 async function api(env, request, seg) {
   const methode = request.method;
   if (seg[0] === 'login' && methode === 'POST') return connexion(env, request);
+  if (seg[0] === 'auto') return apiAuto(env, request, seg);
   if (!(await estAdmin(env, request))) return erreur('Non connecté.', 401);
   if (methode !== 'GET' && !(request.headers.get('content-type') || '').startsWith('application/json')) return erreur('Format refusé.', 415);
   const corps = () => request.json().catch(() => ({}));
@@ -156,6 +210,19 @@ async function api(env, request, seg) {
       env.DB.prepare('SELECT * FROM modeles ORDER BY ordre, nom'),
     ]);
     return json({ prospects: p.results.map(lire), actions: a.results, modeles: m.results });
+  }
+  if (seg[0] === 'cle') {
+    if (methode === 'GET') {
+      const [k, j] = await env.DB.batch([env.DB.prepare('SELECT cree_le, vue_le FROM cles LIMIT 1'), env.DB.prepare('SELECT * FROM journal ORDER BY cree_le DESC LIMIT 10')]);
+      return json({ cle: k.results[0] || null, journal: j.results });
+    }
+    if (methode === 'POST') {
+      // Une seule clé à la fois : en créer une remplace l'ancienne. Seule son empreinte est gardée.
+      const cle = `webo_${idAleatoire(40)}`;
+      await env.DB.batch([env.DB.prepare('DELETE FROM cles'), env.DB.prepare('INSERT INTO cles (empreinte, cree_le) VALUES (?, ?)').bind(await empreinte(cle), Date.now())]);
+      return json({ cle });
+    }
+    if (methode === 'DELETE') { await env.DB.prepare('DELETE FROM cles').run(); return json({ ok: true }); }
   }
   if (seg[0] === 'import' && methode === 'POST') return importer(env, await corps());
 
@@ -198,12 +265,17 @@ async function api(env, request, seg) {
   if (seg.length === 2 && methode === 'PUT') {
     const c = nettoyer(await corps());
     if (c.nom === '') return erreur('Le nom ne peut pas être vide.');
-    await modification(env, p.id, c).run();
+    // Ce que Luc change lui-même est retenu : une mise à jour automatique n'y touchera plus.
+    const changes = Object.keys(c).filter((k) => k !== 'liens' && c[k] !== p[k]);
+    if (c.liens) for (const l of p.liens) if (!c.liens.some((x) => x.url === l.url)) changes.push(`lien ${l.url}`);
+    await env.DB.batch([modification(env, p.id, c), ...changes.map((k) => env.DB.prepare('INSERT OR IGNORE INTO manuels (prospect_id, champ) VALUES (?, ?)').bind(p.id, k))]);
     return json({ prospect: await trouver(env, p.id) });
   }
   if (seg.length === 2 && methode === 'DELETE') {
     await env.DB.batch([
       env.DB.prepare('DELETE FROM actions WHERE prospect_id = ?').bind(p.id),
+      env.DB.prepare('DELETE FROM manuels WHERE prospect_id = ?').bind(p.id),
+      env.DB.prepare('INSERT OR IGNORE INTO supprimes (cle) VALUES (?)').bind(cleDoublon(p)),
       env.DB.prepare('DELETE FROM prospects WHERE id = ?').bind(p.id),
     ]);
     return json({ ok: true });
