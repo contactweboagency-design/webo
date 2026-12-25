@@ -68,3 +68,16 @@ test('rendre : grande photo, tuiles et petits boutons, sans aucune trace de Webo
 test('voile : le texte blanc reste lisible sur la grande photo', () => {
   for (const f of ['#345E40', '#FFFFFF', '#FF4B23', '#000000']) assert.ok(contraste('#FFFFFF', voile(f)) >= 7, f);
 });
+
+test('présentation en bandeaux : les petits liens partagent une ligne, le reste est inchangé', () => {
+  const liens = [
+    { id: 'a', titre: 'Réserver', url: 'https://exemple.fr' },
+    { id: 'b', titre: 'English', url: 'https://exemple.fr/en', format: 'puce' },
+    { id: 'c', titre: 'Deutsch', url: 'https://exemple.fr/de', format: 'puce' },
+  ];
+  const page = rendre({ nom: 'Camping', liens, theme: { disposition: 'bandeaux' } });
+  assert.match(page, /<main class="forme-doux bandeaux">/);
+  assert.equal(page.split('<div class="puces">').length, 2);
+  assert.match(rendre({ nom: 'Webo', liens }), /<main class="forme-doux boutons">/);
+  assert.equal(normaliser({ theme: { disposition: 'x"><script>' } }).theme.disposition, 'boutons');
+});
