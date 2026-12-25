@@ -16,5 +16,7 @@ database_id = "A_REMPLACER_PAR_L_ID_DONNE_PAR_WRANGLER"
 
 [vars]
 SITE_URL = "https://liens.weboagency.fr"
+# Adresses des clients : domaine vers page (voir README.md, « Adresse au nom du client »).
+DOMAINES = '{"liens.camping-audinaclesbains.com":"audinac"}'
 # Secrets à définir dans Cloudflare (jamais dans le dépôt) :
 # ADMIN_PASSWORD, SESSION_SECRET (et ADMIN_USER, « luc » par défaut)

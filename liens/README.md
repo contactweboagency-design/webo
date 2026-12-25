@@ -39,3 +39,11 @@ npm run db:init:local
 npx wrangler d1 execute webo-liens --local --file=seed.sql
 npm run dev          # http://localhost:8787/admin
 ```
+
+## Adresse au nom du client
+
+Exemple : `liens.camping-audinaclesbains.com` montre la page `audinac`, sans aucune trace de Webo.
+
+1. Dans `wrangler.toml`, ajouter le domaine et la page à `DOMAINES`. Le déploiement crée la route du Worker.
+2. Cloudflare, zone weboagency.fr, SSL/TLS, Custom Hostnames : activer (une seule fois), mettre `liens.weboagency.fr` en « Fallback Origin » (une seule fois), puis « Add Custom Hostname » avec le domaine du client et la validation HTTP.
+3. Chez l'hébergeur du domaine du client : un CNAME `liens` vers `liens.weboagency.fr`. Le certificat se crée ensuite tout seul.

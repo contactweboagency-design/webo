@@ -61,3 +61,16 @@ jobs:
             -d "{\"hostname\":\"liens.weboagency.fr\",\"service\":\"webo-liens\",\"zone_id\":\"$ZONE\",\"environment\":\"production\"}" \
             "$CF_API/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/domains" | tee /tmp/domaine.json | jq -c '.success,.errors'
           jq -e .success /tmp/domaine.json >/dev/null
+
+      # Une adresse de client en attente de réglage ne doit pas bloquer le déploiement.
+      - name: Adresses des clients
+        continue-on-error: true
+        run: |
+          ZONE=$(curl -sf -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$CF_API/zones?name=weboagency.fr" | jq -er '.result[0].id')
+          ROUTES=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$CF_API/zones/$ZONE/workers/routes")
+          for H in $(sed -n "s/^DOMAINES = '\(.*\)'$/\1/p" wrangler.toml | jq -r 'keys[]'); do
+            if echo "$ROUTES" | jq -e --arg p "$H/*" '.result[]? | select(.pattern==$p)' >/dev/null; then echo "$H : route en place"; continue; fi
+            curl -s -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "content-type: application/json" \
+              -d "{\"pattern\":\"$H/*\",\"script\":\"webo-liens\"}" "$CF_API/zones/$ZONE/workers/routes" | tee /tmp/route.json | jq -c '.success,.errors'
+            jq -e .success /tmp/route.json >/dev/null
+          done
