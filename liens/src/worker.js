@@ -68,6 +68,12 @@ async function trouverPage(env, chemin) {
   return lirePage(await q.first());
 }
 
+// ---------- Adresses des clients ----------
+// Un domaine de client (variable DOMAINES) ne montre que sa page, à la racine : ni admin, ni autre page, ni Webo.
+const domaineClient = (env, hote) => JSON.parse(env.DOMAINES || '{}')[hote];
+const PUBLIC_CLIENT = /^\/(page\.(css|js)|fonts\/.+|img\/.+|i\/[a-z0-9]{16}|api\/mesure)?$/;
+const absente = () => html('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page introuvable</title></head><body style="font:18px/1.5 system-ui,sans-serif;padding:15vh 24px;text-align:center"><h1>Page introuvable</h1><p>Cette page n\'est pas en ligne pour le moment.</p></body></html>', 404);
+
 // ---------- Mesure d'audience ----------
 const SOURCES = [
   ['Instagram', /instagram/i], ['TikTok', /tiktok|musical_ly|bytedance/i], ['LinkedIn', /linkedin|lnkd\.in/i],
@@ -94,7 +100,7 @@ async function mesurer(env, request) {
   if (await estAdmin(env, request)) return rien;
   const c = await request.json().catch(() => null);
   if (!c || typeof c.page !== 'string') return rien;
-  const p = await trouverPage(env, c.page);
+  const p = await trouverPage(env, domaineClient(env, new URL(request.url).hostname) || c.page);
   if (!p?.publiee) return rien;
   const lignes = [];
   if (c.quoi === 'vue') {
@@ -256,8 +262,10 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const p = url.pathname;
+    const client = domaineClient(env, url.hostname);
     const lecture = request.method === 'GET' || request.method === 'HEAD';
     try {
+      if (client && !PUBLIC_CLIENT.test(p)) return lecture ? Response.redirect(`${url.origin}/`, 302) : absente();
       if (p.startsWith('/api/admin/')) return await apiAdmin(env, request, p.slice(11).split('/').filter(Boolean));
       if (p === '/api/mesure' && request.method === 'POST') return await mesurer(env, request);
       if (!lecture) return erreur('Route inconnue.', 404);
@@ -275,7 +283,8 @@ export default {
         });
       }
       if (/^\/([a-z0-9-]+\/?)?$/.test(p)) {
-        const pageLiens = await trouverPage(env, p);
+        const pageLiens = await trouverPage(env, client || p);
+        if (client) return pageLiens?.publiee ? html(rendre(pageLiens.contenu, { url: `${url.origin}/`, site: url.origin })) : absente();
         if (!pageLiens || (!pageLiens.publiee && !(await estAdmin(env, request)))) {
           return p === '/' && !pageLiens ? Response.redirect('https://www.weboagency.fr', 302) : introuvable();
         }
@@ -283,7 +292,8 @@ export default {
         return html(rendre(pageLiens.contenu, { url: canonique, site: env.SITE_URL }));
       }
       const fichier = await env.ASSETS.fetch(request);
-      return fichier.status === 404 ? introuvable() : fichier;
+      if (fichier.status !== 404) return fichier;
+      return client ? absente() : introuvable();
     } catch (e) {
       console.error(e);
       return erreur('Erreur serveur.', 500);
