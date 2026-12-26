@@ -1,12 +1,12 @@
 import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
+import { articlesParus } from '../data/journal';
 import { SITE_URL } from '../data/site';
 import { projets } from '../data/projets';
 import { labo } from '../data/labo';
 import { offres, secteurs } from '../data/offres';
 
 export const GET: APIRoute = async () => {
-  const articles = await getCollection('journal');
+  const articles = await articlesParus();
   const urls: { loc: string; lastmod?: string }[] = [
     { loc: '/' }, { loc: '/projets' }, { loc: '/labo' }, { loc: '/blog' }, { loc: '/a-propos' }, { loc: '/contact' }, { loc: '/audit-gratuit' }, { loc: '/mentions-legales' },
     ...offres.map((o) => ({ loc: `/${o.slug}` })),

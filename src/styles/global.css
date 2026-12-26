@@ -82,6 +82,9 @@ a { color: inherit; }
 .prose code { background: var(--papier-2); padding: 2px 6px; border-radius: 6px; font-size: .9em; }
 .prose blockquote { margin: 40px 0; padding: 4px 0 4px 24px; border-left: 6px solid var(--sig); font-family: var(--display); font-weight: 700; font-stretch: 85%; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
 .prose blockquote p { margin: 0; }
+.prose table { width: 100%; margin: 28px 0; border-collapse: collapse; font-size: 16px; line-height: 1.4; }
+.prose th, .prose td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #14121033; }
+.prose th { border-bottom: 3px solid var(--encre); font-weight: 600; }
 .prose p:has(> img) { margin: 40px 0; }
 .prose p > img { width: 100%; height: auto; border-radius: 20px; border: 3px solid var(--encre); }
 .prose p > img + em, .prose p > br + em { display: block; margin-top: 10px; font-style: normal; font-size: 14px; font-weight: 600; color: var(--encre-2); }

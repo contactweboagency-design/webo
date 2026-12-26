@@ -1,6 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
-const articles = (await getCollection('journal')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+import { articlesParus } from '../data/journal';
+const articles = (await articlesParus()).slice(0, 3);
 import ArticleCarte from './ArticleCarte.astro';
 ---
 <section class="journal" aria-labelledby="journal-titre">

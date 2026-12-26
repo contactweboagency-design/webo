@@ -1,21 +1,21 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { CONTACT_URL, SITE_URL } from '../../data/site';
-import { offres } from '../../data/offres';
+import { offres, secteurs } from '../../data/offres';
 import Couverture from '../../components/Couverture.astro';
 import ArticleCarte from '../../components/ArticleCarte.astro';
-import { couverture, couleurCategorie, dateLongue, tempsLecture } from '../../data/journal';
+import { articlesParus, couverture, couleurCategorie, dateLongue, tempsLecture } from '../../data/journal';
 
 
 export async function getStaticPaths() {
-  const articles = await getCollection('journal');
+  const articles = await articlesParus();
   return articles.map((a) => ({ params: { slug: a.id }, props: { a } }));
 }
 const { a } = Astro.props;
 const { Content, headings } = await render(a);
-const toutes = await getCollection('journal');
-const offreLiee = offres.find((o) => o.slug === a.data.offre);
+const toutes = await articlesParus();
+const offreLiee = [...offres, ...secteurs].find((o) => o.slug === a.data.offre);
 const lireAussi = (a.data.lireAussi ?? []).map((id) => toutes.find((x) => x.id === id)).filter(Boolean);
 const fmt = dateLongue;
 const minutes = tempsLecture(a);
@@ -112,6 +112,9 @@ const jsonld = [
   .hero { padding-bottom: 56px; }
   .corps { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 64px; padding-bottom: 72px; }
   .corps:not(:has(.sommaire)) { grid-template-columns: minmax(0, 1fr); }
+  /* Citations du Journal (modèles de messages, exemples) : une carte, en texte courant. */
+  .corps .prose :global(blockquote) { margin: 24px 0; padding: 20px 24px; border: 2px solid var(--encre); border-radius: 20px; background: var(--papier-2); font-family: inherit; font-weight: 400; font-stretch: 100%; font-size: 17px; line-height: 1.55; }
+  .corps .prose :global(blockquote > * + *) { margin-top: 12px; }
   .sommaire { position: sticky; top: 112px; align-self: start; font-size: 15px; }
   .sommaire p { margin: 0 0 12px; }
   .sommaire ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
