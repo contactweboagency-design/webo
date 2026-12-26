@@ -32,7 +32,7 @@ content:
     type: object
     fields:
     - name: surtitre
-      label: Petit texte au-dessus
+      label: Mot-clé principal (petite ligne du grand titre)
       type: string
     - name: titre
       label: Grand titre
@@ -147,6 +147,10 @@ content:
   format: json
   fields:
   - *id001
+  - name: titreCle
+    label: Mot-clé principal (petite ligne du grand titre)
+    type: string
+    description: La recherche Google visée par la page, une seule par page. Ex. « Agence SEO à Strasbourg ».
   - name: titre
     label: Grand titre
     type: text
@@ -617,6 +621,10 @@ content:
     label: Titre
     type: string
     required: true
+  - name: titreCle
+    label: Mot-clé principal (petite ligne du grand titre)
+    type: string
+    description: Le sujet du projet en quelques mots, comme on le chercherait sur Google.
   - name: client
     label: Client
     type: string
@@ -1073,6 +1081,10 @@ content:
   - name: description
     label: Description pour Google
     type: text
+  - name: titreCle
+    label: Mot-clé principal (petite ligne du grand titre)
+    type: string
+    description: La recherche Google visée par la page, une seule par page. Ex. « Agence SEO à Strasbourg ».
   - name: titre
     label: Grand titre
     type: string
@@ -1447,6 +1459,10 @@ content:
   - name: description
     label: Description pour Google
     type: text
+  - name: titreCle
+    label: Mot-clé principal (petite ligne du grand titre)
+    type: string
+    description: La recherche Google visée par la page, une seule par page. Ex. « Agence SEO à Strasbourg ».
   - name: titre
     label: Grand titre
     type: string

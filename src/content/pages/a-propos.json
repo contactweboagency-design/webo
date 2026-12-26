@@ -1,10 +1,11 @@
 {
   "seo": {
-    "titre": "Luc Allain, freelance web et vidéo à Strasbourg | Webo",
-    "description": "Luc Allain, freelance à Strasbourg : sites web, SEO, graphisme, photo, vidéo et drone. Un seul interlocuteur pour les TPE et indépendants, partout en France."
+    "titre": "Luc Allain, freelance web à Strasbourg | Webo",
+    "description": "Luc Allain, freelance web à Strasbourg : sites internet, SEO, graphisme, photo, vidéo et drone. Un seul interlocuteur pour les TPE et indépendants."
   },
+  "titreCle": "Freelance web à Strasbourg",
   "titre": "Salut, moi c'est ==Luc.==",
-  "chapo": "Freelance à Strasbourg. Je fais des sites, du SEO, des réseaux, et je fais moi-même les photos, les vidéos et le drone. Un seul interlocuteur, du premier appel à la mise en ligne.",
+  "chapo": "Je suis freelance web à Strasbourg. Je fais des sites, du SEO, des réseaux, et je fais moi-même les photos, les vidéos et le drone. Un seul interlocuteur, du premier appel à la mise en ligne.",
   "photo": {
     "src": "src/assets/luc-allain-studio-video-strasbourg.jpg",
     "alt": "Luc Allain, fondateur de Webo, dans un studio photo et vidéo à Strasbourg, devant un fond bleu et rose éclairé",

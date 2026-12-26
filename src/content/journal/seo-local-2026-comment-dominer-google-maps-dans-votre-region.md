@@ -9,7 +9,7 @@ date: 2026-01-16
 categorie: SEO
 image: src/assets/journal/05 · SEO local Google Maps.jpg
 offre: services-audit-seo
-ancreOffre: "Consultant SEO à Strasbourg : audit et référencement local"
+ancreOffre: "Agence SEO à Strasbourg : audit et référencement local"
 lireAussi:
   - pourquoi-mon-site-napparait-pas-sur-google
   - chatgpt-et-la-recherche-comment-etre-visible

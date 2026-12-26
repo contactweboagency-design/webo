@@ -34,32 +34,32 @@
   "services": [
     {
       "titre": "Site web",
-      "texte": "Rapide, clair, pensé pour transformer les visites en demandes.",
+      "texte": "Création de site internet à Strasbourg : rapide, clair, pensé pour transformer les visites en demandes.",
       "href": "/site-wordpress"
     },
     {
       "titre": "SEO",
-      "texte": "L'audit qui dit ce qui bloque sur Google, et quoi corriger d'abord.",
+      "texte": "Agence SEO à Strasbourg : l'audit qui dit ce qui bloque sur Google, et quoi corriger d'abord.",
       "href": "/services-audit-seo"
     },
     {
       "titre": "Réseaux et mailing",
-      "texte": "Une présence régulière et des campagnes qui gardent le lien.",
+      "texte": "Un community manager à Strasbourg pour une présence régulière, et des campagnes qui gardent le lien.",
       "href": "/agence-social-media-a-strasbourg"
     },
     {
       "titre": "Photo, vidéo, drone",
-      "texte": "Les images qui font vivre votre site, vos réseaux et votre fiche Google.",
+      "texte": "Photographe professionnel à Strasbourg : les images qui font vivre votre site, vos réseaux et votre fiche Google.",
       "href": "/photo-video-drone"
     },
     {
       "titre": "Application mobile",
-      "texte": "Du concept aux stores : votre app pour iPhone et Android, puis son lancement.",
+      "texte": "Création d'application mobile pour iPhone et Android : du concept aux stores, puis son lancement.",
       "href": "/creation-application-mobile"
     },
     {
       "titre": "Charte graphique",
-      "texte": "Logo, couleurs, typos : une image claire, prête pour le site, les réseaux et le print.",
+      "texte": "Logo et charte graphique d'entreprise : une image claire, prête pour le site, les réseaux et le print.",
       "href": "/creation-charte-graphique"
     }
   ],

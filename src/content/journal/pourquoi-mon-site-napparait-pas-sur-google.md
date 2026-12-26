@@ -11,14 +11,14 @@ date: 2026-03-29
 categorie: SEO
 image: src/assets/journal/03 · Mon site n'apparaît pas sur Google.jpg
 offre: services-audit-seo
-ancreOffre: "Consultant SEO à Strasbourg : audit et référencement local"
+ancreOffre: "Agence SEO à Strasbourg : audit et référencement local"
 lireAussi:
   - seo-local-2026-comment-dominer-google-maps-dans-votre-region
   - difference-entre-seo-et-sea-tout-comprendre-pour-faire-le-bon-choix
 ---
 ## Première chose à faire : vérifier l'indexation
 
-Avant de chercher une cause complexe, commencez par une vérification simple. Tapez dans la barre de recherche Google : `site:votredomaine.com`.
+Si votre site n'apparaît pas sur Google, il y a presque toujours une explication simple. Avant de chercher une cause complexe, commencez par une vérification simple. Tapez dans la barre de recherche Google : `site:votredomaine.com`.
 
 Si des pages apparaissent, votre site est bien indexé : le problème vient d'ailleurs. Si aucun résultat ne s'affiche, Google n'a tout simplement pas encore enregistré votre site dans sa base de données. C'est le point de départ de toute investigation.
 
@@ -63,6 +63,18 @@ Un site tout neuf, sans aucun lien entrant, sera naturellement moins visible qu'
 Dans des cas plus rares mais plus sérieux, Google peut appliquer une pénalité manuelle ou algorithmique à votre site. Cela arrive en cas de pratiques contraires à ses directives : contenu dupliqué à grande échelle, liens artificiels, textes masqués, etc.
 
 Pour vérifier si c'est votre cas, rendez-vous dans la Google Search Console, rubrique « Actions manuelles ». Si une pénalité est signalée, il faudra corriger les problèmes identifiés et soumettre une demande de réexamen.
+
+## Mon site WordPress n'apparaît pas sur Google
+
+Ouvrez Réglages, puis Lecture, et vérifiez que la case qui demande aux moteurs de recherche de ne pas indexer le site est décochée. C'est l'oubli le plus courant après une mise en ligne.
+
+Regardez ensuite votre extension SEO (Yoast, Rank Math…) : une page ou un type de contenu peut y être réglé en « noindex ». Enfin, envoyez votre sitemap dans la Google Search Console.
+
+## Mon site Wix n'apparaît pas sur Google
+
+Vérifiez d'abord que le site est bien publié : les pages ajoutées ou modifiées depuis la dernière publication ne peuvent pas être indexées. Contrôlez ensuite dans les réglages SEO que les moteurs de recherche ont le droit d'explorer le site, comme l'explique [l'aide de Wix](https://support.wix.com/fr/article/site-or-pages-not-appearing-in-search-engine-results).
+
+Connectez enfin votre domaine à la Google Search Console pour demander l'indexation de vos pages. Si elles sont indexées mais loin dans les résultats, le sujet n'est plus l'indexation mais le classement : contenu, titres et popularité.
 
 ## Votre site n'est toujours pas visible sur Google ?
 
