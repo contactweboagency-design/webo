@@ -1,9 +1,23 @@
 // Aides communes aux pages du Journal (liste, article, accueil).
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import { image } from './contenu';
 
 export type Article = CollectionEntry<'journal'>;
+
+/**
+ * Articles parus, du plus récent au plus ancien. Un article daté dans le futur est programmé :
+ * il reste invisible partout (pages, listes, sitemap) jusqu'à la publication du site à sa date,
+ * relancée chaque matin par .github/workflows/pages.yml. `npm run dev` les montre tous ;
+ * JOURNAL_DATE=2027-03-01 npm run build simule le site à une date donnée.
+ */
+export async function articlesParus(): Promise<Article[]> {
+  const maintenant = process.env.JOURNAL_DATE ? Date.parse(process.env.JOURNAL_DATE) : Date.now();
+  const tous = await getCollection('journal');
+  return tous
+    .filter((a) => import.meta.env.DEV || a.data.date.valueOf() <= maintenant)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+}
 
 export const dateLongue = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 export const dateCourte = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });

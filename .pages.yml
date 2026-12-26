@@ -1848,6 +1848,7 @@ content:
   - name: date
     label: Date
     type: date
+    description: 'Date de parution. Dans le futur, l''article est programmé : il paraît tout seul le matin de cette date.'
   - name: categorie
     label: Catégorie
     type: string

@@ -18,6 +18,7 @@ npm run build    # site statique dans dist/
 | Projets à la une | `src/data/projets.ts` et photos dans `src/assets/projets/` |
 | Offres, Labo, lien de réservation | `src/data/site.ts` |
 | Journal : couverture et images | Pages CMS > Journal (champ « Image de couverture » ; images dans l'article via l'éditeur ; légende = ligne en italique sous l'image) |
+| Journal : programmer un article | Lui donner une date future : il paraît tout seul ce matin-là (reconstruction quotidienne du site). `npm run dev` montre aussi les articles à venir |
 | Sections de l'accueil | `src/components/` |
 | Logo (masques PNG) | `public/logo/`, à remplacer par des SVG exportés de Figma |
 

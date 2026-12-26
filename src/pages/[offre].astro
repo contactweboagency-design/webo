@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { articlesParus } from '../data/journal';
 import Base from '../layouts/Base.astro';
 import ProjetCarte from '../components/ProjetCarte.astro';
 import ServiceVisuel from '../components/ServiceVisuel.astro';
@@ -24,7 +24,7 @@ const avisClient = o.avis && tousAvis.find((a) => a.auteur === o.avis!.auteur);
 const tailleEx = exemples.length === 1 ? '(max-width: 760px) 92vw, 1240px' : exemples.length === 2 ? '(max-width: 760px) 92vw, 620px' : '(max-width: 760px) 92vw, 33vw';
 const concepts = (o.labo ?? []).map((s) => labo.find((l) => l.slug === s)!).filter(Boolean);
 const autres = offres.filter((x) => x.slug !== o.slug);
-const articles = (await getCollection('journal')).filter((x) => x.data.offre === o.slug).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const articles = (await articlesParus()).filter((x) => x.data.offre === o.slug);
 const jsonld = [
   {
     '@context': 'https://schema.org',

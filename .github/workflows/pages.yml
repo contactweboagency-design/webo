@@ -1,10 +1,13 @@
-# Publie le site sur GitHub Pages à chaque push sur main.
+# Publie le site sur GitHub Pages à chaque push sur main, et chaque matin pour faire
+# paraître les articles du Journal programmés (date du jour ou passée).
 name: Publier sur GitHub Pages
 
 on:
   push:
     branches: [main]
     paths-ignore: ['galerie/**', 'liens/**']
+  schedule:
+    - cron: '17 5 * * *' # 6 h 17 à Paris en hiver, 7 h 17 en été
   workflow_dispatch:
 
 permissions:

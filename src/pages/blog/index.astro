@@ -1,10 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { pageJournal as t } from '../../data/pages';
+import { articlesParus } from '../../data/journal';
 import { md } from '../../data/contenu';
 import ArticleCarte from '../../components/ArticleCarte.astro';
-const articles = (await getCollection('journal')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const articles = await articlesParus();
 const [une, ...autres] = articles;
 ---
 <Base
