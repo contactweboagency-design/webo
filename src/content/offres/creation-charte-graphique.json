@@ -5,8 +5,9 @@
   "nomCourt": "Charte graphique",
   "seoTitle": "Création de logo et charte graphique d'entreprise | Webo",
   "description": "Création de logo et de charte graphique à Strasbourg pour TPE, indépendants, soignants et lieux touristiques : couleurs, typos et règles d'usage.",
+  "titreCle": "Charte graphique d'entreprise et logo",
   "titre": "Une image claire, qui vous ressemble.",
-  "chapo": "Logo, couleurs, typographies, photos, ton : une charte simple à appliquer, pensée dès le départ pour votre site, vos réseaux et vos supports.",
+  "chapo": "Une charte graphique d'entreprise réunit votre logo, vos couleurs, vos typographies, vos photos et votre ton. Je la veux simple à appliquer, et pensée dès le départ pour votre site, vos réseaux et vos supports.",
   "pourQui": "Indépendants, soignants, TPE, associations et lieux touristiques qui se lancent, changent de cap ou ont une image qui ne leur ressemble plus.",
   "piliers": [
     {
@@ -20,6 +21,20 @@
     {
       "titre": "Des règles faciles à suivre",
       "texte": "Couleurs avec leurs codes, typographies gratuites, contrastes vérifiés, exemples à faire et à éviter : vous et vos prestataires savez quoi faire."
+    }
+  ],
+  "contenu": [
+    {
+      "titre": "Que contient une charte graphique d'entreprise ?",
+      "texte": "**Le logo** et ses versions : principale, verticale, symbole seul, noir et blanc.\n\n**Les couleurs**, avec leurs codes pour l'écran et pour l'impression.\n\n**Les typographies** et la façon de les utiliser dans un titre ou un texte.\n\n**Les règles** : l'espace autour du logo, les contrastes, le style des photos, ce qu'il faut éviter. Et des exemples concrets sur un site, une carte de visite et une publication."
+    },
+    {
+      "titre": "Pourquoi une charte graphique quand on est une petite entreprise ?",
+      "texte": "Parce que vous êtes vu à plusieurs endroits : une vitrine, une fiche Google, Instagram, un devis. Si chaque support a ses propres couleurs, on ne vous reconnaît pas.\n\nAvec une charte, vous et vos prestataires partez des mêmes règles. Vous gagnez du temps à chaque nouveau visuel, et votre image tient dans la durée."
+    },
+    {
+      "titre": "Un exemple : la charte d'Anne-Lise Collet",
+      "texte": "Pour [Anne-Lise Collet](/projets/anne-lise-collet), diététicienne-nutritionniste près d'Obernai, j'ai redessiné le logo et construit une charte complète : couleurs, typographies, pictogrammes, ton des textes et règles photo.\n\nElle sert de base à la refonte de son site. C'est l'ordre que je conseille : l'identité d'abord, puis le [site internet](/site-wordpress) et les réseaux."
     }
   ],
   "etapes": [

@@ -5,8 +5,9 @@
   "nomCourt": "Réseaux sociaux",
   "seoTitle": "Community manager à Strasbourg : gestion réseaux sociaux | Webo",
   "description": "Community manager à Strasbourg : stratégie, contenus et gestion de vos réseaux sociaux pour TPE, campings et thérapeutes, dès 390 €/mois HT.",
+  "titreCle": "Community manager à Strasbourg",
   "titre": "Des réseaux qui ne sont plus une corvée.",
-  "chapo": "Une ligne éditoriale claire, des contenus faits pour chaque réseau, un calendrier tenu. Vous restez visible sans y passer vos soirées.",
+  "chapo": "Community manager à Strasbourg, je tiens vos réseaux à votre place : une ligne éditoriale claire, des contenus faits pour chaque réseau, un calendrier tenu. Vous restez visible sans y passer vos soirées.",
   "pourQui": "Entreprises locales, indépendants, thérapeutes, restaurants, campings et hébergements qui postent « quand ils ont le temps ».",
   "piliers": [
     {
@@ -20,6 +21,20 @@
     {
       "titre": "Validation et suivi",
       "texte": "Un tableau Airtable partagé : vous y validez chaque post, demandez des modifications et suivez la programmation. Puis lecture des chiffres pour ajuster."
+    }
+  ],
+  "contenu": [
+    {
+      "titre": "Un community manager à Strasbourg qui fait aussi les images",
+      "texte": "Le plus dur, sur les réseaux, c'est d'avoir de quoi publier. Je peux venir chez vous avec l'appareil photo et la caméra, et repartir avec plusieurs semaines de contenus : votre lieu, votre équipe, vos coulisses. Une séance par mois est comprise dans la formule Complet.\n\nTextes, montage et programmation sont faits par la même personne. Le ton reste le même d'un post à l'autre, et vous n'avez qu'un seul contact. Pour des images seules, voyez la page [photographe à Strasbourg](/photo-video-drone)."
+    },
+    {
+      "titre": "Ce que comprend la gestion de vos réseaux sociaux",
+      "texte": "On part de vos objectifs : remplir un agenda, vendre en direct, recruter, faire connaître un lieu. J'en tire une stratégie, des rubriques et un rythme que l'on peut tenir.\n\nChaque mois, je prépare les publications (posts, carrousels, reels), vous les validez dans un tableau partagé, je les programme, puis on regarde les chiffres. Pour choisir les bons formats, j'ai écrit un guide des [formats des réseaux sociaux en 2026](/blog/reseaux-sociaux-2026-quels-formats-privilegier-sur-chaque-plateforme)."
+    },
+    {
+      "titre": "Combien coûte un community manager ?",
+      "texte": "La gestion de vos réseaux démarre à **390 € HT par mois** pour un réseau et 8 posts. Comptez **690 € HT** pour deux réseaux avec de la vidéo, et **1 290 € HT** pour trois réseaux avec une séance photo ou vidéo chaque mois.\n\nVous préférez commencer petit ? Les contenus existent aussi à la carte, dès 40 € HT le post."
     }
   ],
   "etapes": [

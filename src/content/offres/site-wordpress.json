@@ -5,8 +5,9 @@
   "nomCourt": "Site web",
   "seoTitle": "Création de site internet à Strasbourg, dès 790 € | Webo",
   "description": "Création et refonte de site vitrine à Strasbourg et partout en France, dès 790 € HT : WordPress ou sur mesure, optimisé SEO, maintenance incluse.",
+  "titreCle": "Création de site internet à Strasbourg",
   "titre": "Un site qui donne envie de vous choisir.",
-  "chapo": "Pas juste un « beau site » : un site qui rassure, explique clairement votre offre et transforme les visiteurs en appels, en devis ou en réservations.",
+  "chapo": "Pas juste un « beau site » : je crée des sites internet qui rassurent, expliquent clairement votre offre et transforment les visiteurs en appels, en devis ou en réservations. À Strasbourg, en Alsace et partout en France.",
   "pourQui": "Indépendants, thérapeutes, campings, hébergements et petites entreprises qui veulent un site clair, rapide et simple à mettre à jour.",
   "piliers": [
     {
@@ -24,8 +25,20 @@
   ],
   "contenu": [
     {
+      "titre": "Créer votre site internet à Strasbourg, en direct",
+      "texte": "Webo, c'est moi, Luc Allain, freelance à Strasbourg. Vous parlez à la personne qui dessine le site, le développe, pose les bases du référencement et prend les photos. On se voit autour d'un café si vous êtes dans le coin, en visio sinon.\n\nLa création d'un site internet prend deux semaines en moyenne. Vous validez l'arborescence et la maquette avant le développement, puis je vous forme pour que vous puissiez le modifier sans moi."
+    },
+    {
       "titre": "Un site pensé pour votre métier",
       "texte": "Un camping n'a pas les mêmes besoins qu'un cabinet de thérapie. Je connais bien ces deux secteurs : voir la [création de site internet pour camping](/creation-site-internet-camping) et la [création de site internet pour thérapeute](/creation-site-internet-therapeute).\n\nPour les autres TPE et indépendants, à Strasbourg ou ailleurs en France, on part de vos clients : ce qu'ils cherchent sur Google, ce qui les rassure, et ce qui les fait vous contacter."
+    },
+    {
+      "titre": "Site vitrine, refonte ou site sur mesure",
+      "texte": "**Un site vitrine** suffit à la plupart des TPE et des indépendants : une à cinq pages qui disent qui vous êtes, ce que vous faites, à quel prix et comment vous joindre.\n\n**Une refonte** quand votre site date. Je relève d'abord les pages qui vous amènent des visites pour ne pas perdre votre place sur Google. La méthode est détaillée dans [refonte de site internet : prix, étapes et cahier des charges](/blog/refonte-de-site-internet-prix-etapes-et-cahier-des-charges).\n\n**Un site sur mesure** quand il faut une réservation en ligne, plusieurs langues ou beaucoup de pages."
+    },
+    {
+      "titre": "Combien coûte la création d'un site internet ?",
+      "texte": "Un site d'une page démarre à **790 € HT**, un site vitrine jusqu'à 5 pages à **1 490 € HT**, un site sur mesure à **2 490 € HT**. L'hébergement, le nom de domaine et la maintenance sont compris dans un forfait de 95 € HT par mois.\n\nLe détail est dans les formules plus bas. Pour comprendre ce qui fait varier un devis, lisez [prix d'un site internet en 2026](/blog/prix-d-un-site-internet-en-2026-combien-ca-coute). Et si vous voulez aussi être trouvé sur Google dans votre ville, voyez l'offre [SEO à Strasbourg](/services-audit-seo)."
     }
   ],
   "etapes": [

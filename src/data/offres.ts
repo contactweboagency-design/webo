@@ -6,6 +6,8 @@ export interface Offre {
   nomCourt: string;
   seoTitle: string;
   description: string;
+  /** Mot-clé principal de la page, affiché en petit dans le H1, au-dessus du grand titre. */
+  titreCle?: string;
   titre: string;
   chapo: string;
   pourQui: string;

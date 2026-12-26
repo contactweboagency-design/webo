@@ -30,7 +30,7 @@ const jsonld = [
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: o.nomCourt,
-    serviceType: o.pole,
+    serviceType: o.titreCle ?? o.pole,
     description: o.description,
     url: `${SITE_URL}/${o.slug}`,
     provider: { '@id': `${SITE_URL}/#webo` },
@@ -56,7 +56,7 @@ const jsonld = [
   <section class="haut" style={`--fond:${o.fond};--texte:${surBleu ? 'var(--papier)' : 'var(--encre)'}`}>
     <div class="wrap haut-grille">
       <nav class="fil" aria-label="Fil d'Ariane"><a href="/#offres">Offres</a><span aria-hidden="true">/</span><span>{o.pole}</span></nav>
-      <h1 class="disp">{o.titre}</h1>
+      <h1 class="disp">{o.titreCle && <><span class="h1-cle">{o.titreCle}</span>{' '}</>}{o.titre}</h1>
       <div class="haut-visuel"><ServiceVisuel type={o.visuel.type} fond={o.visuel.fond} image={o.visuel.image} alt={o.visuel.alt} eager sizes="(max-width: 900px) 92vw, 46vw" /></div>
       <div class="haut-txt">
         <p class="chapo">{o.chapo}</p>

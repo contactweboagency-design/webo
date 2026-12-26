@@ -1,5 +1,5 @@
 ---
-title: "Réseaux sociaux 2026 : quels formats privilégier sur chaque plateforme"
+title: "Format des réseaux sociaux en 2026 : tailles et durées par plateforme"
 seoTitle: "Format réseaux sociaux 2026 : tailles et durées par plateforme"
 description: >-
   Reels, TikTok, carrousels LinkedIn, Shorts : formats, dimensions et durées
@@ -13,6 +13,22 @@ lireAussi:
   - chatgpt-et-la-recherche-comment-etre-visible
   - seo-local-2026-comment-dominer-google-maps-dans-votre-region
 ---
+## Les formats des réseaux sociaux en un tableau
+
+| Réseau et contenu | Dimensions (pixels) | Ratio | Durée conseillée |
+| --- | --- | --- | --- |
+| Reel Instagram | 1080 x 1920 | 9:16 | 15 à 30 s |
+| Story Instagram | 1080 x 1920 | 9:16 | 5 à 15 s |
+| Post Instagram portrait | 1080 x 1350 | 4:5 | |
+| Post Instagram carré | 1080 x 1080 | 1:1 | |
+| Vidéo TikTok | 1080 x 1920 | 9:16 | 11 à 34 s |
+| Reel Facebook | 1080 x 1920 | 9:16 | 15 à 30 s |
+| Post Facebook | 1080 x 1350 ou 1080 x 1080 | 4:5 ou 1:1 | |
+| Carrousel LinkedIn | 1080 x 1350 ou 1080 x 1080 | 4:5 ou 1:1 | |
+| YouTube Shorts | 1080 x 1920 | 9:16 | 15 à 30 s |
+
+Le détail par plateforme, avec les durées maximales, est plus bas.
+
 ## La révolution des formats courts : le règne de la vidéo verticale
 
 L'une des tendances les plus marquantes de 2026 est la domination écrasante des vidéos courtes verticales. Le format 9:16, c'est-à-dire 1080 pixels de largeur par 1920 pixels de hauteur, s'est imposé comme le standard universel sur l'ensemble des plateformes. Cette hégémonie du vertical n'est pas anodine : elle répond aux habitudes de consommation mobile des utilisateurs qui tiennent leur smartphone verticalement dans 90 % des cas.

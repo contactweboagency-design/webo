@@ -16,6 +16,8 @@ export interface Projet {
   slug: string;
   numero: string;
   titre: string;
+  /** Sujet du projet en quelques mots (requête visée), affiché en petit dans le H1. */
+  titreCle?: string;
   client: string;
   presta: string;
   categories: Categorie[];
