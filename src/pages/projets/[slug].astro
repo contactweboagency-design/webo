@@ -52,7 +52,7 @@ const jsonld = [
   <article>
     <header class="wrap page-tete">
       <nav class="fil" aria-label="Fil d'Ariane"><a href="/projets">Projets</a><span aria-hidden="true">/</span><span>{p.titre}</span></nav>
-      <h1 class="disp">{p.titre}</h1>
+      <h1 class="disp">{p.titreCle && <><span class="h1-cle">{p.titreCle}</span>{' '}</>}{p.titre}</h1>
       <p class="chapo">{p.description}</p>
       <dl class="infos">
         <div><dt>Client</dt><dd>{p.client}</dd></div>

@@ -5,8 +5,9 @@
   "nomCourt": "Emailing",
   "seoTitle": "Campagne emailing pour TPE : prix et méthode | Webo",
   "description": "Campagne emailing clé en main pour TPE et indépendants : stratégie, rédaction, design, envoi et analyse des résultats pour relancer et fidéliser vos clients.",
+  "titreCle": "Campagne emailing pour TPE et indépendants",
   "titre": "Votre fichier clients, enfin utile.",
-  "chapo": "Anciens clients, prospects, inscrits à la newsletter : des emails courts et clairs qui ramènent des rendez-vous, des ventes et des réservations.",
+  "chapo": "Anciens clients, prospects, inscrits à la newsletter : une campagne emailing courte et claire peut ramener des rendez-vous, des ventes et des réservations. Je m'occupe du texte, du design et de l'envoi.",
   "pourQui": "Entreprises et indépendants qui ont une base de contacts mais n'en font rien, ou presque.",
   "piliers": [
     {
@@ -20,6 +21,20 @@
     {
       "titre": "Envoi et analyse",
       "texte": "Programmation, puis ouvertures, clics, désabonnements et conversions pour améliorer le prochain envoi."
+    }
+  ],
+  "contenu": [
+    {
+      "titre": "À quoi sert une campagne emailing ?",
+      "texte": "Un email arrive directement chez quelqu'un qui vous connaît déjà. C'est donc un bon moyen de relancer un ancien client, d'annoncer une nouveauté ou de remplir une période creuse.\n\nPour un camping, c'est l'ouverture des réservations. Pour un thérapeute, un atelier à venir. Pour un commerce, une offre de saison. Une campagne, une idée, un bouton."
+    },
+    {
+      "titre": "Comment je prépare une campagne emailing",
+      "texte": "Je commence par votre liste : contacts en double, adresses qui ne marchent plus, personnes qui n'ont pas donné leur accord. Une liste propre aide vos emails à arriver en boîte de réception.\n\nJ'écris ensuite l'objet, le texte et le bouton, je mets en page dans vos couleurs, je teste sur mobile et je programme l'envoi. Vous validez tout avant que ça parte. Je travaille avec Brevo, Mailchimp ou l'outil que vous avez déjà."
+    },
+    {
+      "titre": "Le prix d'une campagne emailing",
+      "texte": "Une campagne ponctuelle démarre à **150 € HT**, rédaction, design, envoi et bilan compris. Le suivi mensuel est à **190 € HT par mois** pour deux envois.\n\nL'emailing marche encore mieux quand le reste suit : un [site internet](/site-wordpress) clair pour accueillir les clics et des [réseaux sociaux](/agence-social-media-a-strasbourg) vivants."
     }
   ],
   "etapes": [

@@ -3,6 +3,7 @@
   "slug": "groupe-cam",
   "numero": "07",
   "titre": "Groupe CAM",
+  "titreCle": "Reportage photo de conférence d'entreprise",
   "client": "Groupe CAM, BTP",
   "presta": "Reportage photo événementiel",
   "categories": [
@@ -14,6 +15,7 @@
   "sansPage": false,
   "image": "src/assets/projets/Cam btp couverture webo site prestation photo.jpg",
   "alt": "Intervenant au micro lors d’une conférence du Groupe CAM",
+  "seoTitle": "Groupe CAM : reportage photo de conférence d'entreprise",
   "description": "Reportage photo de la conférence du Groupe CAM, entreprise du BTP : intervenants, table ronde et public.",
   "chiffre": {},
   "contexte": [

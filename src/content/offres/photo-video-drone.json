@@ -3,10 +3,11 @@
   "slug": "photo-video-drone",
   "pole": "Photo, vidéo, drone",
   "nomCourt": "Photo, vidéo, drone",
-  "seoTitle": "Vidéaste, photographe et drone à Strasbourg | Webo",
-  "description": "Vidéaste, photographe et pilote de drone à Strasbourg : des images pour votre site, vos réseaux et votre promotion (campings, hébergements, entreprises).",
+  "seoTitle": "Photographe professionnel à Strasbourg, vidéo et drone | Webo",
+  "description": "Photographe professionnel à Strasbourg pour les entreprises, hôtels, campings et événements. Photo, vidéo et drone, dès 90 € HT la séance.",
+  "titreCle": "Photographe professionnel à Strasbourg",
   "titre": "Les images qui font vivre votre com.",
-  "chapo": "Photos, vidéos et vues drone pensées dès la prise de vue pour votre site, vos réseaux et votre fiche Google. Basé à Strasbourg, je me déplace partout en France.",
+  "chapo": "Photographe à Strasbourg, je travaille pour les professionnels : entreprises, hôtels, restaurants, campings, événements. Photos, vidéos et vues drone sont pensées dès la prise de vue pour votre site, vos réseaux et votre fiche Google.",
   "pourQui": "PME, indépendants, thérapeutes, restaurants, campings, hébergements et événements qui veulent des visuels qui leur ressemblent.",
   "piliers": [
     {
@@ -20,6 +21,24 @@
     {
       "titre": "Livrer prêt à l’emploi",
       "texte": "Sélection, retouche, et fichiers en deux versions : haute définition et légère pour le web."
+    }
+  ],
+  "contenu": [
+    {
+      "titre": "Un photographe à Strasbourg pour les entreprises",
+      "texte": "Portrait d'équipe, photos de vos locaux, de vos produits, reportage pendant une conférence ou un gala : je viens chez vous avec un matériel léger, et je m'adapte à votre activité.\n\nÀ Strasbourg, j'ai photographié le [gala des 40 ans du Rotary Club Strasbourg Kléber](/projets/rotary-strasbourg-kleber) et je couvre les temps forts de l'[ISCOM Strasbourg](/projets/iscom-strasbourg)."
+    },
+    {
+      "titre": "Photos d'hôtel, de restaurant et de camping",
+      "texte": "Un vacancier choisit d'abord avec les yeux. Je photographie les chambres, les plats, les extérieurs et les gens qui font vivre le lieu, à l'heure où la lumière est la plus belle.\n\nEn Alsace, j'ai photographié l'[Auberge Obersolberg](/projets/auberge-obersolberg), dans la vallée de Munster : plus de 130 photos retouchées pour son site et les plateformes de réservation. Pour le [camping d'Audinac](/projets/camping-audinac), les images servent sur le site, les réseaux et les newsletters."
+    },
+    {
+      "titre": "Vidéaste et pilote de drone, dans la même séance",
+      "texte": "Je filme aussi : interviews, présentation d'un lieu, aftermovie, reels verticaux. Pour la [CPTS Erstein](/projets/cpts-erstein), onze soignants ont témoigné devant la caméra, directement dans leur cabinet.\n\nLe drone complète la séance quand il faut montrer un cadre, un toit ou un terrain. Une seule venue suffit souvent pour repartir avec les photos, la vidéo et les vues aériennes."
+    },
+    {
+      "titre": "Des photos prêtes pour votre site et pour Google",
+      "texte": "Vous recevez deux versions de chaque image : une haute définition pour l'impression, une légère pour le web. Une photo trop lourde ralentit un site, et un site lent perd des visiteurs.\n\nJe peux aussi m'occuper de la suite : votre [site internet](/site-wordpress), votre fiche Google ou la [gestion de vos réseaux](/agence-social-media-a-strasbourg)."
     }
   ],
   "etapes": [
@@ -36,12 +55,21 @@
   ],
   "projets": [
     "camping-audinac",
+    "auberge-obersolberg",
     "odonata",
     "cpts-erstein",
     "rotary-strasbourg-kleber",
     "iscom-strasbourg"
   ],
   "faq": [
+    {
+      "q": "Combien coûte un photographe professionnel à Strasbourg ?",
+      "r": "Chez Webo, de 90 à 120 € HT pour une heure (portrait ou produit), de 350 à 450 € HT la demi-journée et de 600 à 800 € HT la journée, retouche comprise."
+    },
+    {
+      "q": "Vous faites les mariages et les photos de famille ?",
+      "r": "Ce n'est pas mon métier : je travaille pour les entreprises, les lieux, les associations et les événements. Pour un mariage ou une grossesse, un photographe spécialisé vous conviendra mieux."
+    },
     {
       "q": "Le drone, c’est autorisé partout ?",
       "r": "Non, certaines zones sont réglementées. Je vérifie avant chaque vol et fais les démarches si besoin."

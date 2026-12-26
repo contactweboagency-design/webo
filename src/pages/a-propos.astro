@@ -34,7 +34,7 @@ const jsonld = {
   jsonld={jsonld}
 >
   <section class="wrap page-tete">
-    <h1 class="disp" set:html={md(t.titre)} />
+    <h1 class="disp">{t.titreCle && <><span class="h1-cle">{t.titreCle}</span>{' '}</>}<Fragment set:html={md(t.titre)} /></h1>
     <p class="chapo" set:html={md(t.chapo)} />
   </section>
 

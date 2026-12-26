@@ -1,16 +1,14 @@
 ---
-title: >-
-  ChatGPT et la recherche : comment être visible sur cette nouvelle porte
-  d'entrée
+title: "Référencement IA : comment être cité par ChatGPT"
 seoTitle: "Référencement IA : comment être cité par ChatGPT en 2026"
 description: >-
-  ChatGPT s'appuie sur Bing pour trouver ses sources. Indexation, technique,
-  contenu, E-E-A-T : les étapes pour être cité par les IA génératives.
+  Référencement IA : ChatGPT s'appuie sur Bing pour ses sources. Indexation, technique,
+  contenu, E-E-A-T : les étapes pour être cité.
 date: 2026-01-15
 categorie: IA
 image: src/assets/journal/06 · ChatGPT et la recherche.jpg
 offre: services-audit-seo
-ancreOffre: Référencement SEO et IA à Strasbourg
+ancreOffre: "Agence SEO à Strasbourg : référencement Google et IA"
 lireAussi:
   - seo-local-2026-comment-dominer-google-maps-dans-votre-region
   - difference-entre-seo-et-sea-tout-comprendre-pour-faire-le-bon-choix

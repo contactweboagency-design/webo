@@ -9,8 +9,10 @@ const [p1, p2, p3] = h.photos ?? [];
 ---
 <section class="hero wrap" aria-labelledby="hero-titre">
   <div class="texte">
-    <p class="eyebrow kicker"><span class="point" aria-hidden="true"></span>{h.surtitre}</p>
-    <h1 id="hero-titre" class="disp titre" set:html={md(h.titre)} />
+    <h1 id="hero-titre" class="disp titre">
+      {h.surtitre && <span class="h1-cle kicker"><span class="point" aria-hidden="true"></span>{h.surtitre}</span>}{' '}
+      <Fragment set:html={md(h.titre)} />
+    </h1>
     <p class="chapo" set:html={md(h.chapo)} />
     <div class="actions">
       <a class="btn btn--sig" href={CONTACT_URL}>{h.bouton} <span aria-hidden="true">→</span></a>
@@ -44,7 +46,7 @@ const [p1, p2, p3] = h.photos ?? [];
     display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     gap: 48px; align-items: center; padding-top: clamp(24px, 4vw, 56px); padding-bottom: 96px;
   }
-  .kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 24px; }
+  .kicker { display: flex; align-items: center; gap: 12px; }
   .point { width: 10px; height: 10px; border-radius: 50%; background: #2FBF5B; box-shadow: 0 0 0 4px rgba(47,191,91,.18); }
   .titre { margin: 0; font-size: clamp(56px, 7.6vw, 132px); line-height: 0.96; }
   .titre :global(mark) {
