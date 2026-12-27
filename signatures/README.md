@@ -7,6 +7,7 @@ Signatures en HTML pour Webo et ses clients, à l'adresse `signatures.weboagency
 - **Images** : photo (zoom, cadrage, forme, contour), logo (seul ou en médaillon, avec ou sans fond), grande photo, bannière en image ou en texte.
 - **Aperçu** : mode sombre, téléphone, images bloquées, et compte des caractères (Gmail en accepte 10 000).
 - **Installation** : bouton « Copier la signature », ou page `/s/<id>` à envoyer au client, avec les étapes pour Gmail, Outlook, Apple Mail, iPhone et Thunderbird.
+- **Fichier** : exporter une signature avec ses images, puis l'importer, pour la sauvegarder ou la transmettre sans passer par ce dépôt public.
 
 | Brique | Rôle |
 | --- | --- |

@@ -42,7 +42,7 @@ export function tracer(x, forme, l, h, marge = 0) {
   else x.roundRect(a, a, w, v, forme === 'arrondi' ? Math.min(l, h) * 0.14 : 0);
 }
 
-// Rogne les bords transparents d'un logo, pour que sa taille affichée soit la vraie.
+// Rogne les bords transparents ou unis d'un logo, pour que sa taille affichée soit la vraie.
 const rognes = new Map();
 async function rogner(src) {
   if (rognes.has(src)) return rognes.get(src);
@@ -52,8 +52,13 @@ async function rogner(src) {
   x.drawImage(img, 0, 0, c.width, c.height);
   const d = x.getImageData(0, 0, c.width, c.height).data;
   let g = c.width, h = c.height, dr = -1, b = -1;
+  // Fond uni : même couleur opaque dans les quatre coins.
+  const pixel = (i) => [0, 1, 2, 3].map((k) => d[i * 4 + k]), ecartAu = (a, i) => Math.abs(a[0] - d[i * 4]) + Math.abs(a[1] - d[i * 4 + 1]) + Math.abs(a[2] - d[i * 4 + 2]);
+  const coins = [0, c.width - 1, c.width * (c.height - 1), c.width * c.height - 1], bord = pixel(0);
+  const uni = coins.every((i) => d[i * 4 + 3] > 250 && ecartAu(bord, i) < 24);
   for (let j = 0; j < c.height; j++) for (let i = 0; i < c.width; i++) {
-    if (d[(j * c.width + i) * 4 + 3] > 12) { g = Math.min(g, i); dr = Math.max(dr, i); h = Math.min(h, j); b = Math.max(b, j); }
+    const n = j * c.width + i;
+    if (d[n * 4 + 3] > 12 && !(uni && ecartAu(bord, n) < 40)) { g = Math.min(g, i); dr = Math.max(dr, i); h = Math.min(h, j); b = Math.max(b, j); }
   }
   const r = dr < 0 ? { c, x: 0, y: 0, l: c.width, h: c.height } : { c, x: g, y: h, l: dr - g + 1, h: b - h + 1 };
   rognes.set(src, r);
@@ -74,7 +79,7 @@ async function photo(c, m) {
     x.beginPath(); x.arc(cx, cy, d / 2 - 1, 0, Math.PI * 2);
     x.fillStyle = c.logo.fond || '#FFFFFF'; x.fill();
     x.lineWidth = 2; x.strokeStyle = c.photo.anneau || c.couleurs.accent; x.stroke();
-    const g = await rogner(c.logo.src), e = Math.min(d * 0.66 / g.l, d * 0.56 / g.h);
+    const g = await rogner(c.logo.src), e = d * 0.8 / Math.hypot(g.l, g.h);
     x.drawImage(g.c, g.x, g.y, g.l, g.h, cx - g.l * e / 2, cy - g.h * e / 2, g.l * e, g.h * e);
   }
   return { blob: await exporter(cv, forme === 'carre' && !(medaillon && c.photo.medaillon && c.logo.src) ? 'image/jpeg' : 'image/png'), l, h };
