@@ -1,0 +1,10 @@
+.page { max-width: 760px; margin: 0 auto; padding: clamp(32px, 7vw, 72px) var(--gutter) 90px; }
+.page h1 { margin: 0; font-size: clamp(48px, 9vw, 84px); }
+.page h2 { margin: 56px 0 16px; font-size: 36px; }
+.intro { font-size: 18px; margin: 16px 0 28px; }
+.feuille { background: #fff; padding: clamp(18px, 4vw, 36px); margin-bottom: 18px; overflow-x: auto; line-height: normal; }
+.guides { border-top: 2px solid var(--encre); margin-bottom: 24px; }
+.guides details { border-bottom: 1px solid #CFC6B7; }
+.guides summary { cursor: pointer; padding: 15px 0; font-weight: 600; font-size: 17px; }
+.guides ol { margin: 0; padding: 0 0 20px 22px; display: grid; gap: 7px; }
+.guides code { background: var(--papier-2); padding: 2px 5px; overflow-wrap: anywhere; }

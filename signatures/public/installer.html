@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Signature mail de <!--NOM--></title>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/installer.css">
+</head>
+<body>
+<main class="page">
+  <h1 class="disp">Installer la signature</h1>
+  <p class="intro">Copiez-la, puis collez-la dans les réglages de votre messagerie. Comptez deux minutes.</p>
+  <div class="feuille"><div id="signature"><!--SIGNATURE--></div></div>
+  <div class="actions">
+    <button class="btn btn--sig" id="copier" type="button">Copier la signature</button>
+    <button class="btn btn--ghost" id="code" type="button">Copier le code HTML</button>
+    <button class="btn btn--ghost" id="fichier" type="button">Télécharger en .htm</button>
+  </div>
+  <h2 class="disp">Où la coller</h2>
+  <div class="guides">
+    <details name="guide" open><summary>Gmail</summary><ol>
+      <li>Sur ordinateur, ouvrez la roue dentée puis « Voir tous les paramètres ».</li>
+      <li>Dans « Signature », cliquez sur « Créer », donnez un nom, puis collez dans le cadre.</li>
+      <li>Choisissez cette signature pour les nouveaux messages et pour les réponses.</li>
+      <li>Tout en bas de la page, cliquez sur « Enregistrer les modifications ».</li></ol></details>
+    <details name="guide"><summary>Outlook, nouvelle version et version web</summary><ol>
+      <li>Ouvrez les paramètres, puis « Comptes » et « Signatures ».</li>
+      <li>Ajoutez une signature, donnez-lui un nom et collez dans le cadre.</li>
+      <li>Choisissez-la pour les nouveaux messages et les réponses, puis enregistrez.</li></ol></details>
+    <details name="guide"><summary>Outlook classique sur Windows</summary><ol>
+      <li>Ouvrez « Fichier », « Options », « Courrier », puis « Signatures ».</li>
+      <li>Cliquez sur « Nouveau », donnez un nom et collez avec Ctrl + V.</li>
+      <li>Choisissez la signature par défaut à droite, puis validez.</li>
+      <li>Si la mise en page bouge, téléchargez plutôt le fichier .htm et placez-le dans le dossier <code>%APPDATA%\Microsoft\Signatures</code>. Il apparaît ensuite dans la liste.</li></ol></details>
+    <details name="guide"><summary>Apple Mail sur Mac</summary><ol>
+      <li>Dans Mail, ouvrez « Réglages » puis « Signatures ».</li>
+      <li>Choisissez le compte et cliquez sur « + ».</li>
+      <li>Décochez « Toujours utiliser ma police par défaut », sinon les couleurs et les polices disparaissent.</li>
+      <li>Effacez le texte proposé et collez avec Cmd + V. Les images peuvent sembler vides ici : elles s'affichent dans un nouveau message.</li></ol></details>
+    <details name="guide"><summary>iPhone et iPad</summary><ol>
+      <li>Ouvrez cette page sur l'iPhone et touchez « Copier la signature ».</li>
+      <li>Dans Réglages, ouvrez « Apps », « Mail », puis « Signature ».</li>
+      <li>Effacez le texte, laissez le doigt appuyé et touchez « Coller ».</li>
+      <li>Si la mise en forme change au collage, secouez l'iPhone et touchez « Annuler » une seule fois.</li></ol></details>
+    <details name="guide"><summary>Thunderbird et autres messageries</summary><ol>
+      <li>Touchez « Copier le code HTML ».</li>
+      <li>Dans Thunderbird, ouvrez « Paramètres des comptes », cochez « Utiliser le HTML » sous la zone de signature et collez le code.</li>
+      <li>Ailleurs, cherchez une option « HTML » ou « code source » dans les réglages de la signature. Sans elle, utilisez « Copier la signature ».</li></ol></details>
+  </div>
+  <p class="muted">Envoyez-vous ensuite un mail de test, à ouvrir sur ordinateur et sur téléphone.</p>
+</main>
+<template id="texte"><!--TEXTE--></template>
+<script src="/installer.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+ADMIN_USER=luc
+ADMIN_PASSWORD=test1234
+SESSION_SECRET=dev-secret-local
+SITE_URL=http://localhost:8787

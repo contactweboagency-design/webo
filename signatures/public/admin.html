@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Signatures mail · Webo</title>
+<link rel="icon" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<main class="ecran" id="vueLogin" hidden>
+  <form class="carte" id="formLogin">
+    <span class="signature"><span class="logo" role="img" aria-label="Webo"><i></i><b></b></span></span>
+    <h1 class="disp">Signatures mail</h1>
+    <div class="champ"><label for="lId">Identifiant</label><input id="lId" name="identifiant" autocomplete="username" required></div>
+    <div class="champ"><label for="lMdp">Mot de passe</label><input id="lMdp" name="mot_de_passe" type="password" autocomplete="current-password" required></div>
+    <p class="erreur" id="loginErreur" role="alert" hidden></p>
+    <button class="btn btn--sig" type="submit">Se connecter</button>
+  </form>
+</main>
+
+<div id="vueApp" hidden>
+  <header class="tete">
+    <a class="signature" href="#" aria-label="Toutes les signatures"><span class="logo" aria-hidden="true"><i></i><b></b></span></a>
+    <button class="btn btn--petit" id="btnLogout" type="button">Déconnexion</button>
+  </header>
+
+  <main class="wrap" id="vueListe" hidden>
+    <div class="titre-ligne">
+      <h1 class="disp">Signatures mail</h1>
+      <button class="btn btn--sig" id="btnNouvelle" type="button">+ Nouvelle signature</button>
+    </div>
+    <div class="liste" id="liste"></div>
+  </main>
+
+  <main class="wrap" id="vueSignature" hidden>
+    <a class="retour" href="#">← Toutes les signatures</a>
+    <div class="titre-ligne">
+      <h1 class="disp" id="sTitre"></h1>
+      <div class="actions">
+        <button class="btn btn--ghost" id="btnEnregistrer" type="button">Enregistrer</button>
+        <button class="btn btn--sig" id="btnCopier" type="button">Copier la signature</button>
+      </div>
+    </div>
+    <div class="editeur">
+      <div class="reglages" id="reglages">
+        <div class="onglets" role="tablist" aria-label="Réglages">
+          <button role="tab" id="tab-modele" aria-controls="o-modele" type="button">Modèle</button>
+          <button role="tab" id="tab-textes" aria-controls="o-textes" type="button">Textes</button>
+          <button role="tab" id="tab-images" aria-controls="o-images" type="button">Photo et logo</button>
+          <button role="tab" id="tab-style" aria-controls="o-style" type="button">Couleurs</button>
+          <button role="tab" id="tab-plus" aria-controls="o-plus" type="button">Bouton et bannière</button>
+        </div>
+
+        <section id="o-modele" role="tabpanel" aria-labelledby="tab-modele">
+          <div class="modeles" id="modeles"></div>
+        </section>
+
+        <section id="o-textes" role="tabpanel" aria-labelledby="tab-textes" hidden>
+          <div class="grille2">
+            <div class="champ"><label for="f1">Nom</label><input id="f1" data-k="nom" maxlength="80"></div>
+            <div class="champ"><label for="f2">Fonction</label><input id="f2" data-k="fonction" maxlength="100"></div>
+            <div class="champ"><label for="f3">Entreprise</label><input id="f3" data-k="entreprise" maxlength="80"></div>
+            <div class="champ"><label for="f4">Téléphone</label><input id="f4" data-k="telephone" maxlength="40" inputmode="tel"></div>
+            <div class="champ"><label for="f5">Email</label><input id="f5" data-k="email" maxlength="120" inputmode="email"></div>
+            <div class="champ"><label for="f6">Site web</label><input id="f6" data-k="site" maxlength="200" inputmode="url"></div>
+          </div>
+          <div class="champ"><label for="f7">Adresse</label><input id="f7" data-k="adresse" maxlength="160"></div>
+          <div class="champ"><label for="f8">Petite mention en bas (horaires, confidentialité, RCS)</label><textarea id="f8" data-k="mention" rows="2" maxlength="400"></textarea></div>
+          <h2>Réseaux sociaux</h2>
+          <div id="reseaux"></div>
+          <div class="grille2">
+            <div class="champ"><label for="ajoutReseau">Ajouter un réseau</label><select id="ajoutReseau"></select></div>
+            <div class="champ"><label for="f9">Style des icônes</label><select id="f9" data-k="icones"></select></div>
+          </div>
+          <h2>Rangement</h2>
+          <div class="grille2">
+            <div class="champ"><label for="f10">Titre de la signature</label><input id="f10" data-k="titre" maxlength="80"></div>
+            <div class="champ"><label for="f11">Type de client</label><input id="f11" data-k="cible" maxlength="60" list="cibles"></div>
+          </div>
+          <div class="actions"><button class="btn btn--danger" id="btnSupprimer" type="button">Supprimer la signature</button></div>
+        </section>
+
+        <section id="o-images" role="tabpanel" aria-labelledby="tab-images" hidden>
+          <h2>Photo</h2>
+          <div data-image="photo"></div>
+          <div class="grille2">
+            <div class="champ" data-si="forme"><label for="f12">Forme</label><select id="f12" data-k="photo.forme"></select></div>
+            <div class="champ" data-si="forme"><span class="etiquette">Contour</span><div data-couleur="photo.anneau"></div></div>
+          </div>
+          <label class="case" data-si="medaillon"><input type="checkbox" data-k="photo.medaillon"> Logo en médaillon sur la photo</label>
+          <h2>Logo de l'entreprise</h2>
+          <div data-image="logo"></div>
+          <div class="champ"><span class="etiquette">Fond derrière le logo</span><div data-couleur="logo.fond"></div></div>
+          <p class="muted">Un fond garde un logo foncé lisible dans les messageries en mode sombre.</p>
+          <div data-si="panorama">
+            <h2>Grande photo du haut</h2>
+            <div data-image="panorama"></div>
+          </div>
+        </section>
+
+        <section id="o-style" role="tabpanel" aria-labelledby="tab-style" hidden>
+          <div class="palettes" id="palettes"></div>
+          <div class="couleurs">
+            <label><input type="color" data-k="couleurs.accent"> Principale</label>
+            <label><input type="color" data-k="couleurs.fond"> Fond secondaire</label>
+            <label><input type="color" data-k="couleurs.texte"> Texte</label>
+          </div>
+          <div class="champ"><label for="f13">Police</label><select id="f13" data-k="police"></select></div>
+          <p class="muted">Les messageries n'affichent que les polices déjà installées chez le destinataire.</p>
+        </section>
+
+        <section id="o-plus" role="tabpanel" aria-labelledby="tab-plus" hidden>
+          <h2>Bouton</h2>
+          <div class="grille2">
+            <div class="champ"><label for="f14">Texte du bouton</label><input id="f14" data-k="bouton.texte" maxlength="60" placeholder="Parlons de votre projet"></div>
+            <div class="champ"><label for="f15">Lien du bouton</label><input id="f15" data-k="bouton.url" maxlength="600" inputmode="url"></div>
+          </div>
+          <h2>Bannière sous la signature</h2>
+          <div class="champ"><label for="f16">Type de bannière</label><select id="f16" data-k="banniere.type"><option value="aucune">Aucune</option><option value="texte">Texte sur fond de couleur</option><option value="image">Image</option></select></div>
+          <div data-si="banniereImage" data-image="banniere"></div>
+          <div class="grille2" data-si="banniere">
+            <div class="champ"><label for="f17" id="etqTitre">Titre</label><input id="f17" data-k="banniere.titre" maxlength="60"></div>
+            <div class="champ" data-si="banniereTexte"><label for="f18">Deuxième ligne</label><input id="f18" data-k="banniere.sous" maxlength="90"></div>
+            <div class="champ"><label for="f19">Lien de la bannière</label><input id="f19" data-k="banniere.url" maxlength="600" inputmode="url"></div>
+            <div class="couleurs" data-si="banniereTexte"><label><input type="color" data-k="banniere.couleur"> Fond</label></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="apercu">
+        <div class="vues" role="group" aria-label="Aperçu">
+          <button type="button" data-vue="sombre" aria-pressed="false">Mode sombre</button>
+          <button type="button" data-vue="mobile" aria-pressed="false">Téléphone</button>
+          <button type="button" data-vue="bloquees" aria-pressed="false">Images bloquées</button>
+        </div>
+        <div class="mail" id="mail">
+          <p>Bonjour,</p><p>Merci pour votre message, je reviens vers vous demain avec une proposition.</p><p>Bonne journée,</p>
+          <div id="rendu"></div>
+        </div>
+        <p class="poids" id="poids" role="status"></p>
+        <div class="actions">
+          <a class="btn btn--ghost btn--petit" id="lienInstaller" target="_blank" rel="noopener">Page d'installation</a>
+          <button class="btn btn--ghost btn--petit" id="btnLien" type="button">Copier le lien pour le client</button>
+          <button class="btn btn--ghost btn--petit" id="btnCode" type="button">Copier le code HTML</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<datalist id="cibles"></datalist>
+<div class="modale" id="mNouvelle" role="dialog" aria-modal="true" aria-labelledby="mTitre" hidden>
+  <form class="carte" id="formNouvelle">
+    <h2 class="disp" id="mTitre">Nouvelle signature</h2>
+    <div class="champ"><label for="nTitre">Titre</label><input id="nTitre" name="titre" required maxlength="80" placeholder="Camping des Pins, accueil"></div>
+    <div class="champ"><label for="nCible">Type de client</label><input id="nCible" name="cible" maxlength="60" list="cibles" placeholder="Camping"></div>
+    <div class="champ"><label for="nDepuis">Partir de</label><select id="nDepuis" name="depuis"></select></div>
+    <p class="erreur" id="nErreur" role="alert" hidden></p>
+    <div class="actions"><button class="btn btn--sig" type="submit">Créer</button><button class="btn" type="button" id="btnAnnuler">Annuler</button></div>
+  </form>
+</div>
+<script src="/admin.js" type="module"></script>
+</body>
+</html>
