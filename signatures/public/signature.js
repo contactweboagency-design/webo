@@ -37,6 +37,8 @@ const ENCRE = '#141210', BLANC = '#FFFFFF';
 export const echapper = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const texte = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+/** Comme texte(), en gardant les retours à la ligne. */
+const lignesDe = (v, max) => String(v ?? '').split('\n').map((l) => texte(l, max)).filter(Boolean).join('\n').slice(0, max);
 const couleur = (v, defaut) => (/^#[0-9a-f]{6}$/i.test(v || '') ? v.toUpperCase() : defaut);
 const image = (v) => (/^\/(i|img)\/[a-z0-9/_-]+\.(png|jpe?g)$/i.test(v || '') ? v : '');
 const parmi = (v, table, defaut) => (Object.hasOwn(table, v ?? '') ? v : defaut);
@@ -73,7 +75,8 @@ export function normaliser(c = {}) {
   return {
     titre: texte(c.titre, 80), cible: texte(c.cible, 60), modele: parmi(c.modele, MODELES, 'origine'),
     nom: texte(c.nom, 80), fonction: texte(c.fonction, 100), entreprise: texte(c.entreprise, 80),
-    telephone: texte(c.telephone, 40), email: texte(c.email, 120), site: texte(c.site, 200), adresse: texte(c.adresse, 160), mention: texte(c.mention, 400),
+    telephone: texte(c.telephone, 40), portable: texte(c.portable, 40), email: texte(c.email, 120), site: texte(c.site, 200), adresse: lignesDe(c.adresse, 160),
+    slogan: texte(c.slogan, 120), mention: texte(c.mention, 400), fonctionGras: c.fonctionGras === true,
     police: parmi(c.police, POLICES, 'arial'), icones: parmi(c.icones, ICONES, 'marque'),
     couleurs: { accent: couleur(k.accent, '#FF4B23'), fond: couleur(k.fond, '#F4EFE6'), texte: couleur(k.texte, ENCRE) },
     photo: { ...cadrage(p), forme: parmi(p.forme, FORMES, ''), anneau: couleur(p.anneau, ''), medaillon: p.medaillon !== false },
@@ -131,7 +134,12 @@ export function rendre(c, { base = '', sombre = false } = {}) {
   const site = adresse(c.site), siteTexte = e(sansProtocole(c.site));
   const photo = m.photo && r.photo ? img(r.photo, c.nom) : '';
   const logo = m.logo && r.logo ? img(r.logo, c.entreprise || 'Logo', site, t(16, 20, encre, 'font-weight:bold;')) : '';
-  const tel = (coul) => c.telephone && lien(lienTelephone(c.telephone), e(c.telephone), coul, 'white-space:nowrap;');
+  const numero = (n, coul) => n && lien(lienTelephone(n), e(n), coul, 'white-space:nowrap;');
+  const tel = (coul) => numero(c.telephone, coul);
+  const portable = (coul) => numero(c.portable, coul);
+  /** Nomme les coordonnées seulement s'il faut distinguer deux numéros. */
+  const nomme = (nom, valeur) => (valeur && c.telephone && c.portable ? `${nom} : ${valeur}` : valeur);
+  const adressePostale = e(c.adresse).replace(/\n/g, '<br>');
   const mail = (coul) => c.email && lien(adresse(c.email), e(c.email), coul);
   const web = (coul, plus = '') => c.site && lien(site, siteTexte, coul, plus);
   const lignes = (...l) => l.filter(Boolean).join('<br>');
@@ -151,18 +159,25 @@ export function rendre(c, { base = '', sombre = false } = {}) {
 
   const modeles = {
     origine() {
+      const fonction = c.fonctionGras ? s(e(c.fonction), 14, encre, 'font-weight:bold;') : e(c.fonction);
+      const contacts = lignes(nomme('Tél', tel(encre)), nomme('Portable', portable(encre)), nomme('Mail', mail(encre)), web(accentTexte(accent, papier), 'text-decoration:underline;'));
+      const slogan = c.slogan && td(s(e(c.slogan), 15, accentTexte(accent, papier), 'font-weight:bold;'), `padding-top:10px;text-align:center;${t(15, 20, accentTexte(accent, papier))}`, `align="center" width="${m.photo.l}"`);
+      const gauche = photo && slogan ? table(tr(td(photo)) + tr(slogan), `width="${m.photo.l}"`, `width:${m.photo.l}px;`) : photo;
+      const haut = c.adresse || slogan ? 'top' : 'middle';
       return table(tr(
-        photo && td(photo, 'vertical-align:middle;', 'valign="middle"'), photo && espace(28),
+        gauche && td(gauche, `vertical-align:${haut};`, `valign="${haut}"`), gauche && espace(28),
         td(table(pile([
-          [lignes(s(e(c.nom), 16, encre, 'font-weight:bold;'), e(c.fonction), e(c.entreprise)), 0, t(15, 26)],
-          [lignes(tel(encre), mail(encre), web(accentTexte(accent, papier), 'text-decoration:underline;'), e(c.adresse)), 0, t(15, 26)],
+          [lignes(s(e(c.nom), 16, encre, 'font-weight:bold;'), fonction, e(c.entreprise)), 0, t(15, c.adresse ? 22 : 26)],
+          [adressePostale, 12, t(15, 22)],
+          [contacts, c.adresse ? 12 : 0, t(15, c.adresse ? 22 : 26)],
+          [!photo && c.slogan && s(e(c.slogan), 15, accentTexte(accent, papier)), 12, t(15, 20)],
           [icones('left', 12), 14], [bouton(), 16],
-        ])), 'vertical-align:middle;', 'valign="middle"')));
+        ])), `vertical-align:${haut};`, `valign="${haut}"`)));
     },
 
     affiche() {
       const sur = surFond(accent), surBas = surFond(fond);
-      const contacts = [tel(surBas), mail(surBas), web(surBas, 'font-weight:bold;')].filter(Boolean);
+      const contacts = [tel(surBas), portable(surBas), mail(surBas), web(surBas, 'font-weight:bold;')].filter(Boolean);
       const large = photo ? r.photo.l : 0;
       return table(
         tr(photo && td(photo, 'vertical-align:top;', `valign="top" width="${large}"`),
@@ -183,7 +198,7 @@ export function rendre(c, { base = '', sombre = false } = {}) {
         td(table(tr(photo && td(photo, 'vertical-align:middle;', 'valign="middle"'), photo && espace(14), identite)), 'padding-top:14px;vertical-align:middle;', 'valign="middle"'),
         logo ? td(table(tr(td(logo)), 'align="right"'), 'padding:14px 0 0 14px;vertical-align:middle;', 'valign="middle" align="right"') : td(''))
         + tr(td(table(tr(
-          td(suite('&nbsp;&nbsp; ', tel(encre), mail(encre), web(accentTexte(accent, papier), 'font-weight:bold;')), t(13, 20)),
+          td(suite('&nbsp;&nbsp; ', tel(encre), portable(encre), mail(encre), web(accentTexte(accent, papier), 'font-weight:bold;')), t(13, 20)),
           icones() && td(icones('right'), 'padding-left:12px;', 'align="right"')), 'width="100%"', 'width:100%;'),
         'padding-top:14px;', 'colspan="2"'))
         + (bouton() ? tr(td(bouton(), 'padding-top:14px;', 'colspan="2"')) : ''),
@@ -196,8 +211,9 @@ export function rendre(c, { base = '', sombre = false } = {}) {
       return table(pile([
         [centre(photo)],
         [lignes(s(e(c.nom), 24, encre), s(role, 14, doux, 'font-style:italic;')), 14, `text-align:center;${t(14, 26)}`],
+        [c.slogan && s(e(c.slogan), 15, accentTexte(accent, papier)), 8, `text-align:center;${t(15, 21)}`],
         [filet, 12],
-        [lignes(tel(encre), mail(encre), web(encre), e(c.adresse)), 12, `text-align:center;${t(14, 22)}`],
+        [lignes(tel(encre), portable(encre), mail(encre), web(encre), adressePostale), 12, `text-align:center;${t(14, 22)}`],
         [icones('center', 10), 14], [bouton(accent, 'padding:10px 20px;', 'align="center"'), 16], [centre(logo), 16],
       ], 'align="center"'), 'width="300"', 'width:300px;');
     },
@@ -209,7 +225,7 @@ export function rendre(c, { base = '', sombre = false } = {}) {
         logo && td(table(tr(td(logo)), 'align="center"'), `background-color:${fond};width:164px;padding:20px 0;vertical-align:middle;`, `bgcolor="${fond}" width="164" align="center" valign="middle"`),
         td(table(pile([
           [lignes(s(e(c.nom), 19, encre, 'font-weight:bold;'), s(e(c.fonction), 13, doux)), 0, t(14, 23)],
-          [table(rang('Tél.', tel(encre)) + rang('Mail', mail(encre)) + rang('Web', web(accentTexte(accent, papier), 'font-weight:bold;')) + rang('Adresse', e(c.adresse))), 10],
+          [table(rang('Tél.', tel(encre)) + rang('Portable', portable(encre)) + rang('Mail', mail(encre)) + rang('Web', web(accentTexte(accent, papier), 'font-weight:bold;')) + rang('Adresse', adressePostale)), 10],
           [icones(), 12], [bouton(), 14],
         ])), `border:${bord};${logo ? 'border-left:0;' : ''}padding:20px 22px;vertical-align:middle;`, 'valign="middle"')),
       `width="${LARGEUR}"`, `width:${LARGEUR}px;`);
@@ -223,7 +239,7 @@ export function rendre(c, { base = '', sombre = false } = {}) {
         ? table(tr(td(lien(c.bouton.url, e(c.bouton.texte), surFond(accent), 'font-weight:bold;font-size:18px;display:block;'),
           `background-color:${accent};padding:16px 20px;text-align:center;${t(18, 24, surFond(accent), 'font-weight:bold;')}`, `bgcolor="${accent}" align="center"`)), `width="${LARGEUR}"`, `width:${LARGEUR}px;`) : '';
       return table(pile([[table(flanc)], [grand, 16],
-        [table(tr(td(suite('&nbsp;&nbsp; ', tel(encre), mail(encre), web(encre)), t(13, 20)), icones() && td(icones('right'), 'padding-left:12px;', 'align="right"')), `width="${LARGEUR}"`, `width:${LARGEUR}px;`), 14]]));
+        [table(tr(td(suite('&nbsp;&nbsp; ', tel(encre), portable(encre), mail(encre), web(encre)), t(13, 20)), icones() && td(icones('right'), 'padding-left:12px;', 'align="right"')), `width="${LARGEUR}"`, `width:${LARGEUR}px;`), 14]]));
     },
 
     logo() {
@@ -231,7 +247,7 @@ export function rendre(c, { base = '', sombre = false } = {}) {
         logo && td(logo, 'padding-right:20px;vertical-align:middle;', 'valign="middle"'),
         td('', `background-color:${accent};width:3px;font-size:1px;line-height:1px;`, `bgcolor="${accent}" width="3"`), espace(20),
         td(table(pile([
-          [lignes(s(e(c.nom), 16, encre, 'font-weight:bold;'), s(e(c.fonction), 13, doux), suite('&nbsp;&nbsp; ', tel(encre), web(encre)), mail(encre), e(c.adresse)), 0, t(13, 21)],
+          [lignes(s(e(c.nom), 16, encre, 'font-weight:bold;'), s(e(c.fonction), 13, doux), suite('&nbsp;&nbsp; ', tel(encre), portable(encre), web(encre)), mail(encre), adressePostale), 0, t(13, 21)],
           [icones('left', 10), 8], [bouton(accent, 'padding:8px 14px;'), 12],
         ])), 'vertical-align:middle;', 'valign="middle"')));
     },
@@ -239,16 +255,17 @@ export function rendre(c, { base = '', sombre = false } = {}) {
     texte() {
       return table(tr(td(lignes(
         `${s(e(c.nom), 15, encre, 'font-weight:bold;')}${role && s(`, ${role}`, 14, doux)}`,
-        suite('&nbsp;&nbsp; ', tel(encre), mail(encre), web(accentTexte(accent, papier), 'font-weight:bold;')),
+        suite('&nbsp;&nbsp; ', tel(encre), portable(encre), mail(encre), web(accentTexte(accent, papier), 'font-weight:bold;')),
         c.bouton.texte && c.bouton.url && lien(c.bouton.url, e(c.bouton.texte), accentTexte(accent, papier), 'text-decoration:underline;')), t(14, 23))));
     },
   };
 
   const corps = modeles[c.modele]();
   const banniere = c.banniere.type !== 'aucune' && r.banniere ? img(r.banniere, c.banniere.titre || 'Bannière', c.banniere.url, t(16, 22, encre, 'font-weight:bold;')) : '';
+  const slogan = c.slogan && !['origine', 'portrait'].includes(c.modele) && s(e(c.slogan), 14, accentTexte(accent, papier), 'font-weight:bold;');
   const mention = c.mention && s(e(c.mention), 11, doux);
-  if (!banniere && !mention) return corps;
-  return table(pile([[corps], [banniere, 18], [mention, 14, `${t(11, 16, doux)}max-width:${LARGEUR}px;`]]));
+  if (!banniere && !mention && !slogan) return corps;
+  return table(pile([[corps], [slogan, 12, t(14, 20)], [banniere, 18], [mention, 14, `${t(11, 16, doux)}max-width:${LARGEUR}px;`]]));
 }
 
 /** Couleur principale si elle se lit sur le fond, sinon version plus foncée (ou plus claire). */
@@ -261,6 +278,6 @@ export function accentTexte(accent, papier) {
 
 /** Version sans mise en forme, collée là où le HTML n'est pas accepté. */
 export function enTexte(c) {
-  return [c.nom, [c.fonction, c.entreprise].filter(Boolean).join(', '), c.telephone, c.email, c.site, c.adresse,
+  return [c.nom, [c.fonction, c.entreprise].filter(Boolean).join(', '), c.telephone, c.portable, c.email, c.site, c.adresse, c.slogan,
     c.bouton.texte && c.bouton.url && `${c.bouton.texte} : ${c.bouton.url}`, c.mention].filter(Boolean).join('\n');
 }

@@ -4,8 +4,8 @@ import { MODELES, normaliser, rendre, adresse, lienTelephone, contraste, accentT
 
 const r = (l, h) => ({ url: `/i/${'a'.repeat(24)}.png`, l, h });
 const complet = (modele, plus = {}) => normaliser({
-  titre: 'Test', modele, nom: 'Ève <Martin>', fonction: 'Gérante', entreprise: 'Camping & Cie', telephone: '06 12 34 56 78', email: 'eve@exemple.fr',
-  site: 'exemple.fr', adresse: '1 rue du Lac', mention: 'Ouvert d\'avril à octobre', bouton: { texte: 'Réserver', url: 'exemple.fr/r?a=1&b=2' },
+  titre: 'Test', modele, nom: 'Ève <Martin>', fonction: 'Gérante', entreprise: 'Camping & Cie', telephone: '06 12 34 56 78', portable: '07 11 22 33 44', slogan: 'À bientôt', fonctionGras: true, email: 'eve@exemple.fr',
+  site: 'exemple.fr', adresse: '1 rue du Lac\n09200 Lac', mention: 'Ouvert d\'avril à octobre', bouton: { texte: 'Réserver', url: 'exemple.fr/r?a=1&b=2' },
   banniere: { type: 'texte', titre: 'Offre', url: 'exemple.fr' }, reseaux: ['instagram', 'facebook', 'linkedin', 'youtube', 'tiktok', 'whatsapp'].map((type) => ({ type, url: `exemple.fr/${type}` })),
   rendus: { photo: r(100, 100), logo: r(90, 40), panorama: r(480, 150), banniere: r(480, 110), reseaux: Object.fromEntries(['instagram', 'facebook', 'linkedin', 'youtube', 'tiktok', 'whatsapp'].map((k) => [k, r(24, 24)])) },
   ...plus,
@@ -22,6 +22,8 @@ for (const modele of Object.keys(MODELES)) {
     }
     assert.match(html, /Ève &lt;Martin&gt;/);
     assert.match(html, /href="tel:\+33612345678"/);
+    assert.match(html, /href="tel:\+33711223344"/);
+    assert.equal(html.match(/À bientôt/g).length, 1);
     assert.equal(html.match(/<(table|tr|td|a|span)\b/g).length, html.match(/<\/(table|tr|td|a|span)>/g).length);
   });
   test(`${modele} : tient avec un nom seul`, () => {
@@ -52,4 +54,8 @@ test('couleurs lisibles', () => {
   for (const x of ['#C8F04B', '#FF4B23', '#FFFFFF']) assert.ok(contraste(accentTexte(x, '#FFFFFF'), '#FFFFFF') >= 4.5);
   assert.ok(contraste(accentTexte('#2B2BD9', '#1F1F1F'), '#1F1F1F') >= 4.5);
 });
-test('version texte', () => assert.match(enTexte(complet('origine')), /^Ève <Martin>\nGérante, Camping & Cie\n06 12 34 56 78/));
+test('version texte', () => assert.match(enTexte(complet('origine')), /^Ève <Martin>\nGérante, Camping & Cie\n06 12 34 56 78\n07 11 22 33 44/));
+test('origine : les numéros sont nommés seulement quand il y en a deux', () => {
+  assert.match(rendre(complet('origine')), /1 rue du Lac<br>09200 Lac.*Tél : .*Portable : /s);
+  assert.doesNotMatch(rendre(complet('origine', { portable: '' })), /Tél :/);
+});

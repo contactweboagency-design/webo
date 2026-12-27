@@ -2,7 +2,7 @@
 import { MODELES, POLICES, FORMES, ICONES, BANNIERE, PANORAMA, normaliser, rendre, enTexte } from './signature.js';
 import { RESEAUX } from './reseaux.js';
 import { composer, reduire, charger, couvrir, tracer } from './composer.js';
-import { copierSignature, toast } from './copier.js';
+import { copierSignature, telechargerJson, toast } from './copier.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -33,7 +33,7 @@ const essayer = (fn) => async (...a) => { try { return await fn(...a); } catch (
 /** Affiche une signature à l'abri des styles de la page, réduite si elle dépasse. */
 function montrer(el, html, largeur = 0, hauteur = 0) {
   const racine = el.shadowRoot || el.attachShadow({ mode: 'open' });
-  racine.innerHTML = `<div style="all:initial;display:inline-block"><div style="width:max-content;max-width:480px">${html}</div></div>`;
+  racine.innerHTML = `<div style="all:initial;display:inline-block"><div style="width:max-content;max-width:520px">${html}</div></div>`;
   const b = racine.firstChild;
   for (const a of racine.querySelectorAll('a')) a.tabIndex = -1;
   const e = Math.min(1, largeur ? largeur / b.offsetWidth : 1, hauteur ? hauteur / b.offsetHeight : 1);
@@ -97,6 +97,35 @@ $('#formNouvelle').onsubmit = async (e) => {
     $('#mNouvelle').hidden = true; location.hash = id;
   } catch (err) { $('#nErreur').textContent = err.message; $('#nErreur').hidden = false; }
 };
+
+// ---------- Fichier : sauvegarder une signature avec ses images, ou la reprendre ----------
+const ADRESSE_IMAGE = /\/i\/[a-f0-9]{24}\.(?:png|jpg)/g;
+$('#btnExporter').onclick = essayer(async () => {
+  if (sale) await enregistrer();
+  const { titre } = sig.contenu, contenu = JSON.stringify(sig.contenu), images = {};
+  for (const url of new Set(contenu.match(ADRESSE_IMAGE))) {
+    const blob = await (await fetch(url)).blob();
+    images[url] = await new Promise((ok) => { const l = new FileReader(); l.onload = () => ok(l.result); l.readAsDataURL(blob); });
+  }
+  telechargerJson({ type: 'signature-webo', contenu: JSON.parse(contenu), images }, titre);
+});
+$('#fImport').onchange = essayer(async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  e.target.value = '';
+  let d;
+  try { d = JSON.parse(await f.text()); } catch { d = null; }
+  if (d?.type !== 'signature-webo' || !d.contenu?.titre) throw new Error('Ce fichier n\'est pas une signature exportée depuis cet outil.');
+  let contenu = JSON.stringify(d.contenu);
+  for (const [ancienne, donnees] of Object.entries(d.images || {})) {
+    const [, mime, base64] = donnees.match(/^data:(image\/(?:png|jpeg));base64,(.+)$/) || [];
+    if (!mime) throw new Error('Une image du fichier est abîmée. Exporte la signature à nouveau.');
+    const { url } = await api('images', { method: 'POST', body: new Blob([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))], { type: mime }) });
+    contenu = contenu.replaceAll(ancienne, url);
+  }
+  const { id } = await api('signatures', { method: 'POST', body: { titre: d.contenu.titre, cible: d.contenu.cible } });
+  await api(`signatures/${id}`, { method: 'PUT', body: JSON.parse(contenu) });
+  location.hash = id;
+});
 
 // ---------- Aperçu ----------
 let minuteur, tour = 0;

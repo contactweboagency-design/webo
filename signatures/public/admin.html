@@ -29,7 +29,10 @@
   <main class="wrap" id="vueListe" hidden>
     <div class="titre-ligne">
       <h1 class="disp">Signatures mail</h1>
-      <button class="btn btn--sig" id="btnNouvelle" type="button">+ Nouvelle signature</button>
+      <div class="actions">
+        <label class="btn btn--ghost">Importer un fichier<input class="sr-only" type="file" id="fImport" accept=".json,application/json"></label>
+        <button class="btn btn--sig" id="btnNouvelle" type="button">+ Nouvelle signature</button>
+      </div>
     </div>
     <div class="liste" id="liste"></div>
   </main>
@@ -63,10 +66,13 @@
             <div class="champ"><label for="f2">Fonction</label><input id="f2" data-k="fonction" maxlength="100"></div>
             <div class="champ"><label for="f3">Entreprise</label><input id="f3" data-k="entreprise" maxlength="80"></div>
             <div class="champ"><label for="f4">Téléphone</label><input id="f4" data-k="telephone" maxlength="40" inputmode="tel"></div>
+            <div class="champ"><label for="f20">Portable</label><input id="f20" data-k="portable" maxlength="40" inputmode="tel"></div>
             <div class="champ"><label for="f5">Email</label><input id="f5" data-k="email" maxlength="120" inputmode="email"></div>
             <div class="champ"><label for="f6">Site web</label><input id="f6" data-k="site" maxlength="200" inputmode="url"></div>
           </div>
-          <div class="champ"><label for="f7">Adresse</label><input id="f7" data-k="adresse" maxlength="160"></div>
+          <label class="case"><input type="checkbox" data-k="fonctionGras"> Fonction en gras (modèle Portrait et logo)</label>
+          <div class="champ"><label for="f7">Adresse</label><textarea id="f7" data-k="adresse" rows="2" maxlength="160"></textarea></div>
+          <div class="champ"><label for="f21">Phrase d'accroche</label><input id="f21" data-k="slogan" maxlength="120" placeholder="Sous la photo, avec le modèle Portrait et logo"></div>
           <div class="champ"><label for="f8">Petite mention en bas (horaires, confidentialité, RCS)</label><textarea id="f8" data-k="mention" rows="2" maxlength="400"></textarea></div>
           <h2>Réseaux sociaux</h2>
           <div id="reseaux"></div>
@@ -79,7 +85,7 @@
             <div class="champ"><label for="f10">Titre de la signature</label><input id="f10" data-k="titre" maxlength="80"></div>
             <div class="champ"><label for="f11">Type de client</label><input id="f11" data-k="cible" maxlength="60" list="cibles"></div>
           </div>
-          <div class="actions"><button class="btn btn--danger" id="btnSupprimer" type="button">Supprimer la signature</button></div>
+          <div class="actions"><button class="btn btn--ghost" id="btnExporter" type="button">Exporter dans un fichier</button><button class="btn btn--danger" id="btnSupprimer" type="button">Supprimer la signature</button></div>
         </section>
 
         <section id="o-images" role="tabpanel" aria-labelledby="tab-images" hidden>

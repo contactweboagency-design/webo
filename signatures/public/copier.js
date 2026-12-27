@@ -19,11 +19,15 @@ export async function copierSignature(html, texte) {
     if (!ok) throw new Error('La copie est bloquée par ce navigateur. Sélectionne la signature à la souris, puis copie-la.');
   }
 }
-export function telecharger(html, nom) {
-  const page = `<!DOCTYPE html><html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>${nom}</title></head><body>${html}</body></html>`;
+function enregistrerFichier(contenu, type, nom, extension) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([page], { type: 'text/html' }));
-  a.download = `${nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'signature'}.htm`;
+  a.href = URL.createObjectURL(new Blob([contenu], { type }));
+  a.download = `${nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'signature'}.${extension}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+export const telechargerJson = (donnees, nom) => enregistrerFichier(JSON.stringify(donnees), 'application/json', nom, 'json');
+export function telecharger(html, nom) {
+  const page = `<!DOCTYPE html><html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>${nom}</title></head><body>${html}</body></html>`;
+  enregistrerFichier(page, 'text/html', nom, 'htm');
 }
