@@ -240,7 +240,7 @@ function dessinerKanban() {
 }
 
 // ---------- Tableau ----------
-const COLONNES = [['nom', 'Prospect'], ['priorite', 'Priorité'], ['km', 'Km'], ['etape', 'Contact'], ['refonte', 'Refonte'], ['derniere', 'Dernier échange'], ['prochaine_date', 'Prochaine action'], ['prix', 'Dès (HT)']];
+const COLONNES = [['nom', 'Prospect'], ['priorite', 'Priorité'], ['km', 'Km'], ['etape', 'Contact'], ['refonte', 'Refonte'], ['derniere', 'Dernier échange'], ['prochaine_date', 'Prochaine action'], ['prix', 'Dès (TTC)']];
 function vueTableau() {
   $('#vue').innerHTML = `<div class="titre"><h1 class="disp">Tableau</h1><div class="actions"><button class="btn btn--ghost btn--petit" type="button" data-auto>Mise à jour automatique</button><button class="btn btn--ghost btn--petit" type="button" data-importer>Importer</button><button class="btn btn--ghost btn--petit" type="button" id="btnSauver">Télécharger une sauvegarde</button></div></div>
     <div class="filtres">${barreFiltres(['etape', 'refonte', 'priorite', 'departement'])}<span class="muted" id="compte" role="status"></span></div>
@@ -302,7 +302,7 @@ function vueConversion() {
     <div class="deux section">
       <div class="bloc"><h2>Où en sont les refontes</h2><div style="display:grid;gap:10px">${court(REFONTES.map(([k, nom]) => [nom, liste.filter((p) => p.refonte === k).length]))}</div></div>
       <div class="bloc"><h2>Tes 30 derniers jours</h2><div style="display:grid;gap:10px">${court([['E-mails', 'email'], ['Relances', 'relance'], ['Appels', 'appel'], ['Réponses reçues', 'reponse'], ['Rendez-vous', 'rdv'], ['Devis', 'devis']].map(([nom, t]) => [nom, recentes.filter((a) => a.type === t).length]))}</div></div>
-      <div class="bloc"><h2>Montants, prix de départ HT</h2><dl class="infos"><dt>Devis en attente</dt><dd><strong>${euros(somme('devis'))}</strong></dd><dt>Gagné</dt><dd><strong>${euros(somme('gagne'))}</strong></dd></dl><p class="muted">Calculé avec le prix inscrit sur chaque fiche. Corrige-le quand le devis est signé.</p></div>
+      <div class="bloc"><h2>Montants, prix de départ TTC</h2><dl class="infos"><dt>Devis en attente</dt><dd><strong>${euros(somme('devis'))}</strong></dd><dt>Gagné</dt><dd><strong>${euros(somme('gagne'))}</strong></dd></dl><p class="muted">Calculé avec le prix inscrit sur chaque fiche. Corrige-le quand le devis est signé.</p></div>
     </div>`;
 }
 
@@ -366,7 +366,7 @@ async function enregistrerFiche(champs, message = 'Enregistré') {
 function dessinerFiche() {
   const p = trouver(courant), h = actionsDe(p.id), stop = p.etape === 'stop', haut = fiche.scrollTop;
   const e = envoiDe(p.id);
-  const infos = [['Interlocuteur', p.contact], ['Téléphone', p.telephone], ['E-mail', p.email], ['Type', p.type], ['Étoiles', p.etoiles], ['Emplacements', p.emplacements], ['Google', p.note_google && `${nombre(p.note_google)} sur 5${p.avis_google ? `, ${nombre(p.avis_google)} avis}` : ''}`], ['Prix de départ', p.prix && `${euros(p.prix)} HT${p.mensuel ? `, puis ${euros(p.mensuel)} HT par mois` : ''}`]].filter(([, v]) => v);
+  const infos = [['Interlocuteur', p.contact], ['Téléphone', p.telephone], ['E-mail', p.email], ['Type', p.type], ['Étoiles', p.etoiles], ['Emplacements', p.emplacements], ['Google', p.note_google && `${nombre(p.note_google)} sur 5${p.avis_google ? `, ${nombre(p.avis_google)} avis}` : ''}`], ['Prix de départ', p.prix && `${euros(p.prix)} TTC${p.mensuel ? `, puis ${euros(p.mensuel)} TTC par mois` : ''}`]].filter(([, v]) => v);
   fiche.innerHTML = `<header class="fiche__tete"><h1 class="disp" id="fTitre">${esc(p.nom)}</h1><button class="fermer" type="button" data-a="fermer" aria-label="Fermer">✕</button>
       <p class="muted">${[esc(p.ville), p.departement && esc(p.departement), p.km !== null && `${nombre(p.km)} km`, `Priorité ${p.priorite}`].filter(Boolean).join(' · ')}</p></header>
     <div class="fiche__corps">
@@ -489,7 +489,7 @@ function ouvrirMessage(p) {
   boite.showModal();
 }
 const CHAMPS = [['nom', 'Nom', 'required'], ['ville', 'Ville'], ['contact', 'Interlocuteur'], ['telephone', 'Téléphone', 'type="tel"'], ['email', 'E-mail', 'type="email"'], ['site', 'Site', 'inputmode="url"'], ['departement', 'Département'], ['type', 'Type'],
-  ['km', 'Distance en km', 'inputmode="decimal"'], ['prix', 'Prix de départ, € HT', 'inputmode="decimal"'], ['mensuel', 'Mensuel, € HT', 'inputmode="decimal"'], ['offre', 'À proposer']];
+  ['km', 'Distance en km', 'inputmode="decimal"'], ['prix', 'Prix de départ, € TTC', 'inputmode="decimal"'], ['mensuel', 'Mensuel, € TTC', 'inputmode="decimal"'], ['offre', 'À proposer']];
 function ouvrirFormulaire(p) {
   const v = p || { secteur: secteur || prospects[0]?.secteur || 'Campings', priorite: 'B' };
   boite.innerHTML = `<form><h1 class="disp" id="bTitre">${p ? 'Modifier' : 'Nouveau prospect'}</h1><div class="grille">${CHAMPS.map(([k, n, plus = '']) => `<div class="champ"><label for="p-${k}">${n}</label><input id="p-${k}" name="${k}" ${plus} value="${esc(v[k])}"></div>`).join('')}
