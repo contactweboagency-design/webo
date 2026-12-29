@@ -7,6 +7,8 @@ répondu, qui relancer, où en est chaque refonte.
 les tests, ni dans un fichier SQL. Les listes s'importent depuis l'espace, une fois connecté.
 
 - **Aujourd'hui** : relances et appels à faire, en retard ou à venir, puis qui contacter en premier.
+- **Envois** : pour chaque prospect préparé, le nouveau site, le mail et le texte du formulaire de contact.
+  Luc relit, corrige et valide. Lui seul peut valider ; corriger un mail validé le remet à relire.
 - **Kanban** : par étape de contact ou par avancement de la refonte. Glisser ou choisir l'étape.
 - **Tableau** : tri, filtres, étapes modifiables, import et sauvegarde.
 - **Fiche** : « Que s'est-il passé ? » enregistre un e-mail, un appel ou une réponse, et propose
@@ -18,11 +20,15 @@ les tests, ni dans un fichier SQL. Les listes s'importent depuis l'espace, une f
 ## Mise à jour automatique
 
 Tableau > Mise à jour automatique crée une clé (seule son empreinte est gardée). Elle s'envoie dans
-l'en-tête `Authorization: Bearer <clé>` et n'ouvre que deux routes, sans suppression possible :
+l'en-tête `Authorization: Bearer <clé>` et n'ouvre que trois routes, sans suppression ni validation possible :
 
-- `GET /api/auto/etat` : prospects, historique, dernières mises à jour.
+- `GET /api/auto/etat` : prospects, historique, envois, dernières mises à jour.
 - `POST /api/auto/maj` : `{ "resume": "…", "essai": true, "prospects": [{ "nom", "ville", … }] }`.
   `essai` montre le résultat sans rien écrire. Le couple nom et ville identifie la fiche.
+  Un prospect peut porter un `envoi` (`site`, `email`, `objet`, `texte`, `formulaire`, `formulaire_url`,
+  `remarque`) : il arrive « à relire » et ne remplace jamais un message corrigé, validé ou envoyé.
+- `POST /api/auto/envoye` : `{ "prospect_id", "email", "objet", "texte" }`, après l'envoi d'un mail validé.
+  Refusé si le mail n'est pas validé ou diffère de la version validée. Note l'envoi et programme la relance.
 
 Les champs corrigés à la main, les étapes de contact, les relances et les fiches supprimées ne
 sont jamais modifiés ni recréés.

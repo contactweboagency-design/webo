@@ -81,3 +81,17 @@ INSERT OR IGNORE INTO manuels (prospect_id, champ)
   SELECT p.id, c.value FROM prospects p, json_each('["secteur","nom","ville","departement","code_postal","km","type","etoiles","emplacements","note_google","avis_google","contact","telephone","email","site","priorite","constat","accroche","offre","offre_suite","prix","mensuel","refonte","notes"]') c
   WHERE p.maj_le > p.cree_le AND NOT EXISTS (SELECT 1 FROM reprises WHERE nom = 'manuels');
 INSERT OR IGNORE INTO reprises (nom) VALUES ('manuels');
+-- Premier message de chaque prospect : préparé, relu et validé par Luc, puis envoyé.
+CREATE TABLE IF NOT EXISTS envois (
+  prospect_id TEXT PRIMARY KEY,
+  site TEXT NOT NULL DEFAULT '',
+  email TEXT NOT NULL DEFAULT '',
+  objet TEXT NOT NULL DEFAULT '',
+  texte TEXT NOT NULL DEFAULT '',
+  formulaire TEXT NOT NULL DEFAULT '',
+  formulaire_url TEXT NOT NULL DEFAULT '',
+  remarque TEXT NOT NULL DEFAULT '',
+  statut TEXT NOT NULL DEFAULT 'a_relire',
+  manuel INTEGER NOT NULL DEFAULT 0,
+  maj_le INTEGER NOT NULL
+);

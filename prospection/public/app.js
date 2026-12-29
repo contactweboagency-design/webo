@@ -1,6 +1,6 @@
 // Suivi des prospections : aujourd'hui, kanban, tableau, conversion, messages et fiches.
 import {
-  ETAPES, REFONTES, TYPES, RESULTATS, nomDe, estActif, jourParis, plusJours, suite, paliers, remplir, contient, depuisCsv,
+  ETAPES, REFONTES, TYPES, RESULTATS, nomDe, estActif, jourParis, plusJours, suite, paliers, remplir, contient, depuisCsv, manqueEnvoi,
 } from './regles.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -17,7 +17,7 @@ const COULEURS = {
 };
 const puce = (liste, id) => `<span class="puce" style="--c:${COULEURS[id]}">${nomDe(liste, id)}</span>`;
 
-let prospects = [], actions = [], modeles = [];
+let prospects = [], actions = [], modeles = [], envois = [];
 const lireLocal = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const garderLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* navigation privée */ } };
 let secteur = lireLocal('secteur', '');
@@ -25,6 +25,7 @@ const filtre = { q: '', etape: '', refonte: '', priorite: '', departement: '' };
 let axe = lireLocal('axe', 'etape'), tri = { cle: 'priorite', sens: 1 }, ouvertes = new Set();
 
 const actionsDe = (id) => actions.filter((a) => a.prospect_id === id);
+const envoiDe = (id) => envois.find((e) => e.prospect_id === id);
 const trouver = (id) => prospects.find((p) => p.id === id);
 const visibles = () => prospects.filter((p) => !secteur || p.secteur === secteur);
 
@@ -64,13 +65,13 @@ $('#formLogin').onsubmit = async (e) => {
 $('#btnLogout').onclick = essayer(async () => { await api('logout', { method: 'POST' }); montrerLogin(); });
 
 async function charger() {
-  ({ prospects, actions, modeles } = await api('donnees'));
+  ({ prospects, actions, modeles, envois } = await api('donnees'));
   $('#vueLogin').hidden = true; $('#vueApp').hidden = false;
   afficher();
 }
 
 // ---------- Navigation ----------
-const VUES = { aujourdhui: vueAujourdhui, kanban: vueKanban, tableau: vueTableau, conversion: vueConversion, messages: vueMessages };
+const VUES = { aujourdhui: vueAujourdhui, envois: vueEnvois, kanban: vueKanban, tableau: vueTableau, conversion: vueConversion, messages: vueMessages };
 const vueActive = () => (VUES[location.hash.slice(1)] ? location.hash.slice(1) : 'aujourdhui');
 function afficher() {
   const secteurs = [...new Set(prospects.map((p) => p.secteur))].sort();
@@ -108,13 +109,77 @@ function vueAujourdhui() {
     .sort((a, b) => avance(b) - avance(a) || a.priorite.localeCompare(b.priorite) || (a.km ?? 999) - (b.km ?? 999));
   const quand = (p) => `<strong>${esc(p.prochaine_action || 'À faire')}</strong><span class="sous${p.prochaine_date < auj ? ' retard' : ''}">${p.prochaine_date < auj ? `En retard, prévu le ${dateFr(p.prochaine_date)}` : p.prochaine_date === auj ? 'Aujourd\'hui' : dateFr(p.prochaine_date, { weekday: 'long', day: 'numeric', month: 'long' })}</span>`;
   const section = (titre, l, contenu, vide = '') => (l.length || vide ? `<section class="section"><h2>${titre} <span class="n">${l.length}</span></h2>${l.length ? `<ul class="lignes">${contenu}</ul>` : `<p class="muted">${vide}</p>`}</section>` : '');
+  const relire = liste.filter((p) => envoiDe(p.id)?.statut === 'a_relire').length;
   const restants = liste.filter((p) => p.etape === 'a_contacter').length;
-  $('#vue').innerHTML = `<div class="titre"><div><h1 class="disp">Aujourd'hui</h1><p>${dus.length ? `${pluriel(dus.length, 'action')} à faire.` : 'Rien en attente.'} ${pluriel(restants, 'prospect')} encore à contacter.</p></div></div>
+  $('#vue').innerHTML = `<div class="titre"><div><h1 class="disp">Aujourd'hui</h1><p>${dus.length ? `${pluriel(dus.length, 'action')} à faire.` : 'Rien en attente.'} ${pluriel(restants, 'prospect')} encore à contacter.</p>${relire ? `<p><a href="#envois">${pluriel(relire, 'message')} à relire avant envoi</a></p>` : ''}</div></div>
     ${section('À faire maintenant', dus, dus.map((p) => ligne(p, quand(p), 'auto')).join(''), 'Aucune relance ni aucun appel prévu pour aujourd\'hui.')}
     ${section('Dans les 7 prochains jours', venir, venir.map((p) => ligne(p, quand(p))).join(''))}
     ${section('À décider', decider, decider.map((p) => ligne(p, `${puce(ETAPES, p.etape)}<span class="sous">Aucune prochaine action prévue</span>`)).join(''))}
     ${section('À contacter en premier', premiers, premiers.slice(0, 12).map((p) => ligne(p, p.refonte === 'aucune' ? `<span class="sous">${esc(p.offre)}</span>` : puce(REFONTES, p.refonte))).join(''))}
     ${premiers.length > 12 ? '<p class="section"><a href="#tableau">Voir toute la liste dans le tableau</a></p>' : ''}`;
+}
+
+// ---------- Envois : relire, valider, envoyer ----------
+const STATUTS = [['a_relire', 'À relire'], ['valide', 'Validé, prêt à partir'], ['envoye', 'Envoyé']];
+Object.assign(COULEURS, { a_relire: '#FFB03A', valide: '#2B2BD9', envoye: '#2D9A3F' });
+const depliees = new Set();
+const externe = (url, texte, style = 'btn--ghost') => `<a class="btn ${style} btn--petit" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${texte}</a>`;
+function carteEnvoi(p) {
+  const e = envoiDe(p.id), i = p.id, fini = e.statut === 'envoye', stop = p.etape === 'stop', lu = fini ? ' readonly' : '';
+  return `<details class="envoi bloc" data-envoi="${i}"${depliees.has(i) ? ' open' : ''}><summary><span><strong>${esc(p.nom)}</strong><span class="sous">${esc(p.ville)}${e.email ? '' : ' · pas d\'adresse e-mail'}</span></span>${puce(STATUTS, e.statut)}</summary>
+    <form><div class="actions">${e.site ? externe(e.site, 'Voir le nouveau site', 'btn--encre') : ''}${p.site ? externe(p.site, 'Voir leur site actuel') : ''}<button class="btn btn--petit" type="button" data-fiche="${i}">Ouvrir la fiche</button></div>
+      ${stop ? '<p class="erreur">Cette personne a demandé à ne plus être contactée.</p>' : ''}${e.remarque ? `<p class="remarque">${esc(e.remarque)}</p>` : ''}
+      <div class="deux"><section><h2>Le mail</h2>
+        <div class="champ"><label for="ee-${i}">Destinataire</label><input id="ee-${i}" name="email" type="email" maxlength="160" placeholder="Adresse à trouver"${lu} value="${esc(e.email)}"></div>
+        <div class="champ"><label for="eo-${i}">Objet</label><input id="eo-${i}" name="objet" maxlength="200"${lu} value="${esc(e.objet)}"></div>
+        <div class="champ"><label for="et-${i}">Texte</label><textarea id="et-${i}" name="texte" rows="20" maxlength="8000"${lu}>${esc(e.texte)}</textarea></div>
+        <p class="muted">Ta signature s'ajoute en dessous à l'envoi.</p>
+        ${fini || stop ? '' : `<div class="actions">${e.statut === 'valide' ? '<button class="btn btn--ghost btn--petit" type="button" data-e="annuler">Annuler la validation</button>' : '<button class="btn btn--sig btn--petit" type="button" data-e="valider">Valider ce mail</button>'}<button class="btn btn--petit" type="button" data-e="mail">Noter comme envoyé</button></div>`}</section>
+      <section><h2>Le formulaire de contact</h2>
+        <div class="champ"><label for="ef-${i}">Texte à coller</label><textarea id="ef-${i}" name="formulaire" rows="14" maxlength="4000"${lu}>${esc(e.formulaire)}</textarea></div>
+        <div class="actions"><button class="btn btn--encre btn--petit" type="button" data-e="copier">Copier le texte</button>${e.formulaire_url && !stop ? externe(e.formulaire_url, 'Ouvrir leur page de contact') : ''}</div>
+        ${fini || stop ? '' : '<p class="muted">Mail ou formulaire, un seul des deux suffit. Une fois le formulaire rempli sur leur site, note-le ici : le mail ne partira pas.</p><div class="actions"><button class="btn btn--petit" type="button" data-e="formulaire">Envoyé par le formulaire</button></div>'}</section></div>
+      ${fini ? '' : '<div class="actions enregistrer" hidden><button class="btn btn--encre btn--petit" type="submit">Enregistrer mes corrections</button></div>'}</form></details>`;
+}
+function vueEnvois() {
+  const liste = visibles().filter((p) => envoiDe(p.id)), n = (s) => liste.filter((p) => envoiDe(p.id).statut === s).length;
+  $('#vue').innerHTML = `<div class="titre"><div><h1 class="disp">Envois</h1><p>${liste.length ? 'Ouvre un camping, corrige si besoin, puis valide son mail. Rien ne part sans ta validation.' : 'Aucun message préparé pour l\'instant.'}</p></div></div>
+    ${STATUTS.filter(([k]) => n(k)).map(([k, nom]) => `<section class="section"><h2>${nom} <span class="n">${n(k)}</span></h2><div class="envois">${liste.filter((p) => envoiDe(p.id).statut === k).map(carteEnvoi).join('')}</div></section>`).join('')}`;
+  for (const d of document.querySelectorAll('.envoi')) brancherEnvoi(d);
+}
+function brancherEnvoi(d) {
+  const id = d.dataset.envoi, f = $('form', d), champs = () => Object.fromEntries(new FormData(f));
+  // Une correction non enregistrée ne doit pas être perdue par un nouveau dessin de la page.
+  const poser = (e) => { envois[envois.findIndex((x) => x.prospect_id === id)] = e; };
+  const redessiner = () => { const h = scrollY; vueEnvois(); scrollTo(0, h); };
+  const corriges = () => [...document.querySelectorAll('.envoi')].some((x) => x !== d && !$('.enregistrer', x)?.hidden && $('.enregistrer', x));
+  const pret = () => { if (corriges()) throw new Error('Enregistre d\'abord tes corrections sur l\'autre camping ouvert.'); };
+  d.ontoggle = () => { if (d.open) depliees.add(id); else depliees.delete(id); };
+  const enregistrer = async (valider, message) => {
+    pret(); poser((await api(`prospects/${id}/envoi`, { method: 'PUT', body: { ...champs(), valider } })).envoi); redessiner(); toast(message);
+  };
+  const partir = async (canal) => {
+    pret();
+    const c = champs(), e = envoiDe(id);
+    if (Object.keys(c).some((k) => c[k].replace(/\r\n/g, '\n') !== e[k])) await api(`prospects/${id}/envoi`, { method: 'PUT', body: c });
+    const r = await api(`prospects/${id}/envoi`, { method: 'POST', body: { canal } });
+    prospects[prospects.findIndex((x) => x.id === id)] = r.prospect; actions.unshift(r.action); poser(r.envoi); redessiner();
+    toast(r.prospect.prochaine_date ? `Noté. ${r.prospect.prochaine_action} le ${dateFr(r.prospect.prochaine_date)}` : 'Noté');
+  };
+  f.oninput = () => { const z = $('.enregistrer', d); if (z) z.hidden = false; };
+  f.onsubmit = essayer(async (ev) => { ev.preventDefault(); await enregistrer(false, envoiDe(id).statut === 'valide' ? 'Enregistré. Ce mail est à valider de nouveau.' : 'Enregistré'); });
+  f.onclick = essayer(async (ev) => {
+    const b = ev.target.closest('[data-e]'); if (!b) return;
+    const faire = {
+      copier: async () => { await navigator.clipboard.writeText(f.elements.formulaire.value); toast('Texte copié'); },
+      valider: async () => { const m = manqueEnvoi(champs()); if (m) throw new Error(m); await enregistrer(true, 'Mail validé'); },
+      annuler: () => enregistrer(false, 'Validation annulée'),
+      mail: async () => { if (confirm('As-tu déjà envoyé ce mail toi-même ? Il sera noté comme envoyé et ne partira pas une deuxième fois.')) await partir('mail'); },
+      formulaire: () => partir('formulaire'),
+    };
+    b.disabled = true;
+    try { await faire[b.dataset.e](); } finally { b.disabled = false; }
+  });
 }
 
 // ---------- Filtres ----------
@@ -209,7 +274,8 @@ function dessinerTableau() {
 }
 function sauvegarder() {
   const contenu = {
-    prospects: prospects.map(({ id, cree_le, maj_le, ...p }) => ({ ...p, actions: actionsDe(id).map(({ type, resultat, jour, texte }) => ({ type, resultat, jour, texte })) })),
+    prospects: prospects.map(({ id, cree_le, maj_le, ...p }) => ({ ...p, actions: actionsDe(id).map(({ type, resultat, jour, texte }) => ({ type, resultat, jour, texte })),
+      ...(envoiDe(id) && { envoi: (({ prospect_id, manuel, maj_le: _, ...e }) => e)(envoiDe(id)) }) })),
     modeles: modeles.map(({ id, ordre, ...m }) => m),
   };
   const a = document.createElement('a');
@@ -299,6 +365,7 @@ async function enregistrerFiche(champs, message = 'Enregistré') {
 }
 function dessinerFiche() {
   const p = trouver(courant), h = actionsDe(p.id), stop = p.etape === 'stop', haut = fiche.scrollTop;
+  const e = envoiDe(p.id);
   const infos = [['Interlocuteur', p.contact], ['Téléphone', p.telephone], ['E-mail', p.email], ['Type', p.type], ['Étoiles', p.etoiles], ['Emplacements', p.emplacements], ['Google', p.note_google && `${nombre(p.note_google)} sur 5${p.avis_google ? `, ${nombre(p.avis_google)} avis}` : ''}`], ['Prix de départ', p.prix && `${euros(p.prix)} HT${p.mensuel ? `, puis ${euros(p.mensuel)} HT par mois` : ''}`]].filter(([, v]) => v);
   fiche.innerHTML = `<header class="fiche__tete"><h1 class="disp" id="fTitre">${esc(p.nom)}</h1><button class="fermer" type="button" data-a="fermer" aria-label="Fermer">✕</button>
       <p class="muted">${[esc(p.ville), p.departement && esc(p.departement), p.km !== null && `${nombre(p.km)} km`, `Priorité ${p.priorite}`].filter(Boolean).join(' · ')}</p></header>
@@ -311,6 +378,7 @@ function dessinerFiche() {
           <div class="champ"><label for="fAction">Prochaine action</label><input id="fAction" data-champ="prochaine_action" maxlength="160" placeholder="Rappeler, envoyer le devis" value="${esc(p.prochaine_action)}"></div>
           <div class="champ"><label for="fDate">Date prévue</label><input id="fDate" type="date" data-champ="prochaine_date" value="${esc(p.prochaine_date)}"></div></div></section>
       <section class="noter" id="noter"></section>
+      ${e ? `<section><h2>Premier message</h2><p>${puce(STATUTS, e.statut)}</p><div class="actions">${e.site ? externe(e.site, 'Voir le nouveau site', 'btn--encre') : ''}<button class="btn btn--ghost btn--petit" type="button" data-a="envoi">Mail et texte du formulaire</button></div></section>` : ''}
       ${p.constat || p.accroche || p.offre ? `<section><h2>Pour préparer l'échange</h2>${p.constat ? `<p>${esc(p.constat)}</p>` : ''}${p.accroche ? `<p><strong>Accroche.</strong> ${esc(p.accroche)}</p>` : ''}${p.offre ? `<p><strong>À proposer.</strong> ${esc(p.offre)}${p.offre_suite ? `, puis ${esc(p.offre_suite.charAt(0).toLowerCase() + p.offre_suite.slice(1))}` : ''}.</p>` : ''}</section>` : ''}
       <section><h2>Maquettes et documents</h2>${p.liens.map((l, i) => `<div class="lien-ligne"><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.nom)}</a><button class="discret" type="button" data-a="retirerLien" data-i="${i}" aria-label="Retirer ${esc(l.nom)}">Retirer</button></div>`).join('')}
         <form class="grille" id="formLien"><div class="champ"><label for="nlNom">Nom</label><input id="nlNom" name="nom" maxlength="80" placeholder="Maquette Figma"></div><div class="champ"><label for="nlUrl">Lien</label><input id="nlUrl" name="url" inputmode="url" required placeholder="https://"></div><button class="btn btn--ghost btn--petit" type="submit" style="justify-self:start">Ajouter le lien</button></form></section>
@@ -335,6 +403,13 @@ fiche.addEventListener('click', essayer(async (e) => {
   const p = trouver(courant);
   const faire = {
     fermer: () => { if (quitterNote()) fiche.close(); },
+    envoi: () => {
+      if (!quitterNote()) return;
+      depliees.clear(); depliees.add(p.id); fiche.close();
+      if (vueActive() === 'envois') vueEnvois(); else location.hash = 'envois';
+      // La page se dessine au changement d'adresse, juste après.
+      setTimeout(() => $(`[data-envoi="${p.id}"]`)?.scrollIntoView({ block: 'start' }), 60);
+    },
     ecrire: () => ouvrirMessage(p),
     modifier: () => ouvrirFormulaire(p),
     retirerLien: () => enregistrerFiche({ liens: p.liens.filter((_, i) => i !== Number(b.dataset.i)) }, 'Lien retiré'),
@@ -345,7 +420,7 @@ fiche.addEventListener('click', essayer(async (e) => {
     supprimer: async () => {
       if (!confirm(`Supprimer définitivement ${p.nom} et son historique ?`)) return;
       await api(`prospects/${p.id}`, { method: 'DELETE' });
-      prospects = prospects.filter((x) => x !== p); actions = actions.filter((a) => a.prospect_id !== p.id); fiche.close();
+      envois = envois.filter((x) => x.prospect_id !== p.id); prospects = prospects.filter((x) => x !== p); actions = actions.filter((a) => a.prospect_id !== p.id); fiche.close();
     },
   };
   await faire[b.dataset.a]?.();
@@ -453,7 +528,7 @@ function ouvrirImport() {
       if (!contenu.prospects?.length) throw new Error('Aucun prospect trouvé. Vérifie qu\'une colonne s\'appelle « Nom » ou « Camping ».');
       const r = await api('import', { method: 'POST', body: contenu });
       boite.close(); await charger();
-      toast(`${pluriel(r.ajoutes, 'prospect')} ajouté${r.ajoutes > 1 ? 's' : ''}, ${nombre(r.completes)} complété${r.completes > 1 ? 's' : ''}`);
+      toast(`${pluriel(r.ajoutes, 'prospect')} ajouté${r.ajoutes > 1 ? 's' : ''}, ${nombre(r.completes)} complété${r.completes > 1 ? 's' : ''}${r.envois ? `, ${pluriel(r.envois, 'message')} à relire` : ''}`);
     } catch (err) { const z = $('.erreur', boite); z.textContent = err.message; z.hidden = false; }
   };
   boite.showModal();
@@ -482,11 +557,11 @@ async function ouvrirAuto(nouvelle = '') {
 
 // La page se rafraîchit seule, sauf pendant une saisie.
 async function rafraichir() {
-  const occupe = () => document.hidden || $('#vueApp').hidden || $('dialog[open]') || vueActive() === 'messages' || document.activeElement?.matches('input, select, textarea') || $('.glisse');
+  const occupe = () => document.hidden || $('#vueApp').hidden || $('dialog[open]') || vueActive() === 'messages' || $('.envoi[open]') || document.activeElement?.matches('input, select, textarea') || $('.glisse');
   if (occupe()) return;
   const d = await api('donnees').catch(() => null);
-  if (!d || occupe() || JSON.stringify(d) === JSON.stringify({ prospects, actions, modeles })) return;
-  ({ prospects, actions, modeles } = d); afficher();
+  if (!d || occupe() || JSON.stringify(d) === JSON.stringify({ prospects, actions, modeles, envois })) return;
+  ({ prospects, actions, modeles, envois } = d); afficher();
 }
 setInterval(rafraichir, 60000);
 document.addEventListener('visibilitychange', rafraichir);

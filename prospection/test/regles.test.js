@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { suite, paliers, plusJours, jourValide, nettoyer, adresseWeb, cleDoublon, depuisCsv, remplir, deNom, fusionner } from '../public/regles.js';
+import { suite, paliers, plusJours, jourValide, nettoyer, adresseWeb, cleDoublon, depuisCsv, remplir, deNom, fusionner, lireEnvoi, manqueEnvoi } from '../public/regles.js';
 
 const p = (x = {}) => ({ etape: 'a_contacter', prochaine_action: '', prochaine_date: '', ...x });
 
@@ -62,4 +62,11 @@ test('fusionner : complète et corrige, sans toucher à ce que Luc a saisi', () 
   const recu = { nom: 'A', prix: 1400, refonte: 'prete', telephone: '03', offre: '', etape: 'gagne', prochaine_date: '2027-01-04', liens: [{ nom: 'F', url: 'https://a.fr/' }, { nom: 'G', url: 'https://b.fr/' }, { nom: 'H', url: 'https://c.fr/' }] };
   const r = fusionner(ancien, recu, ['prix', 'telephone', 'lien https://c.fr/']);
   assert.deepEqual(r, { plus: { refonte: 'prete', telephone: '03', liens: [ancien.liens[0], { nom: 'G', url: 'https://b.fr/' }] }, proteges: ['prix'] });
+});
+
+test('lireEnvoi : garde les champs connus, refuse un message vide', () => {
+  const e = lireEnvoi({ site: 'javascript:x', email: ' a@b.fr ', objet: 'Un\nobjet', texte: 'Bonjour\r\nLuc', statut: 'valide' });
+  assert.deepEqual([e.site, e.email, e.objet, e.texte, e.statut], ['', 'a@b.fr', 'Un objet', 'Bonjour\nLuc', undefined]);
+  assert.equal(lireEnvoi({ email: 'a@b.fr' }), null); assert.equal(lireEnvoi(null), null);
+  assert.equal(manqueEnvoi(e), ''); assert.ok(manqueEnvoi({ ...e, email: 'a@b.fr, c@d.fr' })); assert.ok(manqueEnvoi({ ...e, objet: '' }));
 });

@@ -88,6 +88,18 @@ td .nom { min-width: 170px; }
 /* Messages */
 .modele textarea { min-height: 260px; }
 
+/* Envois */
+.envois { display: grid; gap: 10px; margin-top: 14px; }
+.envoi { padding: 0; display: block; scroll-margin-top: 130px; }
+.envoi summary { display: flex; justify-content: space-between; align-items: center; gap: 6px 16px; flex-wrap: wrap; padding: 16px 20px; cursor: pointer; border-radius: 22px; }
+.envoi summary::-webkit-details-marker { display: none; }
+.envoi summary:hover strong { text-decoration: underline; }
+.envoi form { display: grid; gap: 20px; padding: 4px 20px 24px; }
+.envoi section { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.envoi input, .envoi textarea { background: var(--papier); }
+.envoi textarea { field-sizing: content; min-height: 200px; }
+.remarque { background: #FFF1D6; border-radius: 14px; padding: 12px 16px; }
+
 /* Fiche */
 dialog { color: var(--encre); border: 0; padding: 0; }
 dialog::backdrop { background: rgb(20 18 16 / .5); }

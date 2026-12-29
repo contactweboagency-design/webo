@@ -115,6 +115,18 @@ export function nettoyer(c) {
   }
   return out;
 }
+/** Le premier message d'un prospect, dans le bon format ; null s'il est vide. */
+export function lireEnvoi(c) {
+  if (!c || typeof c !== 'object') return null;
+  const t = (k, max) => String(c[k] ?? '').replace(/\r\n?/g, '\n').trim().slice(0, max);
+  const e = {
+    site: adresseWeb(c.site), email: t('email', 160), objet: t('objet', 200).replace(/\s+/g, ' '), texte: t('texte', 8000),
+    formulaire: t('formulaire', 4000), formulaire_url: adresseWeb(c.formulaire_url), remarque: t('remarque', 600),
+  };
+  return e.texte || e.formulaire ? e : null;
+}
+/** Ce qui empêche d'envoyer ce mail, ou une chaîne vide. */
+export const manqueEnvoi = (e) => (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(e.email) ? 'Indique l\'adresse e-mail du destinataire.' : !e.objet ? 'Écris l\'objet du mail.' : !e.texte ? 'Écris le texte du mail.' : '');
 const simple = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 export const cleDoublon = (p) => `${simple(p.nom)}|${simple(p.ville)}`;
 export const contient = (p, recherche) => simple([p.nom, p.ville, p.departement, p.contact, p.email, p.type].join(' ')).includes(simple(recherche));
